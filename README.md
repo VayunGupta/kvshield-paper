@@ -20,6 +20,8 @@ In Overleaf, use **New Project → Import from GitHub → VayunGupta/kvshield-pa
 
 After editing, use **Integrations → GitHub → Push Overleaf changes to GitHub**. The course repository’s **Sync paper submodule** Action checks this repository every five minutes and commits any newer `main` reference. GitHub schedules can run late. To update immediately, open that Action in the course repository and click **Run workflow**. This synchronization fetches commits only; it does not compile or execute paper code. It uses a read-only deploy key for this repository and the course workflow’s built-in token to update the course reference.
 
+Monitor or trigger updates on the [course paper-sync Actions page](https://github.com/networks-for-ai-coms6998-hw/project-KV-Shield/actions/workflows/sync-paper.yml). Only commits pushed to this repository's `main` are tracked; draft Overleaf edits become visible to the updater after you push them through Overleaf's GitHub integration.
+
 To update your local course checkout after the Action runs:
 
 ```sh
