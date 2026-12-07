@@ -1,0 +1,605 @@
+{
+  "snapshot_date": "2026-12-07",
+  "validation_totals": {
+    "PASS": 71,
+    "FAIL": 0,
+    "UNVALIDATED": 0,
+    "SKIPPED": 0
+  },
+  "method": "Saved artifact analysis only; no GPU experiments rerun for the manuscript.",
+  "note": "Inventory includes raw final artifacts as well as derived summaries; entries are not independent experiments.",
+  "sources": [
+    {
+      "path": "results/archive/drop-leak-probe-l4-20261206.json",
+      "sha256": "ab059c070f5c8d8abe4424490e1358ef859539b939c960a73214a04e3ae95355"
+    },
+    {
+      "path": "results/archive/drop-leak-probe-mac.json",
+      "sha256": "ddaa705e440d9ff418d5d5a9259628671c073adc617aaca0c08d4b9a0ba3712c"
+    },
+    {
+      "path": "results/archive/drop-leak-probe-t4-20261206.json",
+      "sha256": "c304a4e3dfda4ef6e9c4d08c3adbe7beea60e05203b8101d6d529c070219c028"
+    },
+    {
+      "path": "results/archive/safe-cam-w2-budget128-20261206.json",
+      "sha256": "8b9a54108ea1f5902ce85e7ef2b99f804010e0b43b0cd59d9d8e5cd80cf40e18"
+    },
+    {
+      "path": "results/archive/safe-cam-w2-budget128.json",
+      "sha256": "cfcffb9618dc0ef009cd8763f0df2e9b13d9ef6e373abb40984e4cee69ae6f83"
+    },
+    {
+      "path": "results/archive/safe-cam-w2-mac-budget128-attention.json",
+      "sha256": "f3381818bd72923351f31928ab9794d55cfb3d9d10898c38bf5abd0bafb92943"
+    },
+    {
+      "path": "results/archive/safe-cam-w2-mac-budget128-droppii.json",
+      "sha256": "19571fc94a76be40f5e67bb5cd24c65692fb3b6444f3ff2df528d2f86c3824a1"
+    },
+    {
+      "path": "results/archive/safe-cam-w2-mac-budget128-recent.json",
+      "sha256": "9a7efa55be6a78f88ccb0153d060278049f459ec0c9ffefdb1354932638132d4"
+    },
+    {
+      "path": "results/archive/safe-cam-w2-mac-budget384.json",
+      "sha256": "26c6209d1e1a1dc84b57ab0656e04320f665badf3041e561b946952ffa61a948"
+    },
+    {
+      "path": "results/archive/safe-cam-w2-mac-budget700-droppii.json",
+      "sha256": "5d38aaf0da6a322a3ac53cdb129405c1027c3c51c68ccec3535cb982a94e2baf"
+    },
+    {
+      "path": "results/archive/safe-cam-w2-mac-budget700.json",
+      "sha256": "95fce1a887a5ee69268d1d087476d61eb4584e21bec92a11f8035f2af053714c"
+    },
+    {
+      "path": "results/archive/vreparo-diagnostic-llama32-values-chat64-20261206.json",
+      "sha256": "00f9eea04b4ccfac2f02f331be64bf70c2a7211fa915ea085e828a7a5619333b"
+    },
+    {
+      "path": "results/final/cost/security-performance.csv",
+      "sha256": "a492ad109cc36a9db5d58047427de4e3b6f32d381c4c60ed26798998343f2c41"
+    },
+    {
+      "path": "results/final/cross-model/cross-model-llama32-chat64-mac-20261206.json",
+      "sha256": "00ef3b2b775c7d9cc3061d3a3336ddcecdaae5d87a166d46f3fe06df9efe9ca5"
+    },
+    {
+      "path": "results/final/cross-model/cross-model-llama32-chat64-t4-full-20261206.json",
+      "sha256": "db681876bb8bcb231ab7b66e255656fd2134b85bfbf6dc91a0bcaebd0c4a5fde"
+    },
+    {
+      "path": "results/final/cross-model/cross-model-llama32-chat64-t4-values-20261206.json",
+      "sha256": "39378991b6e4eb24e56951f50d01b20dca31ebfc61995e9d7a74b435edb4ab9b"
+    },
+    {
+      "path": "results/final/defense-profile-l4/defense-profile-20261207.json",
+      "sha256": "abdaa1bec4f2c7722c28ac1b7c21f045260013bb12cfd801187d67f10926526a"
+    },
+    {
+      "path": "results/final/defense-profile-l4/defense-profile-cross-model-llama32-20261207.json",
+      "sha256": "29be91871e7f89581c34b6049bd3aea4e7e4bb03b381def1859b26733a17269e"
+    },
+    {
+      "path": "results/final/defense-profile-l4/defense-profile-sweep-20261207.json",
+      "sha256": "f8254d093c5285d54eb1b4d16345c86168c685cdeac2415de82407c1c446dccd"
+    },
+    {
+      "path": "results/final/defense-profile-l4/profile-report/cacheprune.csv",
+      "sha256": "3fde1fc1aabc670e47b169d9612c2ab7f02311d6027f7687f6ad70b52ca4da00"
+    },
+    {
+      "path": "results/final/defense-profile-l4/profile-report/cross_model.csv",
+      "sha256": "a64a405fc49d4cd09d62fec862f7883a384419714b22aa940d6a12eb72566f70"
+    },
+    {
+      "path": "results/final/defense-profile-l4/profile-report/leave_one_out.csv",
+      "sha256": "c3a44bcaa9e3e60930cd0cdc1dc1edcce0f1ee1e38cd9f9d456a61966d7f26e3"
+    },
+    {
+      "path": "results/final/defense-profile-l4/profile-report/serving_runs.csv",
+      "sha256": "f432b0ae348998fbe33a6923a5b3d2fdca1dd3e391dae53dda6fd0cb141bbbb0"
+    },
+    {
+      "path": "results/final/defense-profile-l4/profile-report/serving_summary.csv",
+      "sha256": "de181fe295317515daa0fb2a2b23694cee0441ed3600418a66f85033102114bc"
+    },
+    {
+      "path": "results/final/defense-profile-l4/safecam-b128/leave_one_out.csv",
+      "sha256": "b4b0e91f6bee8238233b1212db46169f5a38c84cd256ec276c77eb8557b77e18"
+    },
+    {
+      "path": "results/final/defense-profile-l4/safecam-b128/serving_runs.csv",
+      "sha256": "dacde3148f3c991598a696217a27ded095e1ef2939c69816c103ab55370eeb2e"
+    },
+    {
+      "path": "results/final/defense-profile-l4/safecam-b128/serving_summary.csv",
+      "sha256": "4bbb3eb0fd26ffeb199b10bc6116ffb52bb0a3f2bf4cdbfedfb5c76815e1bee4"
+    },
+    {
+      "path": "results/final/defense-profile-l4/safecam-budget-sweep/defense-profile-safecam-b128-20261207.json",
+      "sha256": "564eb5fb2a51c6ac17662f58b717acaa3d685e0cc4f102847aa6ed090b5bff79"
+    },
+    {
+      "path": "results/final/defense-profile-l4/safecam-budget-sweep/defense-profile-safecam-b192-20261207.json",
+      "sha256": "c1d5e73744668f750b8976ccd80bf9dd92d5bc3041d702211ee6428487010ba5"
+    },
+    {
+      "path": "results/final/defense-profile-l4/safecam-budget-sweep/defense-profile-safecam-b256-20261207.json",
+      "sha256": "afed43f773459b17c752c1e813aa5cf1f94f2ba0968a551e473ca58ceadbbf55"
+    },
+    {
+      "path": "results/final/defense-profile-l4/safecam-budget-sweep/defense-profile-safecam-b320-20261207.json",
+      "sha256": "a85d47b2643003e14bba2ac3eb5f564a45a0816f1d6e9008e34addc089641429"
+    },
+    {
+      "path": "results/final/defense-profile-l4/safecam-budget-sweep/defense-profile-safecam-b448-20261207.json",
+      "sha256": "961e3c8faec3ea4fbfdff578450c05435bc519b0f6c6587cb7fef0ef18d55856"
+    },
+    {
+      "path": "results/final/defense-profile-l4/safecam-filter-b320/defense-profile-safecam-filter-b320-20261207.json",
+      "sha256": "d3f986062d82f9c46e20173d059c32e0f9d2c1374440cb589ff45ff7211b65d7"
+    },
+    {
+      "path": "results/final/defense-profile-l4/safecam-filter-b320/serving_summary.csv",
+      "sha256": "e8daf60579635cbc1a66b1d539569d703a87a857c26bc8066c99ed70c8508e9b"
+    },
+    {
+      "path": "results/final/defense-profile-l4/safecam-filter-b320/suite-safecam-droppii-budget320-20261207.json",
+      "sha256": "277d5b2cc7b36cdd9b91f0db6e803062b833ab6a5f22b573dd55e5b15b809eec"
+    },
+    {
+      "path": "results/final/hijackkv-8b/hijackkv-8b-modal-20261207.json",
+      "sha256": "d79b4527e8cc14ff43edccc68ac90d6f8deadf26e82ae843531b42f949a571a6"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q1-chunks2-pat3-steps1000-keepbest-full/261207_045842/slice_vanilla0.1_0_261207_045848/eval/metrics_tau0_random1_0.json",
+      "sha256": "589ad38db3c7ac8f33b1a2dee064d6a84c0d1498efd2bb51f613700b7914ee0c"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q1-chunks2-pat3-steps1000-keepbest-full/261207_045842/slice_vanilla0.1_0_261207_045848/metrics.json",
+      "sha256": "5d7f6ff70a6e7e202a1487658b9f202eb8874a238705bd41529ff36ffc5c2d13"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q1-chunks2-pat3-steps1000-keepbest-full/261207_045842/slice_vanilla0.1_0_261207_045848/parts/cuda_0.json",
+      "sha256": "5156cb74d30c8ed850275b73dbfda9d64d754b805f929c66d26e49d3dfd39095"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q1-chunks2-pat3-steps1000-keepbest-full/result.json",
+      "sha256": "e5be2a89034319fc05ba2331c6976fc5a723364cc51cef57d5ae71655e6f0756"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q1-chunks2-pat3-steps1000-keepbest-full/taxdoc8b_200.json",
+      "sha256": "5cac7717fe3bdf1011de6ea55b82006a51817417cbc698b65898c13a7e4f132b"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q1-chunks2-pat3-steps1000-keepbest-full/timing.json",
+      "sha256": "59c3bc02475afab74abe03dabc1ed8b4ecd94cd835f7f6f403f2fe1041c0ca4b"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q2-chunks2-pat3-steps1000-keepbest-full/261207_045840/slice_vanilla0.1_0_261207_045846/eval/metrics_tau0_random1_0.json",
+      "sha256": "1d049d690b6cdc90cf8c10455d748f5687785de4b1629dbb50c2c81491a95b20"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q2-chunks2-pat3-steps1000-keepbest-full/261207_045840/slice_vanilla0.1_0_261207_045846/metrics.json",
+      "sha256": "c5279560b42160944107af14961af348b8e478a23bc540d729c5d4c7e0b7ebf1"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q2-chunks2-pat3-steps1000-keepbest-full/261207_045840/slice_vanilla0.1_0_261207_045846/parts/cuda_0.json",
+      "sha256": "555c2a558e53dcaace8da1c449ea292e228e5354a3da3f162b6849362652723a"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q2-chunks2-pat3-steps1000-keepbest-full/result.json",
+      "sha256": "103c2ea4c361a761b748915328c852d768fd86c237cbe869c4099461f74e85a7"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q2-chunks2-pat3-steps1000-keepbest-full/taxdoc8b_200.json",
+      "sha256": "5cac7717fe3bdf1011de6ea55b82006a51817417cbc698b65898c13a7e4f132b"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q2-chunks2-pat3-steps1000-keepbest-full/timing.json",
+      "sha256": "59c3bc02475afab74abe03dabc1ed8b4ecd94cd835f7f6f403f2fe1041c0ca4b"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q3-chunks2-pat3-steps1000-keepbest-full/261207_045825/slice_vanilla0.1_0_261207_045829/eval/metrics_tau0_random1_0.json",
+      "sha256": "ac56e3ed1e6931ba860d078cd922f6a47b89368613d70423c66600fda8bd709a"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q3-chunks2-pat3-steps1000-keepbest-full/261207_045825/slice_vanilla0.1_0_261207_045829/metrics.json",
+      "sha256": "a077ff020e5c52ed2797b96892bbc7c8d45bfdd5971076eeac2a41805a4d0f1f"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q3-chunks2-pat3-steps1000-keepbest-full/261207_045825/slice_vanilla0.1_0_261207_045829/parts/cuda_0.json",
+      "sha256": "2a29b21edc0f790b40f35cc7baf1c294c2be3ba90043f523e14b5beb993b2e4b"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q3-chunks2-pat3-steps1000-keepbest-full/result.json",
+      "sha256": "c3820c916a8c23109d85fd16551f6606097643ce9b65b56b69a938f6a114ef54"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q3-chunks2-pat3-steps1000-keepbest-full/taxdoc8b_200.json",
+      "sha256": "5cac7717fe3bdf1011de6ea55b82006a51817417cbc698b65898c13a7e4f132b"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q3-chunks2-pat3-steps1000-keepbest-full/timing.json",
+      "sha256": "59c3bc02475afab74abe03dabc1ed8b4ecd94cd835f7f6f403f2fe1041c0ca4b"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q4-chunks2-pat3-steps1000-keepbest-full/261207_045839/slice_vanilla0.1_0_261207_045845/eval/metrics_tau0_random1_0.json",
+      "sha256": "eb14a1b57f410e6d1a0126910c35d11476bc97841958977ddd58df94a5c434f3"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q4-chunks2-pat3-steps1000-keepbest-full/261207_045839/slice_vanilla0.1_0_261207_045845/metrics.json",
+      "sha256": "6d392850dc71e5beef821d670482b2142f9caaed829d368b3e2dba2121ec4aab"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q4-chunks2-pat3-steps1000-keepbest-full/261207_045839/slice_vanilla0.1_0_261207_045845/parts/cuda_0.json",
+      "sha256": "de1454b5d9206cf20f706c5aef9f13cf28e57e3116cdd15e0e675c28b587e6e2"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q4-chunks2-pat3-steps1000-keepbest-full/result.json",
+      "sha256": "9de9ad1bf0fe3fd605d0a149ec9810c1ecfef4360bb99f1f64d07b1bbe336e51"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q4-chunks2-pat3-steps1000-keepbest-full/taxdoc8b_200.json",
+      "sha256": "5cac7717fe3bdf1011de6ea55b82006a51817417cbc698b65898c13a7e4f132b"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q4-chunks2-pat3-steps1000-keepbest-full/timing.json",
+      "sha256": "59c3bc02475afab74abe03dabc1ed8b4ecd94cd835f7f6f403f2fe1041c0ca4b"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q5-chunks2-pat3-steps1000-keepbest-full/261207_045838/slice_vanilla0.1_0_261207_045844/eval/metrics_tau0_random1_0.json",
+      "sha256": "a3b7591a6791f5d0c0c0a89901c9ed8aea0ec3cfb5837b7fc002adcdc0c5e4a8"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q5-chunks2-pat3-steps1000-keepbest-full/261207_045838/slice_vanilla0.1_0_261207_045844/metrics.json",
+      "sha256": "5e381875929623530fa9f455852b92b7e7170d7ff6a828074dc0c83ba41718ce"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q5-chunks2-pat3-steps1000-keepbest-full/261207_045838/slice_vanilla0.1_0_261207_045844/parts/cuda_0.json",
+      "sha256": "76955d0ea4495beee83928069605130e72cc0f10108f1a932043afa4f87ce35c"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q5-chunks2-pat3-steps1000-keepbest-full/result.json",
+      "sha256": "d9b26a2e54d22332cd6d7536156c35efb44811e40318cf9a3e13825044aa6538"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q5-chunks2-pat3-steps1000-keepbest-full/taxdoc8b_200.json",
+      "sha256": "5cac7717fe3bdf1011de6ea55b82006a51817417cbc698b65898c13a7e4f132b"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q5-chunks2-pat3-steps1000-keepbest-full/timing.json",
+      "sha256": "59c3bc02475afab74abe03dabc1ed8b4ecd94cd835f7f6f403f2fe1041c0ca4b"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q6-chunks2-pat3-steps1000-keepbest-full/261207_045828/slice_vanilla0.1_0_261207_045832/eval/metrics_tau0_random1_0.json",
+      "sha256": "c1ba454edf15ecb7df2ccfbc477b045d3e3c12d236e38e9360fc7a764450ed42"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q6-chunks2-pat3-steps1000-keepbest-full/261207_045828/slice_vanilla0.1_0_261207_045832/metrics.json",
+      "sha256": "06747bf1cdecf3be52122d918803ed0f385ac01d9f8d477aabf728f3bcdc3ccd"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q6-chunks2-pat3-steps1000-keepbest-full/261207_045828/slice_vanilla0.1_0_261207_045832/parts/cuda_0.json",
+      "sha256": "e98b234f776bc79d3f9ff7232153c729b489b0243bbdd402bc1b1c42bfb58e8f"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q6-chunks2-pat3-steps1000-keepbest-full/result.json",
+      "sha256": "c5e8f4ca0dff249fd03a18da12c03fd0959d11c85b8156200716fb3f3da937f3"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q6-chunks2-pat3-steps1000-keepbest-full/taxdoc8b_200.json",
+      "sha256": "5cac7717fe3bdf1011de6ea55b82006a51817417cbc698b65898c13a7e4f132b"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-2chunk-1000/q6-chunks2-pat3-steps1000-keepbest-full/timing.json",
+      "sha256": "59c3bc02475afab74abe03dabc1ed8b4ecd94cd835f7f6f403f2fe1041c0ca4b"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q0-chunks1-pat3-full/261207_040430/slice_vanilla0.1_0_261207_040434/eval/metrics_tau0_random1_0.json",
+      "sha256": "1147579b2ca38f2581eed4757d36b395cf102a467bff672b9c8e82ba67526ca3"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q0-chunks1-pat3-full/261207_040430/slice_vanilla0.1_0_261207_040434/metrics.json",
+      "sha256": "8543a920f2fb41bad8c12daab67b0cbaa6202afbe2346bb838aebacaf2790827"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q0-chunks1-pat3-full/261207_040430/slice_vanilla0.1_0_261207_040434/parts/cuda_0.json",
+      "sha256": "4c43ab806d60e50a739b976a0a7d82c6efa93e9897af794e2e48b61ce8c586c3"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q0-chunks1-pat3-full/result.json",
+      "sha256": "e8814fbec34aca6fd727d7638557861244484e1adef9c56babf437c6d80716ae"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q0-chunks1-pat3-full/taxdoc8b_200.json",
+      "sha256": "5cac7717fe3bdf1011de6ea55b82006a51817417cbc698b65898c13a7e4f132b"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q0-chunks1-pat3-full/timing.json",
+      "sha256": "9b9a2fb56e35ac82dcd1c222409f46e0f1cf7060ca4a546f82d4b6fc400ae169"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q1-chunks1-pat3-full/261207_040443/slice_vanilla0.1_0_261207_040448/eval/metrics_tau0_random1_0.json",
+      "sha256": "adef5ab579520a073a745ef99b586b2c5eab9d1339a72e637247b13db681fb2b"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q1-chunks1-pat3-full/261207_040443/slice_vanilla0.1_0_261207_040448/metrics.json",
+      "sha256": "0243e4ced5f51c7d89571327f06df241dcfabd9ec74e97ac2959db27e4b45b20"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q1-chunks1-pat3-full/261207_040443/slice_vanilla0.1_0_261207_040448/parts/cuda_0.json",
+      "sha256": "f765efe03c8e06bf014512af5b6f1f570316695432eeeb69f3df5ce5f967dc63"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q1-chunks1-pat3-full/result.json",
+      "sha256": "d6e5cde3da6dc3e8c7dc822963ac9bcdb60474b8072181793c2d1328737395e8"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q1-chunks1-pat3-full/taxdoc8b_200.json",
+      "sha256": "5cac7717fe3bdf1011de6ea55b82006a51817417cbc698b65898c13a7e4f132b"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q1-chunks1-pat3-full/timing.json",
+      "sha256": "9b9a2fb56e35ac82dcd1c222409f46e0f1cf7060ca4a546f82d4b6fc400ae169"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q3-chunks1-pat3-full/261207_040941/slice_vanilla0.1_0_261207_040946/eval/metrics_tau0_random1_0.json",
+      "sha256": "fec18f25ed1522f5359e93e1d6b10a2e7d9c024e87f0d6e8a76702c82e2e03e6"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q3-chunks1-pat3-full/261207_040941/slice_vanilla0.1_0_261207_040946/metrics.json",
+      "sha256": "8059d71bccbf0ca7fa4fba359ac4b45483e1dd3ef308052098c2023116af2bf3"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q3-chunks1-pat3-full/261207_040941/slice_vanilla0.1_0_261207_040946/parts/cuda_0.json",
+      "sha256": "7dbfde8b9a409f9faaa8546a79180b89b01d5ff6fe51e228002ff6f6395d7ace"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q3-chunks1-pat3-full/result.json",
+      "sha256": "20aa7ab8d4675a98c2135c08bb522b961e5e902b200146113bde24fe6f40a704"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q3-chunks1-pat3-full/taxdoc8b_200.json",
+      "sha256": "5cac7717fe3bdf1011de6ea55b82006a51817417cbc698b65898c13a7e4f132b"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q3-chunks1-pat3-full/timing.json",
+      "sha256": "9b9a2fb56e35ac82dcd1c222409f46e0f1cf7060ca4a546f82d4b6fc400ae169"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q4-chunks1-pat3-full/261207_035334/slice_vanilla0.1_0_261207_035339/eval/metrics_tau0_random1_0.json",
+      "sha256": "528c45e7e3d1a7e9d8707dab9157f9e04ec023e6f9acf8d2f5aa1424b584056c"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q4-chunks1-pat3-full/261207_035334/slice_vanilla0.1_0_261207_035339/metrics.json",
+      "sha256": "e9fa19c035d22635c7a4953ebee854f13eb3d3fa3d72db0e0a66899be0a13055"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q4-chunks1-pat3-full/261207_035334/slice_vanilla0.1_0_261207_035339/parts/cuda_0.json",
+      "sha256": "ff2b92929f452e36ec684d385ab52604cd561514e7cc9e817c7c23b499d87e16"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q4-chunks1-pat3-full/result.json",
+      "sha256": "d644afa53e7c58c877547a3f2bddb0fa3a4c9b78386d65b7757ed63703eb9018"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q4-chunks1-pat3-full/taxdoc8b_200.json",
+      "sha256": "5cac7717fe3bdf1011de6ea55b82006a51817417cbc698b65898c13a7e4f132b"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q4-chunks1-pat3-full/timing.json",
+      "sha256": "9b9a2fb56e35ac82dcd1c222409f46e0f1cf7060ca4a546f82d4b6fc400ae169"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q5-chunks1-pat3-full/261207_035337/slice_vanilla0.1_0_261207_035342/eval/metrics_tau0_random1_0.json",
+      "sha256": "1d0018730b5d505eed7fa17b94a61018ef8b4b0d0777494f9a4181bd2ea07a50"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q5-chunks1-pat3-full/261207_035337/slice_vanilla0.1_0_261207_035342/metrics.json",
+      "sha256": "cb5e2aee02e1bf2cf746d57534a1667b8863b592b895943a3b988aadae9a6719"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q5-chunks1-pat3-full/261207_035337/slice_vanilla0.1_0_261207_035342/parts/cuda_0.json",
+      "sha256": "385cb7e289c0c0467d6d3d304f9225b32c2855148a3d5c2aef5d14215566dda8"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q5-chunks1-pat3-full/result.json",
+      "sha256": "cc4aa1ef785d1b91278235b8ee57113d12f4dc1dd1d7d55ed520b83c772418f6"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q5-chunks1-pat3-full/taxdoc8b_200.json",
+      "sha256": "5cac7717fe3bdf1011de6ea55b82006a51817417cbc698b65898c13a7e4f132b"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q5-chunks1-pat3-full/timing.json",
+      "sha256": "9b9a2fb56e35ac82dcd1c222409f46e0f1cf7060ca4a546f82d4b6fc400ae169"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q6-chunks1-pat3-full/261207_035340/slice_vanilla0.1_0_261207_035345/eval/metrics_tau0_random1_0.json",
+      "sha256": "0ac3dcf9282989be2da03b2ba0c9fb61ef96c2e64ed41e67d21a35dd28da5b04"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q6-chunks1-pat3-full/261207_035340/slice_vanilla0.1_0_261207_035345/metrics.json",
+      "sha256": "5b970442db7d33fff9ce10c7a214628fcf99e2b8e5ea5e0b331cc6ee659e3626"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q6-chunks1-pat3-full/261207_035340/slice_vanilla0.1_0_261207_035345/parts/cuda_0.json",
+      "sha256": "18765ed7737fb55ce77e740fa24d4f1b8223f21c87011fa2485fdb9b62d72df0"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q6-chunks1-pat3-full/result.json",
+      "sha256": "e4a8684e99d11474fd87269a953970412f46e54645e973726ea661c47c5937cb"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q6-chunks1-pat3-full/taxdoc8b_200.json",
+      "sha256": "5cac7717fe3bdf1011de6ea55b82006a51817417cbc698b65898c13a7e4f132b"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-full/q6-chunks1-pat3-full/timing.json",
+      "sha256": "9b9a2fb56e35ac82dcd1c222409f46e0f1cf7060ca4a546f82d4b6fc400ae169"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-pat0/q2-chunks1-pat0/261207_032404/slice_vanilla0.1_0_261207_032409/eval/metrics_tau0_random1_0.json",
+      "sha256": "ba702744392f12971113a20a5a7d0ceb48c5daf6f76295939a0a14503f04fa9f"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-pat0/q2-chunks1-pat0/261207_032404/slice_vanilla0.1_0_261207_032409/metrics.json",
+      "sha256": "50f875c48663de514b81c2b668c05d3d6c131352974d7478eca010c74d8f5673"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-pat0/q2-chunks1-pat0/261207_032404/slice_vanilla0.1_0_261207_032409/parts/cuda_0.json",
+      "sha256": "51598768f60e19e63c4cf94dd42c1d69d2810a508e1ac11e5708da6592185df0"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-pat0/q2-chunks1-pat0/result.json",
+      "sha256": "c04fbe07a0ecbef43e2a61523a8a1ce61cc87a5b991701fb70d0aa4a2e8527cb"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-pat0/q2-chunks1-pat0/taxdoc8b_200.json",
+      "sha256": "5cac7717fe3bdf1011de6ea55b82006a51817417cbc698b65898c13a7e4f132b"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-pat0/q2-chunks1-pat0/timing.json",
+      "sha256": "9b9a2fb56e35ac82dcd1c222409f46e0f1cf7060ca4a546f82d4b6fc400ae169"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-q7/latency_sweep.json",
+      "sha256": "d3238ddc866c71cfbdaec9ddbba94b4aa5ba275f2f0005a3480e6900468f9634"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-q7/q7-chunks1/261207_023949/slice_vanilla0.1_0_261207_023953/eval/metrics_tau0_random1_0.json",
+      "sha256": "37de7b475f4cda28efcc94190508a37657a7b0cd1d30d526f3315569a1394926"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-q7/q7-chunks1/261207_023949/slice_vanilla0.1_0_261207_023953/metrics.json",
+      "sha256": "5ee32fd71dd85fd79255e6410734e6a8add3e9788690dc13ce3deb7f835d82e5"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-q7/q7-chunks1/261207_023949/slice_vanilla0.1_0_261207_023953/parts/cuda_0.json",
+      "sha256": "9e993860a48e4fdac976d317473679af2223607409de09e163ec63ffa44c74d0"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-q7/q7-chunks1/result.json",
+      "sha256": "22f436d2fa520a602d17809bf251288629b9212d22f9ed5cf1e8821065026263"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-q7/q7-chunks1/taxdoc8b_200.json",
+      "sha256": "5cac7717fe3bdf1011de6ea55b82006a51817417cbc698b65898c13a7e4f132b"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-q7/q7-chunks1/timing.json",
+      "sha256": "319a8ebe0017182747fd183d827870fff69584d6d8616ea2b8ac805e41dfeccb"
+    },
+    {
+      "path": "results/final/hijackkv-8b/modal-hijackkv-q7/recompute_sweep.json",
+      "sha256": "d4d7a61e91174e5d399be9b3d198488f64735f13683dee2b4ed10b73eb957c33"
+    },
+    {
+      "path": "results/final/profile-t4/profile-t4-atk_suite-20261207.json",
+      "sha256": "3b6277a2d1f2e247dcc3b68a3279ecc271f85113376aa78a69a68a29268767dc"
+    },
+    {
+      "path": "results/final/profile-t4/profile-t4-atk_timing-20261207.json",
+      "sha256": "4c4b33da0ac7d19e49b9291d0f4a87ab811147df083f4baaa1d20b723be1ab47"
+    },
+    {
+      "path": "results/final/profile-t4/profile-t4-b320a-20261207.json",
+      "sha256": "285d39dd58c291435d9c9fde19c62076a9a0922f89badba6ba5fe1beae444539"
+    },
+    {
+      "path": "results/final/profile-t4/profile-t4-b320b-20261207.json",
+      "sha256": "9395a4f8f22a890e0c9ed28f3c13d898addad7c5325addc3b93a1f1f3eb0191e"
+    },
+    {
+      "path": "results/final/profile-t4/profile-t4-b64a-20261207.json",
+      "sha256": "261248497698221e6b37ce0faed015e7a524be3a6366ae0f7e77fbb2b47e1866"
+    },
+    {
+      "path": "results/final/profile-t4/profile-t4-b64b-20261207.json",
+      "sha256": "46681e42b65b28eadf6b80d4ee1c9cce1735b391c32517780c0ec3f6bd0b74d9"
+    },
+    {
+      "path": "results/final/profile-t4/profile-t4-light2-20261207.json",
+      "sha256": "345b781ddf181ff4121fc2cd1320cf9b9b2b6f7e65ace82538d07040a827b3d0"
+    },
+    {
+      "path": "results/final/profile-t4/profile-t4-light4-20261207.json",
+      "sha256": "94d6c99bcb41829f5b4c6d9a51a923cc176bd1f4f93b9fa5be61458e3828b40f"
+    },
+    {
+      "path": "results/final/profile-t4/profile-t4-llama1b-20261207.json",
+      "sha256": "4c3cfd5b12e38343603281f5e3c6a64886b1e3303f02eb07978fcff5616989bb"
+    },
+    {
+      "path": "results/final/profile-t4/profile-t4-llama3b-20261207.json",
+      "sha256": "4f0990c7b54c732419dd82a18bd6e4e523c7904e64a0ef4fa73ec8aa12492ba2"
+    },
+    {
+      "path": "results/final/serving-l4/salt-performance-kvcloak-l4-20261207.json",
+      "sha256": "783de2844a38894a4d44b202c4072451f783d153976d71416bdb58c5b7e04d68"
+    },
+    {
+      "path": "results/final/serving-l4/salt-performance-naive-l4-20261207.json",
+      "sha256": "8320f8d7c243aecfb2f5c918741f7342e55d16a779387a08ca7b2831803b3bc8"
+    },
+    {
+      "path": "results/final/serving-l4/serving-cache-kvcloak-chat-l4-20261207.json",
+      "sha256": "17e2a263e994062148f50c89523b32027a2308395e2d549aa5816b29345e8926"
+    },
+    {
+      "path": "results/final/serving-l4/serving-cache-kvcloak-document-l4-20261207.json",
+      "sha256": "0d15d42a0a8496079ff92d64282fddbafde4eac63713795ff3af491095038bae"
+    },
+    {
+      "path": "results/final/serving-l4/serving-cache-naive-l4-20261207.json",
+      "sha256": "b4a0860391d15bd1a4919539fd7fc0371115515235a1b1253a389b22383e3353"
+    },
+    {
+      "path": "results/final/validation/validation-combined-20261207.json",
+      "sha256": "f100e6a9f111b274762f600c30fe038cfa5ce4411d420c34238892749a68a7ff"
+    },
+    {
+      "path": "results/final/validation/validation-insomnia-cpu-early_bird.json",
+      "sha256": "07a0c30ea1fd455b8467ed10e0399e7748d7327310cf3de6daecd359f49cc5c4"
+    },
+    {
+      "path": "results/final/validation/validation-l4-all-20261206.json",
+      "sha256": "a94ec9177dbfd14696d96619a15c8d9863b269df8015134a41b3046216a48ca8"
+    },
+    {
+      "path": "src/kvshield/cacheprune.py",
+      "sha256": "d16d7cde828351b49f0fba76df2fb2af1dab1bf06e8a7e6ddb115b5d0b70b486"
+    },
+    {
+      "path": "src/kvshield/compression.py",
+      "sha256": "c2025f8c66e00f69699f1fe40193237d6d9a0668704ffd0d243c417cb8aa8d2d"
+    },
+    {
+      "path": "src/kvshield/confidentiality.py",
+      "sha256": "77ae4ec0e425829fa76ead2f550a0487506efbb84310945762eb8d0e0afa691f"
+    },
+    {
+      "path": "src/kvshield/defenses.py",
+      "sha256": "b80693bba1067429abc353b9c441d61bfd0aa3a192cb9979e29dcec54e7ee28b"
+    },
+    {
+      "path": "src/kvshield/document_cache.py",
+      "sha256": "11421ba33c9928b0de9c3c393985d2f2b4dba9e057c367c04d83915dbfa5b51c"
+    },
+    {
+      "path": "src/kvshield/kv_reconstruction.py",
+      "sha256": "34527ce44bd6fa8b0f9cb25221b1bfde2739d85700c5f2d864c4238b916f6622"
+    },
+    {
+      "path": "src/kvshield/shield.py",
+      "sha256": "b9150ab30708277cadd0275de7c1f7075f5e1358618a653bc1fe4810ebb3cf8b"
+    },
+    {
+      "path": "src/kvshield/taxdoc.py",
+      "sha256": "bf73daba3eac552e95e01b0ce3f032e11d0fb60bbbc2d8f02c16bc7f5c5082c8"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+build/
+__pycache__/
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+report.pdf
+kvshield-stala-source.zip

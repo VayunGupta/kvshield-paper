@@ -1,0 +1,58 @@
+# KV-Shield STALA full-paper draft
+
+The manuscript is **“KV-Shield: Testing Security Boundaries and Defense Trade-offs in LLM KV Caches.”** It analyzes the repository evidence available on 7 December 2026. No model experiments were rerun to write it.
+
+- `report.pdf`: locally compiled anonymous draft, eight main-text pages followed by references and appendices. This generated file is ignored by Git; use Overleaf’s compiled PDF or run `make` for the current version.
+- `main.tex`, `appendix.tex`, `references.bib`: editable manuscript and primary-source references.
+- `build_evidence.py`: extracts saved numerical evidence and plots; does not load models.
+- `generated/profiles.csv`: raw-derived L4/T4 profile summaries and paired cost changes.
+- `generated/validation-checks.csv`: the 71 individual validation expectations.
+- `evidence-manifest.json`: SHA-256 inventory of measurement and implementation sources, including underlying raw artifacts and derived files. Entries are not independent experiments.
+- `PREPARATION_NOTES.md`: claims audit, missing evidence, and submission preparation.
+
+The framing is an empirical testbed and defense evaluation, including negative results. Published attacks and defense algorithms are attributed; the paper does not claim to have invented them. It distinguishes the implemented Safe-CAM adapter from the published benchmark and the optional secret-span filter from compression.
+
+## GitHub and Overleaf synchronization
+
+This private paper repository is [VayunGupta/kvshield-paper](https://github.com/VayunGupta/kvshield-paper). The [course repository](https://github.com/networks-for-ai-coms6998-hw/project-KV-Shield) tracks it as the `report/` submodule.
+
+In Overleaf, use **New Project → Import from GitHub → VayunGupta/kvshield-paper**. Set the main document to `main.tex` and the compiler to pdfLaTeX. Overleaf must be linked to the GitHub account with access to this private repository. If an existing Overleaf project was created from a ZIP, import a new GitHub-backed project: Overleaf cannot attach an existing project to an existing repository.
+
+After editing, use **Integrations → GitHub → Push Overleaf changes to GitHub**. The course repository’s **Sync paper submodule** Action checks this repository every five minutes and commits any newer `main` reference. GitHub schedules can run late. To update immediately, open that Action in the course repository and click **Run workflow**. This synchronization fetches commits only; it does not compile or execute paper code. It uses a read-only deploy key for this repository and the course workflow’s built-in token to update the course reference.
+
+To update your local course checkout after the Action runs:
+
+```sh
+git pull --ff-only
+git submodule update --init report
+```
+
+When editing locally inside `report/`, first switch to `main`, pull with `--ff-only`, commit, and push in this repository. Only then update and commit the submodule reference in the course repository, or let the Action do it. `git submodule update` usually checks out a detached commit.
+
+## Build
+
+From this paper repository:
+
+```sh
+make
+```
+
+The committed figures and CSVs make the paper compile independently of the experiments. To refresh evidence, point the extractor at a checkout of the course repository:
+
+```sh
+python build_evidence.py --results-root /path/to/project-KV-Shield
+```
+
+When this repository is checked out as the course repository’s `report/` submodule, the extractor finds its parent automatically.
+
+The extractor needs Python with Matplotlib. The manuscript needs pdfLaTeX, BibTeX, and standard TeX packages (Times, AMS, booktabs, TikZ, cite, hyperref). Generated measurements are committed as readable CSVs; the existing plot PDF permits a LaTeX-only rebuild. The build directory is ignored.
+
+For Overleaf, upload `main.tex`, `appendix.tex`, `references.bib`, `IEEEtran.cls`, and the `figures/` directory, and select `main.tex` as the main document. The Python script and model dependencies are not required to compile.
+
+## Format and source provenance
+
+The [official STALA 2027 CFP](https://www.ndss-symposium.org/ndss2027/submissions/cfp-stala/) specifies full papers of up to eight pages excluding references and appendices, anonymous review, and the NDSS format. Its listed deadline is **11 December 2026, 23:59 AoE** (12 December, 06:59 EST).
+
+`IEEEtran.cls` was downloaded from the [official NDSS 2027 template page](https://www.ndss-symposium.org/ndss2027/submissions/templates/) using its `IEEEtran-4.cls` link. `ndss2027-template.tex` preserves the original template, including its license and contribution notices; it is not the paper entry point. The actual manuscript uses that class with Times at 10 pt, letter paper, and its standard two-column dimensions. The first-page block is explicitly a review draft notice: it does not invent a publication DOI or copy the main symposium's ISBN as if it belonged to STALA. Reconcile the final notice with any workshop-specific instructions supplied by the chairs.
+
+The compiled PDF has anonymous author text and PDF author metadata, and no repository URL or local account path. Anonymity of the broader project name and any released artifact still needs author review. Do not submit the local preparation notes or the unmodified sample template as part of the paper.

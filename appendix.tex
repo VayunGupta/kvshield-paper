@@ -1,0 +1,94 @@
+\section{Evidence Inventory and Reproduction}
+\label{app:evidence}
+This appendix records which artifact supports each class of claim. Paths are relative to the repository root. The accompanying \code{evidence-manifest.json} records hashes so that a changed result is distinguishable from a changed interpretation. Older prose summaries can lag the JSON artifacts. In particular, \code{docs/security-performance.md} omits the final T4 profiles and juxtaposes answer scores with different generation caps. The manuscript uses the final JSON and same-run baselines instead.
+
+\begingroup\raggedright
+
+\par\medskip\noindent\textbf{E1: Validation expectations.}\par\smallskip
+\path{results/final/validation/validation-combined-20261207.json}. Contains the 71 expectations, their classifications, and outcome evidence. It combines the L4 run with CPU Early Bird and saved 8B HijackKV results; the labels do not imply one hardware platform for all recorded source measurements.
+
+\par\medskip\noindent\textbf{E2: Cache-read mechanism.}\par\smallskip
+\path{src/kvshield/kv_reconstruction.py}, \path{src/kvshield/attacks.py}, and E1. Stock compression budget 64 still yields exact value-collision recovery. Upstream least-squares inversion and layer-zero vocabulary matching are separate attack implementations.
+
+\par\medskip\noindent\textbf{E3: Useful secret filtering.}\par\smallskip
+\path{results/final/defense-profile-l4/safecam-filter-b320/suite-safecam-droppii-budget320-20261207.json} and the corresponding \path{defense-profile-safecam-filter-b320-20261207.json}. Security and serving profiles are separate experiments at the same named compression/filter settings, not a full-stack attack evaluation.
+
+\par\medskip\noindent\textbf{E4: Selective-sharing oracle.}\par\smallskip
+The CachePrune section in \path{results/final/defense-profile-l4/defense-profile-20261207.json}; implementation in \path{src/kvshield/cacheprune.py}. Final-layer attention annotations and manually supplied masks operate over real KV segments. E1 separately contains masking outcomes for the timing sandbox.
+
+\par\medskip\noindent\textbf{E5: Serving-route attacks.}\par\smallskip
+\path{results/final/serving-l4/serving-cache-naive-l4-20261207.json}, \path{serving-cache-kvcloak-document-l4-20261207.json}, and \path{serving-cache-kvcloak-chat-l4-20261207.json} in the same directory. Each route stores attempted trials, prerequisites, calibration, and paired comparisons. Both policies must calibrate on a pair.
+
+\par\medskip\noindent\textbf{E6: Utility budgets.}\par\smallskip
+\path{results/final/defense-profile-l4/safecam-budget-sweep/} and the budget-128 CSVs under \path{safecam-b128/}. The latter has no copied-back JSON. Auxiliary W-2 study: \path{results/archive/safe-cam-w2-budget128-20261206.json} and \path{results/archive/safe-cam-w2-mac-*.json}. These have different fixtures from the serving study and must not be pooled.
+
+\par\medskip\noindent\textbf{E7: Residual likelihood probe.}\par\smallskip
+\path{results/archive/drop-leak-probe-l4-20261206.json}; supporting T4 and Mac probes are in the same archive. E1 includes the final top-one recovery expectations for 12 victims. Chance-level rank performance for one probe is not an independence test between cache and secret.
+
+\par\medskip\noindent\textbf{E8: Cross-model reuse.}\par\smallskip
+\path{results/final/cross-model/cross-model-llama32-chat64-t4-values-20261206.json}, its \path{t4-full} counterpart, and the Mac run. Fitting uses 64 chats; calibration uses 36 synthetic probes; evaluation uses four probes. Supporting fit diagnostics: \path{results/archive/vreparo-diagnostic-llama32-values-chat64-20261206.json}. The serving-cost correction study is \path{results/final/defense-profile-l4/defense-profile-cross-model-llama32-20261207.json}.
+
+\par\medskip\noindent\textbf{E9: 8B hijacking and recomputation.}\par\smallskip
+\path{results/final/hijackkv-8b/hijackkv-8b-modal-20261207.json}. Raw runs reside in its \path{modal-hijackkv-*} subdirectories. The successful question's recomputation and latency sweeps are \path{modal-hijackkv-q7/recompute_sweep.json} and \path{latency_sweep.json}. The summary script selects valid runs; the denominator is eight questions, not eight uniformly repeated trials.
+
+\par\medskip\noindent\textbf{E10: L4 serving profile.}\par\smallskip
+\path{results/final/defense-profile-l4/defense-profile-20261207.json}, \path{defense-profile-sweep-20261207.json}, budget-sweep files, and E3. The profile-report CSVs are derived outputs, not additional independent experiments.
+
+\par\medskip\noindent\textbf{E11: T4 serving profile.}\par\smallskip
+\path{results/final/profile-t4/profile-t4-light2-20261207.json}, \path{profile-t4-light4-20261207.json}, and \path{profile-t4-b64a-20261207.json}/\path{b64b} and \path{b320a}/\path{b320b} counterparts. Salting-specific L4 studies are \path{results/final/serving-l4/salt-performance-*-l4-20261207.json}.
+
+\par\medskip\noindent\textbf{E12: Larger-model cost.}\par\smallskip
+\path{results/final/profile-t4/profile-t4-llama1b-20261207.json} and \path{profile-t4-llama3b-20261207.json}. These are 1B/3B serving costs, distinct from the 8B HijackKV cache-reuse microbenchmark.
+
+\par\medskip\noindent\textbf{E13: Combined preset attack profile.}\par\smallskip
+\path{results/final/profile-t4/profile-t4-atk_suite-20261207.json} and \path{profile-t4-atk_timing-20261207.json}. The preset uses budget 64, and its utility fails. Neither file evaluates HijackKV or the complete budget-320/filter stack.
+\endgroup
+
+\subsection{Regeneration workflow}
+The paper's extraction script reads saved artifacts; it does not load model weights or rerun attacks. Run it from the repository root:
+\begin{quote}
+\path{.venv/bin/python}\\
+\path{report/build_evidence.py}
+\end{quote}
+It writes profile CSVs, the source-hash manifest, and the figure below. Run \code{make -C report} to compile with pdfLaTeX and BibTeX. Existing experiment entry points include \path{scripts/validate_attacks_defenses.py}, \path{scripts/defense_profile_experiment.py}, \path{scripts/serving_cache_experiment.py}, \path{scripts/cross_model_experiment.py}, and \path{scripts/make_hijackkv_8b_summary.py}. The Colab notebooks preserve the GPU workflows; regenerating experiments requires the appropriate model access and hardware, unlike regenerating the manuscript.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/paired-cost.pdf}
+\caption{Recomputed T4 paired TTFT changes (left) and 8B saved-cache recomputation TTFT (right). T4 bars show medians with min--max repetition ranges, not confidence intervals. Each compression series uses its own same-run baseline. The 8B line measures one cache with 30 timed repetitions per setting and is separate from the application serving profiles.}
+\label{fig:cost}
+\end{figure*}
+
+\section{Additional Controls and Interpretation}
+\subsection{A compact security-outcome matrix}
+Table~\ref{tab:outcomes} intentionally avoids an aggregate success score. A dash means no claim is established here, rather than security or insecurity. ``No exact SSN'' retains the caveat that other information may be recoverable. A control can protect one observation while leaving another visible.
+
+\begin{table*}[t]
+\centering
+\caption{Selected observed outcomes. Sandbox timing results have six seeds; cache-read results are configuration-specific deterministic runs. ``Full'' denotes the three cache-read attacks, not the full combined defense stack.}
+\label{tab:outcomes}
+\begin{tabular}{@{}p{.24\textwidth}p{.23\textwidth}p{.22\textwidth}p{.22\textwidth}@{}}
+\toprule
+Control & Exposed-cache probes & Timing/reuse probes & Qualification \\
+\midrule
+No defense & Full exact-SSN recovery & Shared timing recovery 6/6 & Positive controls depend on cap \\
+KV-Cloak & No exact SSN with three decoders & Shared serving timing still succeeds & Unfused adapter; no adaptive denoiser \\
+Isolation / tenant salting & Research read denied & Private timing recovery 0/6 & Duplicates private state; public approval separate \\
+Timing noise & --- & All three families still succeed 6/6 & This noise policy only \\
+Selective sharing & --- & Candidate oracle blocked; public detection persists & Supplied masks; instrumented pool \\
+Stock Safe-CAM, budget 64 & Value collision still recovers SSN & --- & Serving field accuracy 0/3 \\
+Safe-CAM, 320 + filter & No exact SSN with three decoders & --- & Same-run utility retained; full stack ungraded \\
+Confidentiality boundary & Declared SSN withheld & Private recovery blocked; detection persists & Supported matches only \\
+VReparo & --- & --- & Repairs selected V-only refusals, not confidentiality \\
+Full recomputation & --- & --- & Repairs one hijacked 8B question \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Additional cost results}
+The lab selective-sharing pool takes approximately 87 ms to build versus 36 ms unrestricted, an increase of 138\%, and stores 1.8 MB rather than 3.7 MB for its 82-token record. This is pool-build cost, not application TTFT. The L4 cross-model profile reports approximately 9 ms correction overhead per request with a one-time fit of about 64 s per mode. Raw reuse, corrected reuse, and native fallback generate different numbers of tokens; their total request times are not valid overhead ratios. In that profile, exact SSN disclosures across four probes fall from two under raw reuse to one under correction or fallback, while both direct private probes refuse after correction. The remaining disclosure is consistent with native-model weakness.
+
+The L4 budget-320/filter combined stack has ingest increase of approximately 1,801\%, TTFT increase 1,585\%, throughput decrease 86\%, and shared-pool increase 55\%, with no public-answer accuracy loss against its same-run baseline. The corresponding T4 stack has ingest increase 1,055\%, TTFT increase 1,366\%, and throughput decrease 85\%. These costs do not inherit the security results of the unusable budget-64 preset.
+
+\subsection{Readiness of the evidence}
+The current artifact establishes working positive controls for its principal cache-read probes, private reuse channels, a direct cross-model refusal contrast, and one 8B hijack. It does not establish a uniform defense ranking across all attacks. The strongest follow-up would hold the usable stack fixed, retain its utility questions and generation cap, and run every applicable attack and negative control against that same configuration. An adaptive evaluation should include stronger residual-state decoders, unsupported secret encodings, public-prefix membership inference, and chosen-input obfuscation attacks under the implementation's actual secret lifetime. Concurrency, batching, and external transport would then test whether the observed cost ordering and timing validity gates survive production-like scheduling.

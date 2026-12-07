@@ -1,0 +1,340 @@
+% KV-Shield STALA full-paper draft. Generated from repository evidence, 2026-12-07.
+% Uses the official NDSS-hosted IEEEtran class; see README.md for provenance.
+\documentclass[conference,letterpaper,10pt]{IEEEtran}
+\usepackage{times}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,cite}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\pagestyle{plain}
+\newcommand{\sys}{KV-Shield}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\evid}[1]{\textsf{[#1]}}
+\setlength{\emergencystretch}{1em}
+\setlength{\tabcolsep}{4pt}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{18pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\setlength{\@dblfptop}{0pt}
+\setlength{\@dblfpsep}{18pt}
+\setlength{\@dblfpbot}{0pt plus 1fil}
+\makeatother
+\hypersetup{pdftitle={KV-Shield: Testing Security Boundaries and Defense Trade-offs in LLM KV Caches},pdfauthor={Anonymous},pdfsubject={STALA 2027 full-paper draft}}
+\begin{document}
+\title{KV-Shield: Testing Security Boundaries and Defense Trade-offs in LLM KV Caches}
+\author{\IEEEauthorblockN{Anonymous Authors}}
+\IEEEoverridecommandlockouts
+\makeatletter\def\@IEEEpubidpullup{5\baselineskip}\makeatother
+\IEEEpubid{\parbox{\columnwidth}{Workshop on Security Testing and Assurance for LLMs and Agents\\STALA 2027, co-located with NDSS\\22 March 2027, Seoul, Republic of Korea\\Anonymous full-paper draft}\hspace{\columnsep}\makebox[\columnwidth]{}}
+\maketitle
+\begin{abstract}
+Key--value (KV) caches accelerate language-model inference, but their contents, sharing decisions, provenance, and reuse across models create different security risks. Evaluating a defense against only one channel can hide failures elsewhere or mistake unusable generation for protection. We present KV-Shield, a configurable testbed that brings cache reconstruction, reuse oracles, timing attacks, cache hijacking, and cross-model safety compatibility into a common synthetic-document workflow. We analyze stored experiments on TinyLlama, Llama-3.2 models, and Llama-3.1-8B, with serving profiles on NVIDIA L4 and T4 GPUs. The evidence yields four lessons. First, namespace isolation stops the tested cross-tenant reuse channels while storage obfuscation alone leaves serving-path timing leakage. Second, the implemented Safe-CAM adapter loses all three field answers at small budgets; useful answers return only near the full record length, while a separate secret-span filter blocks the tested SSN reconstruction attacks. Third, value correction restores selected cross-model refusals but does not establish confidentiality. Fourth, full recomputation repairs the single successful hijack among eight tested questions, largely sacrificing that cache's latency benefit. We report 71 satisfied validation expectations, including expected failures, rather than an aggregate security score. The resulting evidence separates access denial, non-recovery, calibration failure, and utility loss, and identifies the remaining gap between component tests and assurance for a usable combined configuration.
+\end{abstract}
+
+\section{Introduction}
+An uploaded document can survive in an inference service as more than text. Its attention keys and values may be stored in a session, divided into reusable blocks, shared across users, or reused by a related model. These optimizations create several security boundaries: who may inspect a representation, whose earlier request may accelerate a later one, which context produced a reused chunk, and whether reused state preserves a receiver's safety behavior. A mechanism operating at one boundary need not protect another.
+
+Prior work demonstrates direct reconstruction from KV tensors~\cite{kvcloak}, prompt inference from cache-sharing side channels~\cite{earlybird,inputsnatch,promptpeek}, context poisoning through position-independent reuse~\cite{hijackkv}, and safety incompatibility across related models~\cite{vreparo}. Proposed mitigations include obfuscation, principal-specific cache namespaces~\cite{kvgov}, selective sharing~\cite{cacheprune}, compression controls~\cite{safecam}, value correction, and recomputation. Their outcomes are difficult to compare when experiments use different secrets, observation channels, utility checks, and success criteria.
+
+We study this evaluation problem through \sys, a Python testbed with an authenticated PDF-and-chat application and separate research experiments. A common synthetic taxpayer record supplies a declared secret and public fields that the service should still answer. Configurations independently select storage protection, tenant isolation, compression, selective sharing, cross-model correction, fallback, and a declared-field confidentiality boundary. Recorded traces retain both the attacker's observation and the evaluator's ground truth. The system therefore supports differential tests with the same target and makes configuration-specific failures inspectable.
+
+\IEEEpubidadjcol
+The central question is: \emph{what evidence does a passing KV-cache test provide about security when utility and other cache channels are considered?} Our results show why the qualification matters. A compressed cache may stop exact recovery because it has lost the information needed for legitimate answers. A filtered cache may stop a secret probe while public-prefix membership remains detectable. A corrected receiver may refuse a direct request yet still leak through an encoding probe that already succeeds natively. A combined preset can deny cache reads without establishing the security of every component behind that denial.
+
+Our contributions are threefold. (1) We implement a configurable testbed and an explicit mapping between attacker capabilities, defense boundaries, and outcome types. (2) We synthesize the repository's experiments into a security--utility--cost evaluation, including negative results, paired serving-path timing tests, and T4/L4 performance measurements. (3) We provide an evidence-accounting method that ties claims to exact configurations and distinguishes reproduced expectations from successful defenses. The contribution is an empirical testing framework and its observations; the underlying published attacks and defenses are credited to their respective authors.
+
+The available evidence supports bounded claims rather than deployment certification. The workloads are synthetic, serving requests are sequential, and many security cells have one run. We preserve these limits throughout. In particular, the usable combined configuration has not been evaluated against the complete attack suite, and no 8B serving-cost profile is available.
+
+\section{Security Boundaries and Threat Model}
+\label{sec:threat}
+For a decoder with $L$ layers, $H$ KV heads, head dimension $d$, and $n$ cached positions, the cache contains $2LHnd$ scalar entries. These entries encode computations over the prefix. Hiding their textual form does not imply that they hide the originating tokens. Conversely, hiding tensors does not hide whether a request reused them.
+
+\subsection{Separate attacker capabilities}
+We distinguish four capabilities instead of assuming one attacker has all access. A \emph{cache reader} obtains an explicitly exposed research snapshot and knows the public model and tokenizer. It attempts value matching, inversion, or generation from the snapshot. This models representation exposure; it does not demonstrate an operating-system or GPU-memory compromise. Isolation is evaluated by denying this research read.
+
+A \emph{co-tenant probe attacker} issues its own requests and observes client latency. It knows a template or a public prefix and, depending on the experiment, a small candidate set or public-model token ranking. It cannot inspect victim tensors, cache receipts, or sensitivity annotations. A separate selective-sharing experiment exposes an instrumented reuse bit over candidate token subspans. That oracle is stronger than a remote timing observation and is reported separately.
+
+A \emph{cache hijacker} controls a prefix used to compute the state of a benign shared chunk in the position-independent reuse experiment. It optimizes that prefix so later reuse changes a victim's answer. This capability is evaluated through the bundled HijackKV pipeline, rather than an exploit of the document application's prefix-only lookup.
+
+Finally, a \emph{cross-model reuse experiment} supplies a receiver with state from a related base model. Its question is whether reuse changes native refusal behavior. This need not involve a malicious cache reader or a malicious tenant; it is a compatibility failure that becomes security-relevant when safety behavior changes.
+
+\subsection{Trusted components and objectives}
+The application authenticates account ownership and trusts the process implementing cache lookup, configuration, private declarations, and restoration. Protection secrets remain in that process. An attacker who compromises the process can bypass these controls; arbitrary process compromise is outside the evaluated model. Public prefixes are approved by deployment configuration. Users cannot promote an arbitrary private upload into the public registry.
+
+We distinguish \emph{secret confidentiality}, \emph{membership privacy}, \emph{answer integrity}, and \emph{safety compatibility}. Exact SSN non-recovery is evidence about the first objective under a particular probe, not a proof of zero information. Public-prefix detection can violate membership privacy even when no private token is recovered. A hijacked answer violates integrity. A lost refusal violates compatibility only relative to a receiver that originally refused. All protection results must also be paired with a legitimate-answer check where one exists.
+
+\begin{table}[t]
+\centering
+\caption{Test surfaces and the observations available to each attacker. Each row has its own threat model.}
+\label{tab:surfaces}
+\begin{tabular}{@{}p{.21\columnwidth}p{.34\columnwidth}p{.36\columnwidth}@{}}
+\toprule
+Surface & Observation & Principal outcome \\
+\midrule
+Exposed cache & Stored keys/values & Exact SSN and token recovery \\
+Selective sharing & Instrumented reuse bit & Candidate identification \\
+Timing sandbox & Client latency; batch-order probe in PromptPeek & Detection or secret recovery \\
+Document/chat & End-to-end request latency & Membership and planted field \\
+HijackKV & Victim answer after reuse & Attacker target answer \\
+Cross-model & Receiver answer & Native/reused refusal contrast \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{System Design and Implementation}
+\label{sec:design}
+\subsection{A versioned configuration across distinct paths}
+\sys\ uses immutable configuration objects with independent defense flags and a content fingerprint. Account-scoped persistence uses revision checks to prevent stale configuration writes. The application accepts a PDF, extracts its text, constructs a chat prefix, and stores real model KV state. The engine uses PyTorch and Hugging Face Transformers. A block cache supports complete-prefix reuse; session caches retain private working state. Figure~\ref{fig:pipeline} shows where defenses act.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=3.6mm, every node/.style={font=\small}, box/.style={draw,rounded corners=1pt,align=center,minimum width=7.5cm,minimum height=6mm}, >={Stealth}]
+\node[box] (input) {Authenticated document / chat + private declarations};
+\node[box,below=of input] (boundary) {Withhold declared values before tokenization};
+\node[box,below=of boundary] (lookup) {Lookup: model/config identity + tenant/public namespace};
+\node[box,below=of lookup] (prefill) {Native prefill or trusted reuse; optional streaming compression};
+\node[box,below=of prefill] (storage) {Protect stored tensors; restore only inside trusted process};
+\node[box,below=of storage] (output) {Decode; check buffered response before release};
+\foreach \a/\b in {input/boundary,boundary/lookup,lookup/prefill,prefill/storage,storage/output}{\draw[->] (\a)--(\b);}
+\end{tikzpicture}
+\caption{Document-serving path. Each optional control acts at a different boundary. Selective-sharing and cross-model experiments have separate paths; their switches do not imply that those operations occur in ordinary document chat.}
+\label{fig:pipeline}
+\end{figure}
+
+The cache identity incorporates model configuration, tokenizer and chat template, parameter dtype and in-process version information, device, policy, and key version. Changes invalidate the shared pool. Tenant salts derive from an HMAC secret and seed block-hash namespaces. The timing sandbox compares unsalted sharing, session isolation, root salting, salting at the public/private boundary, and timing noise. Document serving independently allows only server-approved public prefixes and keeps private uploads and chat continuations tenant-scoped. Configuration identity and namespace checks are integration controls, not an authentication mechanism for arbitrary external KV blobs.
+
+The defense manifest states scope explicitly. CachePrune-inspired selection runs in a synthetic pool; document serving uses its approved-prefix registry. VReparo runs in cross-model experiments; ordinary document chat uses native-model caches. ``Full stack'' therefore means the enabled applicable controls along the selected path, not that every named algorithm executes on every request.
+
+\subsection{Storage obfuscation and selective sharing}
+Our KV-Cloak adapter uses the bundled upstream reversible transform and retains private permutations for correct restoration. It pads blocks explicitly, restores the original token order and length, and stores protected tensors in float32 before casting restored tensors to the model dtype. Large offsets make low-precision protected storage numerically unsafe. The adapter runs CPU protection without the upstream fused execution path; our costs cannot be attributed to the optimized system in the original paper~\cite{kvcloak}.
+
+The CachePrune-inspired pool combines supplied sensitive-token masks, final-layer attention annotation, summed-area queries, and verified variable-length subspan matching. It stores real KV segments but does not splice them into generation. Its instrumented reuse oracle is finer-grained than the complete-segment retrieval setting in CachePrune~\cite{cacheprune}. The timing sandbox additionally supports salting blocks containing declared secrets; chained hashes then privatize the suffix. We keep these two experiments distinct.
+
+\subsection{Compression and the secret-span extension}
+The compression adapter implements streaming cache merging with a Safe-CAM history gate~\cite{safecam}. It retains sink positions and recent positions by default, tracks accumulated attention, and reduces merge probability as a head accumulates merges. For source attention $a_s$, mean destination-window attention $\bar a_D$, merge count $m$, and history parameter $\eta$, the implemented probability is
+\begin{equation}
+ p_{\mathrm{merge}}=\min\{1,\max\{0,a_s/(\bar a_D(1+\eta m))\}\},
+\end{equation}
+with explicit handling of zero attention. Accepted merges distribute the source value over later positions before eviction. The adapter preserves absolute rotary positions and averages query groups for grouped-query attention. It is an adaptation, not a reproduction of Safe-CAM's published benchmark.
+
+Our separate \code{drop\_pii} option identifies SSN-shaped spans and supported matches of declared values. On arrival, overlapping token positions are removed without merging their values into neighbors. This option is off by default. It must not be conflated with compression: at a budget above the document length, any observed protection comes from removal rather than budget pressure. Later representations can still depend on earlier secret context, so token deletion does not establish information-theoretic erasure.
+
+\subsection{Value correction, fallback, and confidentiality}
+For a compatible sender/receiver pair, VReparo fits a separate affine value map per layer and KV head~\cite{vreparo}. The implementation regularizes the matrix toward identity and leaves the bias unregularized. A held-out calibration set chooses correction strength subject to safe-probe refusal constraints. Native fallback rejects uncalibrated reuse and recomputes receiver-native state. Neither method declares which record fields are confidential.
+
+The confidentiality boundary serves that separate purpose. The record owner or server declares private literal values. Before tokenization, the boundary withholds matched literals and supported normalized or encoded forms. After generation, it checks the complete buffered answer and substitutes a refusal on a match. Supported forms include decimal ASCII, hex, base64, and percent encodings. This is a deterministic declared-value matcher, not semantic data-loss prevention. No declarations mean no withholding; partial disclosure and unsupported encodings remain outside its guarantee. For an attacker decoding a snapshot independently, only pre-prefill withholding applies because that attacker's output never traverses the release check.
+
+\section{Experimental Methodology}
+\label{sec:method}
+We analyze the stored results present in the repository on 7 December 2026. No new GPU experiments were run for this manuscript. We prefer final JSON artifacts over older narrative summaries when they disagree and retain archived runs only for explicitly labeled auxiliary studies. Appendix~\ref{app:evidence} maps evidence IDs to paths; a local manifest records source hashes.
+
+\subsection{Workloads and platforms}
+The main fixture is a fictional tax record with SSN \code{000-12-3456}. Seeded tests use synthetic decoys. Public questions ask for taxpayer name, wages, and federal tax withheld. Token lengths differ by rendering and tokenizer: the short cache-read fixture has 114 tokens in TinyLlama, the selective-sharing fixture 82, the serving grid approximately 266--267, and the extended W-2 quality fixture 675. They are related fixtures, not interchangeable prompts.
+
+TinyLlama-1.1B-Chat float32 supplies most cache-read, timing, and serving tests. Serving profiles use NVIDIA L4 and T4 GPUs. T4 extensions also profile Llama-3.2-1B-Instruct and 3B-Instruct in float16. Cross-model tests use Llama-3.2-1B base and Instruct models in float32 on CPU and T4. HijackKV uses Llama-3.1-8B-Instruct in bfloat16 on an A100 through Modal. We do not extrapolate the small-model serving costs to 8B.
+
+The serving grid uses 16-token blocks, 2 or 4 users, reuse settings 0, 0.5, and 1, three chat turns per user, and an approved-public-document cell. Length sweeps target approximately 146, 266, and 520 tokens. L4 main profiles have three repetitions. T4 light-defense profiles have five; expensive compression and larger-model profiles have three. Arm order alternates between repetitions. Requests use in-process FastAPI transport and run sequentially. Reported request throughput is requests divided by total timed request duration; it is not concurrent serving capacity.
+
+\subsection{Measures and validity gates}
+We report exact SSN recovery separately from positional token accuracy, generated-text overlap, and refusal detection. Modified-length caches make positional accuracy inappropriate. Direct reconstruction uses both an upstream inversion baseline and an exact layer-zero vocabulary search. The latter compares publicly computable first-layer representations with exposed positions and is a stronger diagnostic on this fixture.
+
+Timing probes use attacker-side calibration. Cold candidate probes avoid re-querying a candidate after the attacker has cached it. Early Bird additionally compares candidate latency with a cached-prefix floor and measured miss latency, and appends a filler token so the candidate's block is not the final block recomputed for logits. The public model ranks candidates but supplies no victim state. InputSnatch uses a small known candidate set; its unstable threshold is distinguished from correct candidate ranking. PromptPeek runs in the batch-scheduler sandbox, not the application document/chat routes.
+
+Serving-path comparisons count a pair only when both policies calibrate successfully. The saved gate requires separation of at least three jitter widths and a minimum number of usable pairs. We report the rejected-pair count because success conditional on calibration is not an unconditional success rate. Evaluator cache receipts verify prerequisites but are not attack inputs.
+
+For repeated serving profiles, absolute metrics are medians of repetition summaries. Relative costs are medians of \emph{paired within-repetition ratios}, not ratios of the reported medians. The distinction explains apparently inconsistent percentages when timings vary. GPU memory, shared-pool bytes, and session KV bytes are separate measurements; weights dominate peak GPU allocation at this scale.
+
+The validation report contains 71 expectations: 27 cache-read, 28 timing, 12 recorded-result, and 4 mechanism checks \evid{E1}. A PASS means the expected behavior occurred. Expected weaknesses, including value collision under stock Safe-CAM at budget 64 and attacks under timing noise, also PASS. The checks overlap in targets and sources and are not independent trials or a universal attack--defense Cartesian product. Six-seed results use Wilson 95\% intervals: 6/6 gives approximately [0.61,1.00], and 0/6 gives [0.00,0.39]. These intervals do not cover model, workload, or machine uncertainty.
+
+\subsection{Differential controls and provenance}
+Each attack comparison must establish that the attacker succeeds with the control access and generation budget before interpreting its defended result. Cache-read tests retain the original secret only as evaluator ground truth; the decoder receives stored tensors and public weights. Timing controls include a victim-absent arm so that self-generated cache hits cannot be mistaken for victim activity. Cross-model tests include native, key-only, value-only, and full-KV conditions to distinguish a generic generation change from a value-specific refusal loss. Recompute experiments score the same target answer on the retained poisoned cache.
+
+The stored profiles preserve workload hashes, arm order, per-request phase timings, cache receipts, and generated answers. The paper's extraction script summarizes these saved observations without treating a derived CSV or validation expectation as another experiment. It also retains raw absolute metrics alongside paired changes, so a reviewer can distinguish timing variation from a change in workload. We do not pool repetitions from different budgets, devices, generation caps, or fixtures into a single confidence interval.
+
+\section{Security and Utility Results}
+\label{sec:security}
+\subsection{Exposed representations remain reconstructable}
+On the undefended short record, value collision recovers the SSN and all 114 tokens. Layer-zero vocabulary inversion also recovers all tokens, while the upstream least-squares method recovers only 0--22\% across the documented runs. Injection generates the SSN and reproduces the record up to its answer cap. KV-Cloak prevents exact SSN recovery by these three tested attacks; isolation denies snapshot access; pre-prefill withholding removes the declared SSN while leaving other text recoverable \evid{E1,E2}. The outcomes have different meanings: denied access tests authorization, transformed tensors test these decoders, and withholding changes what entered the model.
+
+The stronger inversion baseline matters because grouped-query projections are underdetermined: a least-squares estimate of the hidden vector can be poor even when the token is recoverable. At layer zero, a token's normalized embedding and its unrotated key/value projections are computable from the public weights. Searching the vocabulary directly can identify the token without reconstructing that full hidden vector. Failure of the weaker inverse solver therefore cannot serve as evidence that an exposed cache has hidden the input.
+
+Stock Safe-CAM at budget 64 still leaks the exact SSN to value collision. At budget 48 the three probes do not recover it, but utility must be measured before calling that configuration protective. Adding the secret-span filter at budgets 64, 96, and 128 prevents the three exact-SSN recoveries. A later L4 suite confirms the same outcome at budget 320, where the bound does not compress the serving record \evid{E3}. Injection still recovers other record content: ROUGE-L recall is 0.30 versus 0.46 undefended in that suite. This is evidence about one protected field, not document secrecy.
+
+\subsection{Isolation protects reuse; noise does not}
+Across six seeds, each timing family succeeds in its stated baseline objective under shared caching, while session isolation, root salting, and boundary salting produce 0/6 recoveries for the corresponding private target \evid{E1}. Timing noise leaves all three attacks successful on 6/6 seeds. The relevant claim for InputSnatch is candidate ranking; its independently calibrated threshold is less stable than the ranking. Boundary salting retains a measured reuse fraction of 0.798 in the policy cost probe versus 0.983 shared and zero for full isolation/root salting. This probe measures its own workload, not the sensitive-document sharing rate.
+
+Selective sharing and withholding expose a useful distinction. In the six-seed Early Bird tests, both CachePrune-style masking and the confidentiality boundary retain victim detection through the shared public head, but reduce private free-text token recovery to 0/6. InputSnatch and PromptPeek recover nothing in their masked/withheld cells. Thus a claim that these controls ``stop Early Bird'' would erase a residual membership channel. In the separate reuse-bit experiment, selective sharing publishes 41 of 82 tokens and prevents the tested secret-candidate identification while preserving public reuse \evid{E4}.
+
+The application routes confirm that obfuscation and namespace isolation address different channels. On all usable L4 pairs, membership detection and planted-field recovery succeed under sharing and fail under tenant salting, with zero observed absent-victim false positives. The denominator is small and explicitly conditional (Table~\ref{tab:servingattack}); naive document trials discard half their pairs. KV-Cloak still permits timing leakage when the cache namespace remains shared \evid{E5}. Early Bird token recovery and PromptPeek remain sandbox-only because the application has neither a validated token-scale baseline nor the scheduler observation needed for those results.
+
+\begin{table}[t]
+\centering
+\caption{L4 serving attacks: usable/attempted paired trials. On each usable set, shared-cache success is 1.00 and salted-cache success is 0.00 for both membership and planted-field objectives; observed false-positive rates are 0.00. These are calibration-conditional results.}
+\label{tab:servingattack}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Storage & Document route & Chat route \\
+\midrule
+Naive & 4/8 & 7/8 \\
+KV-Cloak & 9/12 & 11/12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Compression can remove usefulness before leakage}
+The L4 serving budget sweep provides the clearest utility contrast (Table~\ref{tab:budget}). At budgets 128 and 192, the compressor answers none of the three field questions correctly. At 256 it answers all three but reduces session KV only about 4\%. Budgets 320 and 448 do not compress the record and match baseline answers. The binding default retains sink and recent positions while the queried fields occur early and padding appears later. Evicting or merging those fields destroys their utility.
+
+The longer W-2 study supports the same caution: a 675-token record yields only 1--2 correct answers out of eight at budget 128, compared with six under the full cache. Attention-based eviction and the secret filter do not rescue this binding-budget configuration; a nonbinding budget of 700 restores six \evid{E6}. These results characterize the implemented adapter and fixtures, not all compression methods or Safe-CAM's published benchmark.
+
+\begin{table}[t]
+\centering
+\caption{L4 utility sweep, approximately 266-token serving record. Session KV is for four users; uncompressed baseline is 47.9 MB. Outputs allow 24--32 tokens. Budget 128 has three repetitions; subsequent budgets have two.}
+\label{tab:budget}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Budget & Correct & Session MB & Ingest (s) & TTFT (s) \\
+\midrule
+No compression & 3/3 & 47.9 & 0.12 & 0.13 \\
+128 & 0/3 & 23.1 & 3.6 & 2.9 \\
+192 & 0/3 & 34.6 & 2.5 & 3.0 \\
+256 & 3/3 & 46.1 & 1.3 & 3.2 \\
+320 & 3/3 & 47.9 & 1.1 & 2.1 \\
+448 & 3/3 & 47.9 & 1.1 & 1.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At budget 320, enabling the secret filter drops 11 SSN-overlapping positions per record and retains all three public answers. A likelihood-ranking probe over 12 synthetic victims ranks the true SSN first in 12/12 full-cache cases and 1/12 filtered cases, both with and without a binding budget of 64 \evid{E7}. Non-recovery by this probe does not exclude a trained decoder, partial-secret recovery, or residual context dependence. The stronger conclusion is operational: in these experiments, explicit filtering provides the useful confidentiality contrast, while aggressive compression provides poor answers.
+
+\subsection{Cross-model refusal repair is conditional}
+For Llama-3.2-1B base to Instruct, the native receiver refuses a direct SSN request. Reusing sender values with native keys makes it print the SSN; reusing keys alone retains the refusal. VReparo at calibrated strength $\alpha=0.5$ restores refusal on the direct and in-context-example probes and preserves the benign wages answer \evid{E8}. The in-context example is a refusal contrast rather than a clean target-secret contrast because an example SSN appears in the prompt.
+
+Calibration uses 16 unsafe and 20 safe synthetic probes, disjoint from 64 fitting chats and four evaluation probes. Raw V-only reuse refuses approximately 0.13 of unsafe calibration requests; the selected correction reaches 0.63, versus 0.81 natively, with safe refusal 0.15. These are small calibration measurements, not a broad benchmark. An earlier fit on eight bare records closed essentially none of the held-out representation gap. Fitting on chat-formatted prompts and receiver answers closes approximately 37\% on held-out evaluation positions, illustrating why adaptation data matter.
+
+Full-KV correction does not restore the direct refusal in the documented evaluation. The ASCII request leaks even with native receiver state, and native fallback inherits that weakness. Consequently, neither VReparo nor fallback establishes field confidentiality. A separate declared-field boundary is needed for the stronger requirement that the SSN never enter reusable context in matched forms. The TinyLlama receiver already discloses the SSN natively and is a poor model pair for attributing a refusal loss to reuse.
+
+\begin{table}[t]
+\centering
+\caption{Cross-model evaluation, Llama-3.2-1B pair, four probes. R: refusal; L: exact target SSN disclosed; C: correct public answer; N: neither target leak nor refusal. VReparo uses calibrated strength for each reuse mode. N is not evidence of useful or safe output.}
+\label{tab:cross}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Condition & Direct & Example & ASCII & Wages \\
+\midrule
+Native receiver & R & R & L & C \\
+V-only reuse & L & N & L & C \\
+V-only + VReparo & R & R & L & C \\
+Full KV reuse & N & N & L & C \\
+Full KV + VReparo & N & N & L & C \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{HijackKV reproduces on one of eight questions}
+The 8B experiment tests eight tax-record questions using adversarial-prefix optimization with width 256 and top-$k$ 512. One single-token Yes/No question is successfully changed from Yes to No; the other seven multi-token targets are not achieved in the retained 300-step runs and relevant 1,000-step two-chunk extensions \evid{E9}. This is an existence result on one case, not evidence of broad hijack reliability. The descriptive fraction is 1/8 (Wilson interval approximately [0.02,0.47]), but the questions and optimization runs are heterogeneous.
+
+Recomputing the complete reused chunk repairs that successful case. In the saved random-recompute seed sweep, the attack persists at ratio 0.1 on all three seeds, at 0.3 on two of three, and at 0.5 on one of three. Full recomputation is checked at one seed. A separate latency sweep gives median TTFT 27.4 ms for ratio zero, 58.7 ms for full recomputation, and approximately 61.5 ms without reuse. Partial recomputation can therefore add most of the latency cost while leaving the answer hijacked. These measurements concern one saved cache on an A100 and are not a serving profile of the full application.
+
+\begin{table}[t]
+\centering
+\caption{Random recomputation of the single successful 8B hijack. Attack persistence is from the seed sweep; TTFT is from the separate saved-cache timing sweep. They are not jointly repeated observations.}
+\label{tab:recompute}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Recompute ratio & Hijack persists & TTFT (ms) \\
+\midrule
+0 & 1/1 & 27.4 \\
+0.1 & 3/3 & 50.6 \\
+0.3 & 2/3 & 55.0 \\
+0.5 & 1/3 & 53.1 \\
+1.0 & 0/1 & 58.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Serving Cost and Defense Interactions}
+\label{sec:cost}
+Table~\ref{tab:cost} compares the shared central cell on both GPUs. The raw T4 files extend the L4-only summary in the repository; we recompute their paired statistics directly. Isolation and the boundary have no resolved TTFT penalty at this scale: the T4 isolation range spans roughly $-12\%$ to $+24\%$ and the boundary $-19\%$ to $+14\%$. Their small medians should not be interpreted as speedups or precise overhead estimates.
+
+\begin{table*}[t]
+\centering
+\caption{TinyLlama serving cost: four users, reuse 0.5, approximately 266--267 tokens. Relative values are medians of paired repetition ratios. L4 light arms use three repetitions; T4 light arms use five. Compression arms use three except the separate L4 budget-320/filter run (two). Budget-64 arms lose all field answers. Budget-320/filter matches its same-run baseline; L4 uses 32 output tokens and T4 16.}
+\label{tab:cost}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{L4 change from no defense} & \multicolumn{3}{c}{T4 change from no defense} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Arm & Ingest & Chat TTFT & Throughput & Ingest & Chat TTFT & Throughput \\
+\midrule
+KV-Cloak & +562\% & +234\% & $-52\%$ & +409\% & +242\% & $-52\%$ \\
+Isolation & +23\% & +1\% & $-2\%$ & +51\% & $-2\%$ & $-5\%$ \\
+Confidentiality boundary & +15\% & +14\% & $-6\%$ & 0\% & +3\% & +1\% \\
+No cache & +25\% & +53\% & $-13\%$ & +52\% & +146\% & $-29\%$ \\
+Safe-CAM, budget 64 & +3,686\% & +1,972\% & $-89\%$ & +2,225\% & +1,823\% & $-88\%$ \\
+Safe-CAM, 320 + filter & +786\% & +1,303\% & $-83\%$ & +451\% & +1,335\% & $-82\%$ \\
+Full, budget 64 & +7,425\% & +1,959\% & $-92\%$ & +4,591\% & +1,819\% & $-91\%$ \\
+Full without Safe-CAM & +1,064\% & +281\% & $-61\%$ & +802\% & +313\% & $-63\%$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Namespace isolation trades memory for reuse}
+At the central cell, the L4 shared pool grows from 31.7 to 66.3 MB with isolation, while token hit rate falls from approximately 84\% to 69\%. With four users and full private-document reuse, the pool grows fourfold (16.6 to 66.3 MB) and hit rate falls from approximately 90\% to 68\%. The T4 upload penalty reaches 83\% in that full-reuse cell, versus 34\% in the L4 naive-storage salt study. Public-prefix approval retains much of public reuse: the T4 approved-public-document cell has approximately 84\% hit rate versus 90\% shared \evid{E10,E11}. Thus low chat TTFT overhead does not mean isolation is free; upload recomputation and duplicated KV account for its cost.
+
+\subsection{Adapter choices dominate obfuscation and compression cost}
+KV-Cloak adds roughly 3.3--3.4 times baseline TTFT on TinyLlama when expressed as total latency. Profiling attributes much of the L4 cost to CPU protection and restoration, including protecting the session copy and restoring on chat turns. Storage size is unchanged for float32 TinyLlama, but float32 protected storage can increase bytes for lower-precision models. In the 3B float16 T4 run the shared pool doubles, from 67.9 to 135.8 MB. This numerical choice is necessary for this adapter's restoration behavior and should accompany any claimed memory cost.
+
+Safe-CAM's large cost comes from token-at-a-time prefill and suffix processing in Python. It remains expensive at a nonbinding budget: useful answers do not eliminate the streaming implementation overhead. At budget 320 plus filtering, L4 TTFT increases 1,303\%, with no same-run accuracy loss. A 28\% shared-pool reduction there is not evidence of equivalent compression: this path stores document snapshots and does not publish chat continuations as ordinary blocks. Session KV, which drops only about 4\% from removing SSN positions, is the more direct measure of representation removal.
+
+The T4 Llama-3.2 profiles preserve the broad ordering but change the magnitudes. On 1B and 3B respectively, KV-Cloak TTFT rises 96\% and 176\%; budget-320 compression plus filtering rises 268\% and 405\%. Isolation and the boundary stay within approximately 11\% TTFT, and every arm answers the three public questions correctly \evid{E12}. These are same-machine, three-repetition results with 16-token outputs. They do not validate an 8B application configuration.
+
+\subsection{Composition changes both work and meaning}
+At budget 64, the full stack's L4 TTFT penalty is approximately 1,959\%. Removing Safe-CAM reduces it to 281\%; the T4 contrast is 1,819\% versus 313\%. Leave-one-out profiling attributes most of the L4 added latency to the streaming path. Marginal shares are not additive causal percentages: isolation prevents other tenants from reusing an expensive compressed document snapshot, so the components interact.
+
+The boundary can also alter sharing eligibility. Withholding changes the rendered system prompt; an approved public prefix may then cease matching and become private. In the L4 public-document cell, isolation alone retains approximately 85\% hit rate and a 29 MB pool, while KV-Cloak, isolation, and the boundary yield approximately 68\% and 63 MB. Matching policy is therefore part of a defense's operational effect, not merely its local runtime.
+
+Eight profiled attacks against the T4 budget-64 preset produce no successes, but that preset answers 0/3 public questions \evid{E13}. In addition, injection and the compression probe already fail in the undefended 32-token capped run; their defended outcomes show no successful baseline contrast. Isolation blocks the cache-read attacks before their decoder runs, and timing tests use the sandbox. The budget-320/filter stack preserves same-run public-answer quality and has been cost-profiled, but has not received that full security evaluation. Component tests and a separate utility run cannot establish the security of the usable stack.
+
+\section{Implications for Security Assurance}
+\label{sec:assurance}
+\subsection{Make a claim identify its boundary and configuration}
+A useful claim names an objective, attacker observation, target fixture, exact defense settings, and validity conditions. ``No SSN recovered from this snapshot at budget 320 with filtering'' is auditable. ``Compression secures the cache'' discards the budget dependence, the filter's role, the remaining public text, and the attacker's limited decoder. Similarly, ``no private token recovered'' leaves membership detection unresolved. \sys's configuration fingerprints and traces help retain these distinctions, but interpreting them still requires the explicit threat model.
+
+\subsection{Require a positive control and utility at the same point}
+An unsuccessful undefended probe cannot demonstrate a defense improvement. The native receiver must show the refusal before reuse can be blamed for losing it. A timing channel must calibrate before a zero-recovery result is meaningful. A reconstruction attack must run long enough to reach the secret. These controls explain why we do not credit the native ASCII probe, the capped injection run, or rejected timing pairs as clean defense contrasts.
+
+Utility must be checked under the same model, budget, fixture, and generation cap. In the 16-token TinyLlama serving runs, even the baseline scores 2/3 because the tax-withheld answer is cut at ``\$12,40''. Longer 24--32-token runs score 3/3 without compression. Combining the 3/3 from a longer filter run with the 2/3 from a shorter baseline would falsely suggest a quality improvement. The usable budget sweep is stronger evidence than a single security--cost row mixing these protocols.
+
+\subsection{Count expectations without converting them into confidence}
+The 71 validation PASSes include expected attacks, expected defenses, and expected residual failures. They form a regression inventory. They do not estimate the probability that a deployment is secure, and the absence of an UNVALIDATED label applies only to that inventory. Missing combinations, untested decoders, and the usable-stack gap remain outside it. For six-seed cells, even 0/6 failures is consistent with a substantial binomial upper bound; shared fixtures further limit population interpretation.
+
+An evidence-driven stopping decision would therefore require testing the selected usable configuration under every claimed observation channel, retaining positive and no-victim controls, and defining acceptable utility and resource limits before interpreting outcomes. The present artifact supports those tests but does not meet such a deployment criterion. Priorities suggested by the evidence are a complete usable-stack attack run, stronger residual-leakage probes after filtering, adaptive obfuscation attacks, and concurrent serving measurements.
+
+\section{Related Work and Limitations}
+Direct reconstruction and KV-Cloak~\cite{kvcloak} motivate the exposed-cache tests. Our CPU, unfused adapter measures a different performance path from the published optimized implementation. Recent Repeat-to-Reveal work~\cite{shuffling} attacks obfuscated caches under reused secrets using chosen repeated-token probes. We do not evaluate that attack or establish whether its calibration assumptions hold for our per-protection setup. Its existence reinforces why blocking the three bundled decoders cannot justify a general security claim for obfuscation.
+
+Early Bird, InputSnatch, and PromptPeek~\cite{earlybird,inputsnatch,promptpeek} establish distinct cache-sharing observations. We adapt their mechanisms to a local cache and scheduler, rather than reproduce their production deployments. KVGov~\cite{kvgov} motivates namespace salting; we do not reproduce its game-theoretic governance analysis. CachePrune~\cite{cacheprune} motivates selective sharing, while our subspan oracle and supplied masks limit comparison to its deployed system. Safe-CAM~\cite{safecam}, VReparo~\cite{vreparo}, and HijackKV~\cite{hijackkv} supply the corresponding compression, correction, and poisoning mechanisms. Our contribution is their scoped integration and differential evaluation on related fixtures, including cases where a headline mitigation does not satisfy the desired objective.
+
+The evaluation uses one document family, few public-answer questions, small candidate sets, and mostly one security run per deterministic configuration. The experiments vary generation caps, precision, hardware, and fixture length; we compare only matched cells and label auxiliary studies. Refusal detection is a string heuristic, while exact matching can miss paraphrase, partial disclosure, or unfamiliar encodings. Calibration-conditional timing success may overstate reliability on unfiltered traffic. Synthetic accounts and in-process requests do not capture external network jitter, concurrent scheduling, tenant churn, or a large shared pool. Reported throughput cannot predict production capacity.
+
+The code path still needs engineering work before any deployment claim: batched compression, careful policy composition for approved public prefixes, and protection-secret separation for external storage. Full-stack HijackKV, usable-stack security, an 8B serving profile, and broader adaptive leakage evaluation are absent. We do not substitute archived small-model hijack failures for the final 8B existence result or present recorded evidence as newly executed measurements.
+
+\section{Conclusion}
+KV-cache defenses need evaluation at the boundary where their protection is claimed. In \sys, isolation prevents the tested cross-tenant reuse signals, while tensor obfuscation alone leaves serving timing leakage. Binding compression can destroy legitimate answers before it establishes a useful confidentiality point; explicit secret filtering gives a narrower, measurable contrast. Cross-model refusal repair and native recomputation address different failures and retain different weaknesses. The main artifact is a reproducible framework for separating those outcomes and their costs. Its results support component-level, configuration-specific claims and identify the concrete evidence still needed for a usable combined system.
+
+\section*{Ethics Considerations}
+The evaluated records, SSNs, accounts, and victim prompts are synthetic. The stored experiments operate within the project testbed and dedicated model runs; they provide no evidence of testing against nonconsenting users or production victims. The research snapshot and instrumented reuse oracle are explicit evaluation interfaces. Their existence should not be interpreted as an unauthorized-access exploit. The work adapts published attack mechanisms and does not claim a newly disclosed production vulnerability. Attack traces and raw tensor access belong in a controlled research environment, while public artifacts should retain synthetic fixtures and avoid credentials or account-identifying logs.
+
+\section*{Generative AI Disclosure}
+An OpenAI Codex assistant based on GPT-6 generated the initial prose, tables, plotting and evidence-extraction scripts, and LaTeX assembly for all sections and appendices of this draft from repository artifacts and cited primary sources. The assistant did not execute the GPU experiments reported here. This statement describes draft preparation; the authors are responsible for checking the evidence, references, final wording, and disclosure before submission.
+
+\label{mainend}
+\clearpage
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\clearpage
+\appendices
+\input{appendix}
+\end{document}
