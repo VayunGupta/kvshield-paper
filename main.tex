@@ -1,4 +1,4 @@
-% KV-Shield STALA full-paper draft. Generated from repository evidence, 2026-12-07.
+% KV-Doom STALA full-paper draft. Generated from repository evidence, 2026-12-07.
 % Uses the official NDSS-hosted IEEEtran class; see README.md for provenance.
 \documentclass[conference,letterpaper,10pt]{IEEEtran}
 \usepackage{times}
@@ -8,7 +8,7 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 \pagestyle{plain}
-\newcommand{\sys}{KV-Shield}
+\newcommand{\sys}{KV-Doom}
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\evid}[1]{\textsf{[#1]}}
 \setlength{\emergencystretch}{1em}
@@ -21,9 +21,9 @@
 \setlength{\@dblfpsep}{18pt}
 \setlength{\@dblfpbot}{0pt plus 1fil}
 \makeatother
-\hypersetup{pdftitle={KV-Shield: Testing Security Boundaries and Defense Trade-Offs in LLM KV Caches},pdfauthor={Anonymous},pdfsubject={STALA 2027 full-paper draft}}
+\hypersetup{pdftitle={KV-Doom: Evaluating Privacy, Security, and Performance Trade-Offs in LLMs with Shared KV Caches},pdfauthor={Anonymous},pdfsubject={STALA 2027 full-paper draft}}
 \begin{document}
-\title{KV-Shield: Testing Security Boundaries and Defense Trade-Offs in LLM KV Caches}
+\title{KV-Doom: Evaluating Privacy, Security, and Performance Trade-Offs in LLMs with Shared KV Caches}
 \author{\IEEEauthorblockN{Anonymous Authors}}
 \IEEEoverridecommandlockouts
 % Notice block follows the NDSS 2027 template. The DOI line keeps the template's
@@ -32,7 +32,7 @@
 \IEEEpubid{\parbox{\columnwidth}{Workshop on Security Testing and Assurance for\\LLMs and Agents (STALA) 2027\\22 March 2027, Seoul, Republic of Korea\\https://dx.doi.org/10.14722/stala.2027.23xxxx\\www.ndss-symposium.org}\hspace{\columnsep}\makebox[\columnwidth]{}}
 \maketitle
 \begin{abstract}
-Key--value (KV) caches make language-model inference fast by storing, sharing, and reusing attention state. Each optimization opens a different security boundary: who may read cached tensors, whose earlier request may accelerate a later one, which context produced a reused chunk, and whether reused state preserves a model's refusals. Published attacks and defenses each target one boundary, so a defense that passes one test can fail on another channel, or appear protective only because generation has broken. We present KV-Shield, a testbed that runs cache reconstruction, timing and reuse-oracle attacks, cache hijacking, and cross-model reuse against configurable defenses on a common synthetic tax record, and checks public-answer utility alongside every security outcome. Experiments on TinyLlama, Llama-3.2 1B/3B, and Llama-3.1-8B, with serving profiles on NVIDIA L4 and T4 GPUs, yield four findings. Namespace isolation stops the tested cross-tenant reuse channels, while tensor obfuscation alone leaves serving-path timing leakage. Our Safe-CAM compression adapter loses all field answers at small budgets; at a useful budget, a separate secret-span filter, not compression, blocks the tested SSN reconstructions. Value correction restores selected cross-model refusals but does not provide confidentiality. Full recomputation repairs the one successful hijack among eight 8B questions at the cost of most of that cache's latency benefit. We report 71 satisfied validation expectations, expected failures included, instead of an aggregate security score, and identify the evidence a usable combined configuration still lacks.
+Key--value (KV) caches make language-model inference fast by storing, sharing, and reusing attention state. Each optimization opens a different security boundary: who may read cached tensors, whose earlier request may accelerate a later one, which context produced a reused chunk, and whether reused state preserves a model's refusals. Published attacks and defenses each target one boundary, so a defense that passes one test can fail on another channel, or appear protective only because generation has broken. We present KV-Doom, a testbed that runs cache reconstruction, timing and reuse-oracle attacks, cache hijacking, and cross-model reuse against configurable defenses on a common synthetic tax record, and checks public-answer utility alongside every security outcome. Experiments on TinyLlama, Llama-3.2 1B/3B, and Llama-3.1-8B, with serving profiles on NVIDIA L4 and T4 GPUs, yield four findings. Namespace isolation stops the tested cross-tenant reuse channels, while tensor obfuscation alone leaves serving-path timing leakage. Our Safe-CAM compression adapter loses all field answers at small budgets; at a useful budget, a separate secret-span filter, not compression, blocks the tested SSN reconstructions. Value correction restores selected cross-model refusals but does not provide confidentiality. Full recomputation repairs the one successful hijack among eight 8B questions at the cost of most of that cache's latency benefit. We report 71 satisfied validation expectations, expected failures included, instead of an aggregate security score, and identify the evidence a usable combined configuration still lacks.
 \end{abstract}
 
 \section{Introduction}
@@ -40,7 +40,7 @@ An uploaded document can survive in an inference service as more than text. Its 
 
 Prior work demonstrates direct reconstruction from KV tensors~\cite{kvcloak}, prompt inference from cache-sharing side channels~\cite{earlybird,inputsnatch,promptpeek}, context poisoning through position-independent reuse~\cite{hijackkv}, and safety incompatibility across related models~\cite{vreparo}. Proposed mitigations include obfuscation, principal-specific cache namespaces~\cite{kvgov}, selective sharing~\cite{cacheprune}, compression controls~\cite{safecam}, value correction, and recomputation. Their outcomes are difficult to compare when experiments use different secrets, observation channels, utility checks, and success criteria.
 
-We study this evaluation problem through \sys,\footnote{The testbed is unrelated to the on-device permutation defense of the same name by Yang et al.~\cite{kvshieldondevice}.} a Python testbed with an authenticated PDF-and-chat application and separate research experiments. A common synthetic taxpayer record supplies a declared secret and public fields that the service should still answer. Configurations independently select storage protection, tenant isolation, compression, selective sharing, cross-model correction, fallback, and a declared-field confidentiality boundary. Recorded traces retain both the attacker's observation and the evaluator's ground truth. The system therefore supports differential tests with the same target and makes configuration-specific failures inspectable.
+We study this evaluation problem through \sys,\footnote{The testbed is unrelated to the on-device permutation defense of the same name by Yang et al.~\cite{kvDoomondevice}.} a Python testbed with an authenticated PDF-and-chat application and separate research experiments. A common synthetic taxpayer record supplies a declared secret and public fields that the service should still answer. Configurations independently select storage protection, tenant isolation, compression, selective sharing, cross-model correction, fallback, and a declared-field confidentiality boundary. Recorded traces retain both the attacker's observation and the evaluator's ground truth. The system therefore supports differential tests with the same target and makes configuration-specific failures inspectable.
 
 \IEEEpubidadjcol
 The central question is: \emph{what evidence does a passing KV-cache test provide about security when utility and other cache channels are considered?} Our results show why the qualification matters. A compressed cache may stop exact recovery because it has lost the information needed for legitimate answers. A filtered cache may stop a secret probe while public-prefix membership remains detectable. A corrected receiver may refuse a direct request yet still leak through an encoding probe that already succeeds natively. A combined preset can deny cache reads without establishing the security of every component behind that denial.
