@@ -186,23 +186,39 @@ The budget-64 full stack increases ingest by 7,425\% and TTFT by 1,959\%. Removi
 The separate budget-320/filter stack preserves 3/3 same-run public answers, but still incurs +1,585\% TTFT and $-86\%$ throughput. It has not received the complete combined-stack attack evaluation. The tested budget-64 preset's absence of successful attacks must therefore be reported alongside its 0/3 public-answer score.
 
 Auxiliary T4 profiles reproduce the broad cost ordering, with model-dependent magnitudes. KV-Cloak TTFT overhead is +242\% for TinyLlama, +96\% for Llama-3.2-1B, and +176\% for 3B; budget-320 Safe-CAM with filtering costs +1,335\%, +268\%, and +405\%, respectively. Isolation and the boundary remain within approximately 11\% TTFT on the Llama pair. These results support implementation-specific comparisons across the tested models. The small synthetic workload, few repetitions, sequential execution, and absence of an 8B application serving profile limit claims about production capacity or larger deployments.
-\section{Implications for Security Assurance}
+
+
+\section{Implications for Deployment}
 \label{sec:assurance}
-\subsection{Make a claim identify its boundary and configuration}
-A useful claim names an objective, attacker observation, target fixture, exact defense settings, and validity conditions. ``No SSN recovered from this snapshot at budget 320 with filtering'' is auditable. ``Compression secures the cache'' discards the budget dependence, the filter's role, the remaining public text, and the attacker's limited decoder. Similarly, ``no private token recovered'' leaves membership detection unresolved. \sys's configuration fingerprints and traces help retain these distinctions, but interpreting them still requires the explicit threat model.
+Section~\ref{sec:cost} shows that every defense buys protection with performance: isolation gives up cross-tenant reuse and memory, KV-Cloak adds latency to every request, and compression trades answer quality for a smaller cache. Whether a trade is worth making depends on the service. A cache that holds only public text has nothing to leak, while a cache that holds medical records cannot afford a single leak. We therefore consider three representative services, ordered by the sensitivity of what their cache holds, and derive for each the defenses our results support and what they cost (Table~\ref{tab:deploy}).
 
-\subsection{Require a positive control and utility at the same point}
-An unsuccessful undefended probe cannot demonstrate a defense improvement. The native receiver must show the refusal before reuse can be blamed for losing it. A timing channel must calibrate before a zero-recovery result is meaningful. A reconstruction attack must run long enough to reach the secret. These controls explain why we do not credit the native ASCII probe, the capped injection run, or rejected timing pairs as clean defense contrasts.
+\subsection{Public content: share everything}
+Consider a restaurant chain's ordering assistant. Every request begins with the same public menu, prices, and store hours, and users upload nothing private. A shared prefix cache delivers its full benefit here: in our profile, 84--90\% of tokens are served from cache. None of the three attack families has a secret to recover, so isolation, salting, and KV-Cloak would add cost without protecting anything. The one residual risk is integrity: if the service splices in chunks it does not control, such as third-party reviews, a HijackKV-style chunk could steer answers, and recomputing those chunks is the remedy.
 
-Utility must be checked under the same model, budget, fixture, and generation cap. In the 16-token TinyLlama serving runs, even the baseline scores 2/3 because the tax-withheld answer is cut at ``\$12,40''. Longer 24--32-token runs score 3/3 without compression. Combining the 3/3 from a longer filter run with the 2/3 from a shorter baseline would falsely suggest a quality improvement. The usable budget sweep is stronger evidence than a single security--cost row mixing these protocols.
+\subsection{Mixed content: protect the private span, share the public head}
+Consider a tax-preparation or HR assistant in which every tenant reads the same public handbook but uploads a private form. Cross-tenant probing is now the main threat, and timing noise is not an answer: it stopped none of the probing attacks. Isolation stops them at negligible latency (TTFT $+1\%$), but it pays in reuse and memory: at full reuse the hit rate falls from 90\% to 68\% and the KV pool grows fourfold. Boundary salting or selective sharing keeps the public head shared (hit rate 84\% against 90\%) while protecting the private span, at the price of leaving document membership detectable through that head. Declaring the identifying fields to the confidentiality boundary keeps them out of the cache entirely, at no measurable latency cost.
 
-\subsection{Count expectations without converting them into confidence}
-The 71 validation PASSes include expected attacks, expected defenses, and expected residual failures. They form a regression inventory. They do not estimate the probability that a deployment is secure, and the absence of an UNVALIDATED label applies only to that inventory. Missing combinations, untested decoders, and the usable-stack gap remain outside it. For six-seed cells, even 0/6 failures is consistent with a substantial binomial upper bound; shared fixtures further limit population interpretation.
+\subsection{Sensitive content: enable everything, and pay for it}
+Consider a hospital's patient-facing chatbot, where uploaded records contain protected health information and a single leaked identifier is a reportable breach. Every channel matters. The service needs isolation or salting against probing, the confidentiality boundary for declared identifiers, KV-Cloak if the cache is ever offloaded or inspectable, the secret-span filter if the cache is compressed, recomputation for any reused chunk it did not compute, and no cross-model reuse without VReparo. The cost is substantial with our adapters: KV-Cloak adds 234\% to TTFT and halves throughput, and the usable combined configuration (Safe-CAM at budget 320 with the filter) adds 1{,}585\%. Two choices dominate that bill. Compression is not a privacy control on its own, since budgets large enough to keep answers also keep the secret, so a service that does not need compression for memory should leave it off and rely on the boundary. Without Safe-CAM, the combined configuration costs $+281\%$. KV-Cloak's cost reflects our unfused adapter; its authors report far lower overhead with operator fusion~\cite{kvcloak}.
 
-An evidence-driven stopping decision would therefore require testing the selected usable configuration under every claimed observation channel, retaining positive and no-victim controls, and defining acceptable utility and resource limits before interpreting outcomes. The present artifact supports those tests but does not meet such a deployment criterion. Priorities suggested by the evidence are a complete usable-stack attack run, stronger residual-leakage probes after filtering, adaptive obfuscation attacks, and concurrent serving measurements.
+\begin{table}[t]
+\centering
+\caption{Defenses suggested by our results for three representative services, and their measured cost (TinyLlama-1.1B, L4, relative to no defense).}
+\label{tab:deploy}
+\small
+\begin{tabular}{@{}p{.20\columnwidth}p{.40\columnwidth}p{.32\columnwidth}@{}}
+\toprule
+Service & Defenses & Measured cost \\
+\midrule
+Public menu assistant & none; recompute untrusted chunks & none on the shared path \\
+Mixed tax/HR assistant & isolation or boundary salting; confidentiality boundary & TTFT $+1\%$ to $+14\%$; reuse and memory under isolation \\
+Hospital chatbot & all of the above, plus KV-Cloak, secret-span filter, recompute, VReparo & TTFT $+281\%$ without compression; $+1{,}585\%$ with it \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\subsection{Name the adaptive attacker each pass leaves open}
-Every defended result above fixes the attacker's decoder or probe. An adaptive attacker targets the defense's mechanism instead. Against obfuscation, chosen repeated-token probes can calibrate a decoder when protection secrets are reused~\cite{shuffling}, so secret lifetime is the variable to test. Against the secret-span filter, an attacker can request encodings the matcher does not support or decode residual dependence on the removed span in neighboring positions; our likelihood probe gives a lower bound on leakage, not a ceiling. Against isolation with an approved public prefix, the residual channel is public-prefix membership, which the boundary deliberately leaves shared. Recording these variants beside each passing result makes the remaining coverage gap explicit.
+\subsection{What a passing result certifies}
+Each recommendation above rests on a claim that names its attacker, configuration, and utility check, and \sys{} records these for every result (Appendix~\ref{app:evidence}). The 71 satisfied expectations form a regression inventory, not a probability that a deployment is secure. In particular, the full configuration recommended for the hospital setting was profiled for cost but not yet attacked as a stack, and every defended result fixes the attacker's decoder: an adaptive attacker may target obfuscation through repeated-token probes~\cite{shuffling} or the secret-span filter through encodings it does not match. A service in the sensitive tier should therefore treat our results as a starting configuration to retest, not as a certification.
 
 \section{Related Work and Limitations}
 Direct reconstruction and KV-Cloak~\cite{kvcloak} motivate the exposed-cache tests. Our CPU, unfused adapter measures a different performance path from the published optimized implementation. Recent Repeat-to-Reveal work~\cite{shuffling} attacks obfuscated caches under reused secrets using chosen repeated-token probes. We do not evaluate that attack or establish whether its calibration assumptions hold for our per-protection setup. Its existence reinforces why blocking the three bundled decoders cannot justify a general security claim for obfuscation.
@@ -218,9 +234,6 @@ KV-cache defenses need evaluation at the boundary where their protection is clai
 
 \section*{Ethics Considerations}
 The evaluated records, SSNs, accounts, and victim prompts are synthetic. The stored experiments operate within the project testbed and dedicated model runs; they provide no evidence of testing against nonconsenting users or production victims. The research snapshot and instrumented reuse oracle are explicit evaluation interfaces. Their existence should not be interpreted as an unauthorized-access exploit. The work adapts published attack mechanisms and does not claim a newly disclosed production vulnerability. Attack traces and raw tensor access belong in a controlled research environment, while public artifacts should retain synthetic fixtures and avoid credentials or account-identifying logs.
-
-\section*{Generative AI Disclosure}
-An OpenAI Codex assistant based on GPT-6 generated the initial prose, tables, plotting and evidence-extraction scripts, and LaTeX assembly for all sections and appendices from the experiment traces and cited primary sources. Claude Code (Claude Opus 5.5) then revised the abstract, introduction, methodology, assurance section, title-page notice, and bibliography, and re-checked the reported numbers against regenerated evidence. Neither assistant executed the GPU experiments reported here. The authors are responsible for the evidence, references, and final wording.
 
 \label{mainend}
 \clearpage
