@@ -52,7 +52,7 @@ Defenses act at five stages: a declared-field confidentiality boundary before pr
 
 To our knowledge, prior evaluations each stay within one family~\cite{kvcloak,kvgov,cacheprune,safecam}. We contribute:
 \begin{itemize}
-\item A configurable testbed (Section~\ref{sec:design}) with three attack families mapped to attacker capabilities and boundaries (Section~\ref{sec:background}).
+\item A configurable testbed (Section~\ref{sec:method}) with three attack families mapped to attacker capabilities and boundaries (Section~\ref{sec:background}).
 \item A cross-family security--utility evaluation with positive controls and a stronger inversion baseline (Section~\ref{sec:pa-performance}), including negative results.
 \item A per-defense cost analysis on one serving path (Section~\ref{sec:cost}) and an evidence-accounting method that ties each claim to a configuration (Section~\ref{sec:assurance}, Appendix~\ref{app:evidence}).
 \end{itemize}
@@ -77,49 +77,6 @@ Prefix sharing makes a cache hit observable to any co-tenant. Early Bird~\cite{e
 HijackKV~\cite{hijackkv} targets position-independent reuse: an attacker optimizes a chunk with a gradient-guided search so that, when its precomputed state is spliced beside a victim's document, the victim's answer changes; native recomputation is the corresponding fallback. Lin et al.~\cite{vreparo} show that reusing a base model's cache in its instruction-tuned sibling weakens refusals, mostly through the values, and propose VReparo, per-layer, per-head affine maps that pull reused values toward the receiver's. Ma et al.~\cite{safecam} benchmark KV compression against jailbreak attacks and propose Safe-CAM, a safety-aware merging compressor. Their objective is safety under compression, not confidentiality; we test whether compression also removes a cached secret, and add a filter that drops secret spans before compression.
 
 \input{methodology}
-
-\section{System Design and Implementation}
-\label{sec:design}
-\subsection{A versioned configuration across distinct paths}
-\sys\ uses immutable configuration objects with independent defense flags and a content fingerprint. Account-scoped persistence uses revision checks to prevent stale configuration writes. The application accepts a PDF, extracts its text, constructs a chat prefix, and stores real model KV state. The engine uses PyTorch and Hugging Face Transformers. A block cache supports complete-prefix reuse; session caches retain private working state. Figure~\ref{fig:pipeline} shows where defenses act.
-
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}[node distance=3.6mm, every node/.style={font=\small}, box/.style={draw,rounded corners=1pt,align=center,minimum width=7.5cm,minimum height=6mm}, >={Stealth}]
-\node[box] (input) {Authenticated document / chat + private declarations};
-\node[box,below=of input] (boundary) {Withhold declared values before tokenization};
-\node[box,below=of boundary] (lookup) {Lookup: model/config identity + tenant/public namespace};
-\node[box,below=of lookup] (prefill) {Native prefill or trusted reuse; optional streaming compression};
-\node[box,below=of prefill] (storage) {Protect stored tensors; restore only inside trusted process};
-\node[box,below=of storage] (output) {Decode; check buffered response before release};
-\foreach \a/\b in {input/boundary,boundary/lookup,lookup/prefill,prefill/storage,storage/output}{\draw[->] (\a)--(\b);}
-\end{tikzpicture}
-\caption{Document-serving path. Each optional control acts at a different boundary. Selective-sharing and cross-model experiments have separate paths; their switches do not imply that those operations occur in ordinary document chat.}
-\label{fig:pipeline}
-\end{figure}
-
-The cache identity incorporates model configuration, tokenizer and chat template, parameter dtype and in-process version information, device, policy, and key version. Changes invalidate the shared pool. Tenant salts derive from an HMAC secret and seed block-hash namespaces. The timing sandbox compares unsalted sharing, session isolation, root salting, salting at the public/private boundary, and timing noise. Document serving independently allows only server-approved public prefixes and keeps private uploads and chat continuations tenant-scoped. Configuration identity and namespace checks are integration controls, not an authentication mechanism for arbitrary external KV blobs.
-
-The defense manifest states scope explicitly. CachePrune-inspired selection runs in a synthetic pool; document serving uses its approved-prefix registry. VReparo runs in cross-model experiments; ordinary document chat uses native-model caches. ``Full stack'' therefore means the enabled applicable controls along the selected path, not that every named algorithm executes on every request.
-
-\subsection{Storage obfuscation and selective sharing}
-Our KV-Cloak adapter uses the bundled upstream reversible transform and retains private permutations for correct restoration. It pads blocks explicitly, restores the original token order and length, and stores protected tensors in float32 before casting restored tensors to the model dtype. Large offsets make low-precision protected storage numerically unsafe. The adapter runs CPU protection without the upstream fused execution path; our costs cannot be attributed to the optimized system in the original paper~\cite{kvcloak}.
-
-The CachePrune-inspired pool combines supplied sensitive-token masks, final-layer attention annotation, summed-area queries, and verified variable-length subspan matching. It stores real KV segments but does not splice them into generation. Its instrumented reuse oracle is finer-grained than the complete-segment retrieval setting in CachePrune~\cite{cacheprune}. The timing sandbox additionally supports salting blocks containing declared secrets; chained hashes then privatize the suffix. We keep these two experiments distinct.
-
-\subsection{Compression and the secret-span extension}
-The compression adapter implements streaming cache merging with a Safe-CAM history gate~\cite{safecam}. It retains sink positions and recent positions by default, tracks accumulated attention, and reduces merge probability as a head accumulates merges. For source attention $a_s$, mean destination-window attention $\bar a_D$, merge count $m$, and history parameter $\eta$, the implemented probability is
-\begin{equation}
- p_{\mathrm{merge}}=\min\{1,\max\{0,a_s/(\bar a_D(1+\eta m))\}\},
-\end{equation}
-with explicit handling of zero attention. Accepted merges distribute the source value over later positions before eviction. The adapter preserves absolute rotary positions and averages query groups for grouped-query attention. It is an adaptation, not a reproduction of Safe-CAM's published benchmark.
-
-Our separate \code{drop\_pii} option identifies SSN-shaped spans and supported matches of declared values. On arrival, overlapping token positions are removed without merging their values into neighbors. This option is off by default. It must not be conflated with compression: at a budget above the document length, any observed protection comes from removal rather than budget pressure. Later representations can still depend on earlier secret context, so token deletion does not establish information-theoretic erasure.
-
-\subsection{Value correction, fallback, and confidentiality}
-For a compatible sender/receiver pair, VReparo fits a separate affine value map per layer and KV head~\cite{vreparo}. The implementation regularizes the matrix toward identity and leaves the bias unregularized. A held-out calibration set chooses correction strength subject to safe-probe refusal constraints. Native fallback rejects uncalibrated reuse and recomputes receiver-native state. Neither method declares which record fields are confidential.
-
-The confidentiality boundary serves that separate purpose. The record owner or server declares private literal values. Before tokenization, the boundary withholds matched literals and supported normalized or encoded forms. After generation, it checks the complete buffered answer and substitutes a refusal on a match. Supported forms include decimal ASCII, hex, base64, and percent encodings. This is a deterministic declared-value matcher, not semantic data-loss prevention. No declarations mean no withholding; partial disclosure and unsupported encodings remain outside its guarantee. For an attacker decoding a snapshot independently, only pre-prefill withholding applies because that attacker's output never traverses the release check.
 
 % Standalone section for insertion after Methodologies of Attacks & Defenses.
 % Requires graphicx and booktabs. Copy figures/pa-*.png into Overleaf figures/.
