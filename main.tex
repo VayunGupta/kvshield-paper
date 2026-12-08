@@ -76,6 +76,8 @@ Prefix sharing makes a cache hit observable to any co-tenant. Early Bird~\cite{e
 \subsection{Reusing and reshaping the cache}
 HijackKV~\cite{hijackkv} targets position-independent reuse: an attacker optimizes a chunk with a gradient-guided search so that, when its precomputed state is spliced beside a victim's document, the victim's answer changes; native recomputation is the corresponding fallback. Lin et al.~\cite{vreparo} show that reusing a base model's cache in its instruction-tuned sibling weakens refusals, mostly through the values, and propose VReparo, per-layer, per-head affine maps that pull reused values toward the receiver's. Ma et al.~\cite{safecam} benchmark KV compression against jailbreak attacks and propose Safe-CAM, a safety-aware merging compressor. Their objective is safety under compression, not confidentiality; we test whether compression also removes a cached secret, and add a filter that drops secret spans before compression.
 
+\input{methodology}
+
 \section{System Design and Implementation}
 \label{sec:design}
 \subsection{A versioned configuration across distinct paths}
