@@ -1,6 +1,6 @@
-# KV-Shield STALA full-paper draft
+# KV-Doom STALA full-paper draft
 
-The manuscript is **“KV-Shield: Testing Security Boundaries and Defense Trade-Offs in LLM KV Caches.”** It analyzes the repository evidence available on 7 December 2026. No model experiments were rerun to write it.
+The manuscript is **“KV-Doom: Testing Security Boundaries and Defense Trade-Offs in LLM KV Caches.”** It analyzes the repository evidence available on 7 December 2026. No model experiments were rerun to write it.
 
 - `report.pdf`: locally compiled anonymous draft, eight main-text pages followed by references and appendices. This generated file is ignored by Git; use Overleaf’s compiled PDF or run `make` for the current version.
 - `main.tex`, `appendix.tex`, `references.bib`: editable manuscript and primary-source references.
