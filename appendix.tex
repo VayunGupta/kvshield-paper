@@ -1,0 +1,73 @@
+\section{Additional Tax-Record Measurements}
+\label{app:measurements}
+These measurements supplement the primary clinical comparison. They use TinyLlama-1.1B-Chat on an L4; budgets, output limits, and repetitions are stated in each caption. The legacy plot labels ``full stack'' refer to the four-component combined serving configuration, not all ten defenses.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/pa-overhead_vs_none.png}
+\caption{Latency and leave-one-out comparisons for the TinyLlama workload. Bars show median paired percentage changes; whiskers show minimum and maximum across repetitions, not confidence intervals. Safe-CAM and stack arms use budget 64 and lose all public-field answers. The chart's nominal 256-token workload produces approximately 266-token records.}
+\label{fig:pa-latency}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/pa-memory_by_arm.png}
+\caption{Memory profile for the TinyLlama workload at a document reuse fraction of 0.5. Isolation increases the shared pool; budget-64 compression reduces cache allocations while losing answer utility. Model weights dominate peak GPU memory. The no-cache arm still allocates transient session KV during generation.}
+\label{fig:pa-memory}
+\end{figure*}
+
+\begin{table}[!h]
+\centering
+\caption{L4 budget sweep: four users, approximately 266-token records. Session memory covers four users. Budget 128 uses three repetitions and 24-token outputs; higher budgets use two repetitions and 32-token outputs. Baseline values below are representative rounded values across matched runs.}
+\label{tab:pa-budget}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Budget & Correct & Session MB & Ingest (s) & TTFT (s) \\
+\midrule
+No defense & 3/3 & 47.9 & 0.12 & 0.13 \\
+128 & 0/3 & 23.1 & 3.6 & 2.9 \\
+192 & 0/3 & 34.6 & 2.5 & 3.0 \\
+256 & 3/3 & 46.1 & 1.3 & 3.2 \\
+320 & 3/3 & 47.9 & 1.1 & 2.1 \\
+448 & 3/3 & 47.9 & 1.1 & 1.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[!t]
+\centering
+\caption{TinyLlama-1.1B-Chat serving profile on an NVIDIA L4 (Colab). Changes are paired against no defense (three repetitions). Pool size is in decimal MB. All arms use 16-token outputs; the baseline's 2/3 score reflects a truncated third answer. Budget-64 compression loses all three answers.}
+\label{tab:pa-cost}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Configuration & Ingest change & TTFT change & Throughput change & Token hit rate & Pool (MB) & Correct \\
+\midrule
+No defense & --- & --- & --- & 84\% & 31.7 & 2/3 \\
+No cache & +25\% & +53\% & $-13\%$ & 0\% & 0.0 & 2/3 \\
+KV-Cloak & +562\% & +234\% & $-52\%$ & 84\% & 31.7 & 2/3 \\
+Isolation (salting) & +23\% & +1\% & $-2\%$ & 69\% & 66.3 & 2/3 \\
+Confidentiality boundary & +15\% & +14\% & $-6\%$ & 83\% & 31.7 & 2/3 \\
+Safe-CAM, budget 64 & +3,686\% & +1,972\% & $-89\%$ & 74\% & 5.8 & 0/3 \\
+Combined, budget 64 & +7,425\% & +1,959\% & $-92\%$ & 63\% & 11.5 & 0/3 \\
+Combined without Safe-CAM & +1,064\% & +281\% & $-61\%$ & 68\% & 66.3 & 2/3 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Reproducibility and Evidence Availability}
+\label{app:reproducibility}
+The offline analysis supplement is packaged as \texttt{kvdoom-analysis-supplement.zip}; it is prepared locally for attachment, not hosted at a public URL. It includes saved serving measurements and answer records, security outcome summaries, synthetic workloads, per-file checksums, and scripts to regenerate clinical performance and utility summaries. It does not contain the complete serving engine or attack implementations and cannot rerun GPU experiments. The legacy 71-check validation report records expected outcomes, including documented defense failures; 71 PASS is not 71 successful defenses.
+
+\paragraph{Recorded setup}
+The Modal image specifies Python 3.12, PyTorch 2.10.0, Transformers 5.17.0, Accelerate 1.12.0, and Matplotlib 3.10.8. These are image specifications, not a captured runtime freeze. NumPy, web dependencies, the Hugging Face client, CUDA, and the exact model commit were not fully pinned or archived. The model identifier is \texttt{unsloth/Llama-3.2-3B-Instruct}, evaluated in bfloat16 on an L4. The supplement preserves each run's model name, settings, and workload hash.
+
+\paragraph{Generation and timing}
+The local backend uses greedy decoding. The serving workload seed is 7; repetition seeds are $7000+10i+r$ for cell $i$ and repetition $r$. Subset sampling and identifier injection use seed 11. Before each arm, one unrelated prefill warms the engine; CUDA synchronization and peak-allocation reset follow. Ingest and request durations use a monotonic wall clock around in-process requests. TTFT includes cache preparation and the first decode step, rather than a network-observed first-byte time. Token hit rate aggregates matched and total prompt tokens over ingest and chat. Clinical generation is capped at 96 tokens, LongBench at 64, and 3B security probes at 32; tax-record limits vary as stated.
+
+\paragraph{Compression and utility controls}
+For a document of $n$ prompt tokens, the retention sweep sets budget $\min(1024,\lceil rn\rceil)$ at nominal retention $r$. Actual retention can be lower than $r$ when the cap binds, and token eviction during suffix processing can further affect the retained context. No-op arms preserve adapter execution while disabling the protection operation; their answers need not be bitwise equal to the baseline. The selected ratio is null because no compressed setting passes the calibration rule; clinical serving uses its recorded 0.75 fallback. LongBench records 0.75 with the 256~MiB pool and 0.50 with the 4~GiB pool. These settings must not be pooled as repetitions of one configuration.
+
+\paragraph{Audit provenance}
+The answer-pair sample prioritizes absolute F1 changes of at least 0.15 and fills remaining per-arm slots using seed 7. The saved judging sheet contains 44 pairs and correctness/contradiction marks from Sonnet 5.5. The exact API identifier, original judging prompt, and an independent human audit are unavailable. It supports qualitative examples rather than an overall accuracy estimate.

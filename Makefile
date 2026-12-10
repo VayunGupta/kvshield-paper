@@ -2,7 +2,7 @@ LATEX = pdflatex
 .PHONY: all clean
 all: report.pdf figures/system-overview.pdf
 
-report.pdf: main.tex appendix.tex references.bib $(wildcard figures/*.tex figures/*.pdf figures/*.png) IEEEtran.cls | build
+report.pdf: main.tex appendix.tex security-results.tex references.bib $(wildcard figures/*.tex figures/*.pdf figures/*.png) IEEEtran.cls | build
 	$(LATEX) -interaction=nonstopmode -halt-on-error -output-directory=build main.tex
 	cd build && BIBINPUTS=..: bibtex main
 	$(LATEX) -interaction=nonstopmode -halt-on-error -output-directory=build main.tex

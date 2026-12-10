@@ -1,9 +1,10 @@
 # KV-Doom STALA full-paper draft
 
-The manuscript is **“KV-Doom: Testing Security Boundaries and Defense Trade-Offs in LLM KV Caches.”** It analyzes the repository evidence available on 7 December 2026. No model experiments were rerun to write it.
+The manuscript is **“KV-Doom: Testing Security Boundaries and Defense Trade-Offs in LLM KV Caches.”** It analyzes saved repository evidence through 10 December 2026, including the Modal clinical and LongBench runs. No model experiments were rerun to write it.
 
-- `report.pdf`: locally compiled anonymous draft, eight main-text pages followed by references and appendices. This generated file is ignored by Git; use Overleaf’s compiled PDF or run `make` for the current version.
-- `main.tex`, `appendix.tex`, `references.bib`: editable manuscript and primary-source references.
+- `report.pdf`: locally compiled anonymous draft, main text within eight pages, followed by references and appendices. This generated file is ignored by Git; use Overleaf’s compiled PDF or run `make` for the current version.
+- `main.tex`, `security-results.tex`, `appendix.tex`, `references.bib`: editable manuscript, consolidated security evidence, secondary measurements, and primary-source references.
+- `supplement/`: prepared anonymous offline analysis evidence and scripts; `kvdoom-analysis-supplement.zip` packages these for supplemental submission. It is not a hosted artifact or a full GPU reproduction environment.
 - `build_evidence.py`: extracts saved numerical evidence and plots; does not load models.
 - `generated/profiles.csv`: raw-derived L4/T4 profile summaries and paired cost changes.
 - `generated/validation-checks.csv`: the 71 individual validation expectations.
@@ -49,9 +50,19 @@ python build_evidence.py --results-root /path/to/project-KV-Shield
 
 When this repository is checked out as the course repository’s `report/` submodule, the extractor finds its parent automatically.
 
+To refresh the anonymous analysis supplement from the course checkout:
+
+```sh
+python3 build_supplement.py --results-root ..
+python3 supplement/analyze.py
+python3 build_supplement.py --results-root ..
+```
+
+The builder scans the packaged files for local identity markers and omits verbose diagnostics, local paths, and selected internal identifiers. The archive retains dataset attribution and source/package hashes. No external publication is performed. Review `supplement/README.md` for remaining provenance gaps.
+
 The extractor needs Python with Matplotlib. The manuscript needs pdfLaTeX, BibTeX, and standard TeX packages (Times, AMS, booktabs, TikZ, cite, hyperref). Generated measurements are committed as readable CSVs; the existing plot PDF permits a LaTeX-only rebuild. The build directory is ignored.
 
-For Overleaf, upload `main.tex`, `appendix.tex`, `references.bib`, `IEEEtran.cls`, and the `figures/` directory, and select `main.tex` as the main document. The Python script and model dependencies are not required to compile.
+For Overleaf, upload `main.tex`, `security-results.tex`, `appendix.tex`, `references.bib`, `IEEEtran.cls`, and the `figures/` directory, and select `main.tex` as the main document. The Python script and model dependencies are not required to compile.
 
 ## Format and source provenance
 

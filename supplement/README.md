@@ -1,0 +1,33 @@
+# KV-Doom offline analysis supplement
+
+Prepared for anonymous supplemental submission. No public artifact URL is asserted. This archive supports independent inspection and reanalysis of saved results; it does not include the complete serving engine or rerun GPU experiments. It contains no Git history, notebooks, credentials, local account paths, or raw KV tensors.
+
+Run `python3 analyze.py` with Python 3.12 (standard library only). It verifies checksums and writes clinical performance, paired utility, and LongBench CSVs. `python3 analyze.py --plot` additionally draws clinical TTFT costs with Matplotlib. Original saved summary values are retained; paired F1 intervals are recomputed by resampling notes (4,000 draws, seed 1). Derived files are conveniences, not independent experiments.
+
+## Evidence and configuration
+
+- `data/calibration.json`, `select.json`: 15 calibration notes, rule fixed before the experiment: F1 retention at least 0.90 and regression at most 0.10. No compressed setting passes. These are operational tolerances, not clinically validated safety thresholds.
+- `data/quality.json`: 45 held-out notes, one pass, 28 baseline-qualified answers. All arms use the recorded 0.75 fallback and a 1,024-position cap.
+- `data/perf.json`: eight tenants, reuse fractions 0/0.5/1, three repetitions, plus a public-document cell. Requests are sequential, in-process FastAPI TestClient operations.
+- `data/longbench.json`: 256 MiB pool, nominal retention 0.75. `longbench_bigpool.json`: 4 GiB, nominal retention 0.50. Both run once on the same 15 questions over ten distinct document texts. These are not matched-retention pool comparisons. Compression budget is min(1024, ceil(retention * prompt tokens)).
+- `data/security.json`: nine scheduled tax-record mechanisms, one run per configuration; eight execute, four succeed without protection and are prevented. Cross-model reuse is unavailable; serving timing and HijackKV are outside this suite. The budget-64 security preset is distinct from the clinical serving combination.
+- `data/validation.json`: 71 legacy validation expectations, including documented defense failures. PASS means an expected outcome was observed, not necessarily attack prevention.
+- `data/review-sample-claude.csv`: 44 answer pairs, selected toward absolute F1 changes >=0.15 then filled with seeded random pairs. Sonnet 5.5 judged question/reference/answer pairs without source notes. Exact API identifier and prompt are unavailable; no human audit was performed. Counts cannot estimate overall accuracy.
+
+Raw result keys retain `full` / `full_stack`. In serving files, `full` means KV-Cloak, tenant salting/isolation, Safe-CAM and declared-field confidentiality. The security preset additionally enables selective-sharing and cross-model correction/fallback switches in their applicable harnesses; its timing sandbox uses boundary salt, selective sharing and withholding. `full` is not all ten defenses through one common path. No-op arms retain the adapter path while disabling its operation.
+
+The builder omits per-request context IDs, experiment IDs, upstream commit fields, verbose diagnostic details, and strings containing local paths. All numerical measurements, answers, and settings otherwise remain in their source structure. `manifest.json` records source-file and packaged-file SHA-256 hashes. This is sanitization for analysis, not a guarantee that the complete source repository has been anonymized.
+
+## Recorded environment and provenance gaps
+
+Modal image specification: Python 3.12; torch 2.10.0; transformers 5.17.0; accelerate 1.12.0; matplotlib 3.10.8. Model: unsloth/Llama-3.2-3B-Instruct, bfloat16, L4. The exact model revision, CUDA/driver versions, and a complete installed-package freeze were not archived. Dependency declarations describe the image, not a measured environment inventory.
+
+Generation uses greedy decoding. Clinical output limit is 96 tokens, LongBench 64, security probes 32. Serving seed is 7; cell/repetition seeds are 7000+10*i+r. Subset sampling and identifier injection use seed 11. Before each arm the engine performs one unrelated prefill followed by CUDA synchronization and peak-allocation reset. Wall times use monotonic clocks around in-process requests; reported TTFT includes cache setup and the first decode step. Token hit rate sums matched tokens over all prompt tokens, including ingest and chat.
+
+## Data attribution and licenses
+
+`clinical_subset.json` is an adapted subset of **Asclepius Synthetic Clinical Notes**, https://huggingface.co/datasets/starmpcc/Asclepius-Synthetic-Clinical-Notes, by the authors of *Publicly Shareable Clinical Large Language Model Built on Synthetic Clinical Notes*, https://arxiv.org/abs/2309.00237. The upstream dataset is CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/. This adapted subset retains that license. Changes: select 60 ASCII question-answering records (notes 180–400 words, answers 10–80 words), inject synthetic identifiers in head/middle/tail locations and dash/space/dot formats, retain upstream QA pairs. The upstream dataset uses GPT-3.5-turbo-0314 and is derived from public case reports; it is not newly collected patient data.
+
+`multifieldqa_en_subset.json` is adapted from **THUDM/LongBench**, https://github.com/THUDM/LongBench, by Yushi Bai and colleagues, https://aclanthology.org/2024.acl-long.172/. Upstream repository license: MIT. Changes: select 15 examples from contexts <=1,500 words with seed 11, normalize to ASCII, and use the serving-system prompt rather than the official benchmark template. These are short benchmark documents; no claim of long-context coverage is made. No new license is assigned to third-party source texts.
+
+No full serving-code artifact, publicly hosted anonymous endpoint, or independently validated clinical judgment is claimed.

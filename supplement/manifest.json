@@ -1,0 +1,56 @@
+[
+  {
+    "file": "data/calibration.json",
+    "source_sha256": "2de00df64e1a063b4c7590ccdb14ceae8c3cfb6b81d0f3f1e5883fdb59528076",
+    "sha256": "3505724c668365422f578e5092165e779de26b302b74f8f655ae1e0dae928082"
+  },
+  {
+    "file": "data/select.json",
+    "source_sha256": "f2e564bb854147ce88477c02a66ce03f79422472fe4e4cbc5496f8a81d6aa6fa",
+    "sha256": "6ec594f9e659d80553d672f14eb977f315abe4a6d4fa75172df8f2be372bc396"
+  },
+  {
+    "file": "data/quality.json",
+    "source_sha256": "e62f22d7c5e897021133995c6ec45576cf142309069c0ea1369b14535fe2b2be",
+    "sha256": "52d2d4344b938cf781f0da80b555934cda7f3f4be535416a5e8f785fe7e773c1"
+  },
+  {
+    "file": "data/perf.json",
+    "source_sha256": "99d55776e0c999ded4957b762d0112718a8a3246427c71d06da04749f0304647",
+    "sha256": "9abc081cc140e1c210ddace58b6d507edec8415153cd5dfae5fb0d7d36fdd76f"
+  },
+  {
+    "file": "data/longbench.json",
+    "source_sha256": "6242c63baedd63de2314911073115f2ed27725d2cb532b2ab647eb3a59fe1aa6",
+    "sha256": "9ca0889a61de54b8225c0ebbadcef15d022878d42f6c5c6ee8e6cd50794c2599"
+  },
+  {
+    "file": "data/longbench_bigpool.json",
+    "source_sha256": "c3730d71a098903fab466819ad95c8e139d33767a4177b0ad408a103ecc17872",
+    "sha256": "8686a3ffe2be1f37b35b0293f588886d813aaeb6dc4f25458ecc2f0858fee2df"
+  },
+  {
+    "file": "data/security.json",
+    "source_sha256": "e9d5e9194d9aabdf139689e73eefb4c248d5ccc51cbde7d74a2b33c8fa79dae7",
+    "sha256": "0d56cd17a123316e8cf0ea9fc4c2f4bafe05852e6b69137557d49c80b0927cf7"
+  },
+  {
+    "file": "data/clinical_subset.json",
+    "source_sha256": "768ba674d661b594b006f77e92a410146478c1b2f04e19bcc519960cf82934a4",
+    "sha256": "4e8169eaff4b373a2ce1113f4e4c2f27af53858e96e9347527a3d76e9b63298b"
+  },
+  {
+    "file": "data/multifieldqa_en_subset.json",
+    "source_sha256": "536eecb1fde5c02f92fd539892a170a46c7d011c6450da539d1c07c414889992",
+    "sha256": "805e5ebf14b17ae2216580455c55b19cd5d4dca526b7a33ea8f4cd177e862918"
+  },
+  {
+    "file": "data/validation.json",
+    "source_sha256": "f100e6a9f111b274762f600c30fe038cfa5ce4411d420c34238892749a68a7ff",
+    "sha256": "5e1b174fd61ee5848e75cd385fe67c0bd49b294d3a10d1400f54b92e788cd3e6"
+  },
+  {
+    "file": "data/review-sample-claude.csv",
+    "sha256": "847a46cc1ba03c8ac7ec86e25cc084e6d81ba0dcd07ac1a9c70fd047ead5ab2d"
+  }
+]

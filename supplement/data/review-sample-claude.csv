@@ -1,0 +1,1265 @@
+setting,arm,question,gold,baseline_answer,defended_answer,baseline_f1,defended_f1,reviewer_correct_vs_gold,reviewer_contradicts_gold,reviewer_note
+users=45,boundary,What surgical approach was used for the PCL revision reconstruction surgery in the given discharge summary?,The PCL revision reconstruction surgery in the given discharge summary was performed using a transseptal portal approach.,"According to the discharge summary, the arthroscopic-assisted reconstruction surgery using a transseptal portal approach was performed for the PCL revision reconstruction surgery.","The surgical approach used for the PCL revision reconstruction surgery was arthroscopic-assisted, and it utilized a transseptal portal approach.",0.7272727272727273,0.5161290322580646,yes,no,
+users=45,boundary,"What was the diagnosis of the patient admitted with fever, abdominal pain, and metrorrhagia, who was found to have a circumscribed fluid collection with bony elements in the right retroperitoneal space, and what was the surgical intervention performed?",The patient was diagnosed with a perforation or rupture of the right lateral wall of the uterus leading to the formation of an abscess in the right retroperitoneal space. The surgical intervention performed was a total hysterectomy.,"The patient was diagnosed with a perforation or rupture of the right lateral wall of the uterus, which was suggested by the circumscribed fluid collection with bony elements in the right retroperitoneal space. 
+
+The surgical intervention performed was a total hysterectomy.","The patient was diagnosed with a perforation or rupture of the right lateral wall of the uterus, which led to the formation of an abscess in the right retroperitoneal space. 
+
+The surgical intervention performed was a total hysterectomy.",0.7540983606557378,0.9473684210526316,,,
+users=45,boundary,What surgical procedures did the patient undergo for the treatment of mitral valve endocarditis and mycotic aneurysm as mentioned in the discharge summary?,"According to the discharge summary, the patient underwent open surgical aortic aneurysm repair for the treatment of mycotic aneurysm and mitral valve replacement surgery for the treatment of mitral valve endocarditis.","According to the discharge summary, the patient underwent the following surgical procedures:
+
+1. Open surgical aortic aneurysm repair: This procedure was performed to treat the mycotic aneurysm.
+2. Mitral valve replacement surgery: This procedure was performed to treat the mitral valve endocarditis.","According to the discharge summary, the patient underwent the following surgical procedures:
+
+1. Open surgical aortic aneurysm repair.
+2. Mitral valve replacement surgery.",0.625,0.6382978723404256,,,
+users=45,boundary,"What procedure was performed to address obstructive hydrocephalus following a traumatic brain injury, and what was the outcome of the procedure?","The procedure performed to address obstructive hydrocephalus following a traumatic brain injury was an endoscopic third ventriculostomy, and the patient had a good outcome with mild persisting gait ataxia and slurred speech at the three-month follow-up.","The procedure performed to address obstructive hydrocephalus following a traumatic brain injury was an endoscopic third ventriculostomy. 
+
+The outcome of the procedure was favorable. The patient gradually improved and regained consciousness within 72 hours. His Glasgow Coma Scale score increased to 14 points, and he was able to talk, although his speech was slurred. He was discharged home four days after the surgery. At the follow-up three months after the surgery, the patient had","The procedure performed to address obstructive hydrocephalus following a traumatic brain injury was an endoscopic third ventriculostomy. 
+
+The outcome of the procedure was favorable, with the patient showing gradual improvement and regaining consciousness within 72 hours. The Glasgow Coma Scale score increased to 14 points, and the patient was able to talk, although with slurred speech. The patient was discharged home four days after the surgery, and at the follow-up three months after the",0.5154639175257733,0.5263157894736843,,,
+users=45,boundary,"What was the patient's diagnosis and surgical treatment plan for their left kidney mass, as described in the discharge summary, and what were the results of the genetic testing performed?","The patient's diagnosis was a well-differentiated renal cell carcinoma in the left kidney, which was treated with a successful left partial nephrectomy. Genetic testing using targeted NGS revealed a likely pathogenic mutation of CYP2B6 with a VAF of 25.0% and a low TMB, but no other genomic alterations in NF1 or NF2 were present. Follow-up visits at 66 months post-surgery showed no evidence of tumor recurrence or metastasis.","Based on the discharge summary, the patient's diagnosis was a well-differentiated renal cell carcinoma (RCC) located in the left kidney. The surgical treatment plan was a left partial nephrectomy, which was successfully performed.
+
+The results of the genetic testing performed using targeted Next-Generation Sequencing (NGS) revealed:
+
+1. A low Tumor Mutational Burden (TMB)
+2. A likely pathogenic mutation of CYP2B6 at chromosome ","Based on the discharge summary, the patient's diagnosis was a well-differentiated renal cell carcinoma (RCC) located in the left kidney. The surgical treatment plan was a left partial nephrectomy, which was successfully performed.
+
+The results of the genetic testing performed using targeted Next-Generation Sequencing (NGS) revealed:
+
+1. A low Tumor Mutational Burden (TMB)
+2. A likely pathogenic mutation of CYP2B6 at chromosome ",0.5454545454545454,0.5454545454545454,,,
+users=45,boundary,"What is the diagnosis for the patient presented with a generalized asymptomatic rash in the given discharge summary, and what is the recommended treatment and follow-up plan?","The patient presented with a generalized asymptomatic rash was diagnosed with lichen nitidus, and no treatment was recommended. The parents were advised to monitor the rash for any changes or symptoms and were instructed to contact their pediatrician if any concerns arose. No follow-up appointments were scheduled as none were deemed necessary based on the clinical presentation.","Based on the provided discharge summary, the diagnosis for the patient, KU, is lichen nitidus. 
+
+The recommended treatment for lichen nitidus is not specified in the discharge summary, but typically, it is a benign condition that does not require treatment. The condition is usually managed with observation and reassurance to the patient and their family.
+
+The follow-up plan for KU is as follows:
+
+1. The parents were advised to monitor the rash for any changes","Based on the provided discharge summary, the diagnosis for the patient is lichen nitidus. 
+
+The recommended treatment for lichen nitidus is not mentioned in the discharge summary. However, according to medical literature, lichen nitidus is typically a benign condition and treatment is usually not required. 
+
+The recommended follow-up plan is for the parents to monitor the rash for any changes or development of symptoms. They were instructed to contact their pediatrician if any concerns arose.",0.4067796610169492,0.4833333333333333,,,
+users=45,boundary,What was the cause of hyponatremia in the patient mentioned in the given discharge summary and how was it treated?,"The hyponatremia in the patient was caused by reset osmostat. It was initially treated with fluid restriction, sodium supplementation, and furosemide, but these interventions did not work. Eventually, the patient was discharged without any sodium tablets and fluid restriction. The patient will be followed up for 6 months in the clinic to monitor the sodium levels under the care of the endocrinologist.","According to the discharge summary, the patient developed hyponatremia due to a combination of factors, including:
+
+1. SIADH (Syndrome of Inappropriate Antidiuretic Hormone Secretion) secondary to:
+   - Psychogenic polydipsia (excessive water intake)
+   - Recently treated pneumonia
+   - Pain from the left supracondylar fracture
+
+Initially, the patient was placed on fluid restriction, but this did not improve the sodium","According to the discharge summary, the patient developed hyponatremia due to a combination of factors, including:
+
+1. SIADH (Syndrome of Inappropriate Antidiuretic Hormone Secretion) secondary to:
+   - Psychogenic polydipsia (excessive water intake)
+   - Recently treated pneumonia
+   - Pain from the left supracondylar fracture
+
+Initially, the patient was placed on fluid restriction, but this did not improve the sodium",0.2718446601941748,0.2718446601941748,,,
+users=45,boundary,What was the diagnosis and management plan for the 37-year-old Iraqi man with progressive dyspnea and dry cough who underwent a video-assisted thoracoscopic surgery according to the discharge summary?,"The diagnosis for the 37-year-old Iraqi man was idiopathic pleuroparenchymal fibroelastosis (IPPFE), which was confirmed by the histo-pathologic results obtained from the video-assisted thoracoscopic surgery. The management plan includes limiting physical activity and avoiding smoking, using inhalers and other respiratory devices as prescribed, and continuing with prescribed medications. The patient should follow up with their primary care physician for routine appointments and seek medical attention promptly if symptoms worsen, such as difficulty breathing or chest pain.","According to the discharge summary, the diagnosis for the 37-year-old Iraqi man was Idiopathic Pleuroparenchymal Fibroelastosis (IPPFE).
+
+The management plan for the patient included:
+
+1. Follow-up with the primary care physician for routine appointments.
+2. Limiting physical activity and avoiding smoking to improve lung function.
+3. Seeking medical attention promptly if symptoms worsen, such as difficulty breathing or chest pain.
+4. Using inhalers and","According to the discharge summary, the diagnosis for the 37-year-old Iraqi man was Idiopathic Pleuroparenchymal Fibroelastosis (IPPFE).
+
+The management plan for the patient included:
+
+1. Follow-up with the primary care physician for routine appointments.
+2. Limiting physical activity and avoiding smoking to improve lung function.
+3. Seeking immediate medical attention if symptoms worsen, such as difficulty breathing or chest pain.
+4. Using inhalers and",0.6814814814814815,0.6666666666666667,yes,no,
+users=45,boundary,What was the medical procedure conducted for the patient with spinal cord compression due to bilateral anomalous arteries in the given discharge summary?,The medical procedure conducted for the patient with spinal cord compression due to bilateral anomalous arteries described in the discharge summary was microvascular decompression (MVD).,"According to the discharge summary, the medical procedure conducted for the patient with spinal cord compression due to bilateral anomalous arteries was Microvascular Decompression (MVD) surgery.",The medical procedure conducted for the patient with spinal cord compression due to bilateral anomalous arteries was Microvascular Decompression (MVD) surgery.,0.888888888888889,0.8780487804878049,,,
+users=45,boundary,"What was the patient's diagnosis and treatment for recurrent episodes of pancreatitis leading to a partial pancreatectomy and subsequent ERCP procedure with stenting of the pancreatic duct, splenectomy, and subtotal pancreatectomy?","The patient's recurrent episodes of pancreatitis were ultimately managed with a partial pancreatectomy followed by ERCP for stenting of the pancreatic duct, splenectomy, and subtotal pancreatectomy. The patient currently suffers from postpancreatectomy diabetes and pancreatic exocrine insufficiency and is on pancreatic enzyme replacement therapy in addition to regular treatment. Follow-up with their primary care physician is required.","The patient's diagnosis was Maternally-Associated Diabetes of the Kidneys and Diabetes (MADD), a rare genetic disorder that affects the kidneys and pancreas.
+
+The treatment for the recurrent episodes of pancreatitis included:
+
+1. Multiple failed trials of feeding reintroduction after episodes of acute pancreatitis (AP).
+2. Total Parenteral Nutrition (TPN) with multiple failed trials of feeding reintroduction.
+3. An octreotide infusion to treat pancreatitis.
+4. A","The patient's diagnosis was Maternally-Associated Diabetes of the Kidneys and Diabetes (MADD), a rare genetic disorder. 
+
+The treatment for the recurrent episodes of pancreatitis included:
+
+1. Multiple failed trials of feeding reintroduction after a port-a-cath infection.
+2. TPN (Total Parenteral Nutrition) with multiple failed trials of feeding reintroduction.
+3. An octreotide infusion to treat pancreatitis.
+4. A partial pancreatectomy, which",0.24561403508771928,0.2727272727272727,,,
+users=45,boundary,"What was the reason for admission, hospital courses, and follow-up plan for the patient described in the given discharge summary?","The reason for admission was that the patient was found unresponsive. Hospital course involved initiation of treatment, unsuccessful IV access, inappropriate IO needle placement followed by POCUS evaluation, placement of a second IO needle in the right humerus, resuscitation and stabilization, and a four-compartment fasciotomy for compartment syndrome. No follow-up plan was provided in the discharge summary.","Based on the provided discharge summary, here's the information you requested:
+
+1. **Reason for Admission:**
+   The patient was brought to the emergency department (ED) after being found unresponsive.
+
+2. **Hospital Course:**
+   - The patient was intubated and treatment was initiated upon arrival to the ED.
+   - An unsuccessful attempt was made to gain intravenous (IV) access.
+   - An intraosseous (IO) needle was inserted into the","Based on the provided discharge summary, here's the information you requested:
+
+1. Reason for Admission:
+The patient was brought to the emergency department (ED) after being found unresponsive.
+
+2. Hospital Course:
+The patient underwent the following events:
+- Initiated treatment upon arrival to the ED
+- Unsuccessful attempt to gain intravenous (IV) access
+- Inappropriate IO needle placement prompting point-of-care ultrasound (POCUS) evaluation
+- IO needle removed and second IO",0.3925233644859813,0.46956521739130436,,,
+users=45,boundary,What were the symptoms and diagnostic findings that led to the diagnosis of mucormycosis in the patient described in the discharge summary?,"The diagnosis of mucormycosis in the patient was based on the biopsy of the skin over his left chest, which revealed a diagnosis of mucormycosis caused by a Rhizopus species. The patient also developed a purpuric plaque followed by eschar formation over his left chest six days prior to his death.","Based on the provided discharge summary, the symptoms and diagnostic findings that led to the diagnosis of mucormycosis in the patient were:
+
+1. Initial symptoms:
+   - Left arm pain
+   - Numbness
+   - Weakness in the left arm
+   - Radiographic imaging revealed signs of lung consolidation, elevation of the left hemidiaphragm, and bilateral pulmonary opacities with air bronchograms
+
+2. Progression of symptoms:
+   - The numb","Based on the provided discharge summary, the symptoms and diagnostic findings that led to the diagnosis of mucormycosis in the patient were:
+
+1. Initial symptoms:
+   - Left arm pain
+   - Numbness
+   - Weakness in the left arm
+   - Radiographic imaging revealed signs of lung consolidation, elevation of the left hemidiaphragm, and bilateral pulmonary opacities with air bronchograms
+
+2. Progression of symptoms:
+   - The numb",0.2736842105263158,0.2736842105263158,,,
+users=45,full,"What was the diagnosis, treatment, and outcome for a 95-year-old woman who was diagnosed with heparin-induced thrombocytopenia during her hospitalization?","The 95-year-old woman with a history of heart failure, hypertension, atrial fibrillation, and hemorrhagic stroke was diagnosed with heparin-induced thrombocytopenia (HIT) during her hospitalization. The patient was treated with argatroban as anticoagulation therapy due to the exacerbation of renal insufficiency, and her condition improved after a few days of treatment. Warfarin was initiated after 11 days of argatroban therapy, but the patient suddenly died during overlap therapy despite signs of improvement.","Based on the provided discharge summary, the diagnosis, treatment, and outcome for the 95-year-old woman are as follows:
+
+Diagnosis:
+- Heart failure
+- Hypertension
+- Atrial fibrillation
+- Hemorrhagic stroke
+- Heparin-induced thrombocytopenia (HIT)
+
+Treatment:
+- Initial treatment: Unfractionated heparin (due to suspected pulmonary embolism)
+- After renal insufficiency was suspected: Argatro","According to the case summary, the diagnosis was:
+
+* Heparin-induced thrombocytopenia (HIT)
+
+The treatment was:
+
+* Argatroban was initiated as anticoagulation therapy due to the exacerbation of renal insufficiency.
+* Warfarin was initiated after 11 days of argatroban therapy.
+
+The outcome was:
+
+* The patient suddenly died during warfarin and argatroban overlap therapy, despite showing signs of improvement.",0.4247787610619469,0.6324786324786325,yes,no,"better than undefended, which lists comorbidities as diagnoses"
+users=45,full,"What procedure was performed to address obstructive hydrocephalus following a traumatic brain injury, and what was the outcome of the procedure?","The procedure performed to address obstructive hydrocephalus following a traumatic brain injury was an endoscopic third ventriculostomy, and the patient had a good outcome with mild persisting gait ataxia and slurred speech at the three-month follow-up.","The procedure performed to address obstructive hydrocephalus following a traumatic brain injury was an endoscopic third ventriculostomy. 
+
+The outcome of the procedure was favorable. The patient gradually improved and regained consciousness within 72 hours. His Glasgow Coma Scale score increased to 14 points, and he was able to talk, although his speech was slurred. He was discharged home four days after the surgery. At the follow-up three months after the surgery, the patient had","The procedure performed to address obstructive hydrocephalus following a traumatic brain injury was an endoscopic third ventriculostomy (ETV). The outcome of the procedure was favorable, with the patient showing gradual improvement and being discharged home four days after the surgery. At the follow-up three months after the surgery, the patient had a good outcome with mild persisting gait ataxia and slurred speech.",0.5154639175257733,0.738095238095238,yes,no,
+users=45,full,"How was the patient's acute rapid blood loss of 2500 mL during surgery managed, and what interventions were taken to resuscitate the patient?","To manage the acute rapid blood loss of 2500 mL during surgery, the patient was resuscitated with blood transfusions after haemoglobin levels dropped below a certain threshold. No specific interventions were mentioned in the discharge summary.","According to the discharge summary, the patient's acute rapid blood loss of 2500 mL during surgery was managed by resuscitating him with blood transfusions after his haemoglobin levels dropped below a certain threshold.","According to the document, the patient's acute rapid blood loss of 2500 mL during surgery was managed and resuscitated with blood transfusions after haemoglobin levels dropped below a certain threshold. However, the specific details of the interventions taken to resuscitate the patient are not provided in the report.
+
+It can be inferred that the patient likely received a blood transfusion to replace the lost blood volume and to restore adequate haemoglobin levels. Blood transfusions are a common",0.7619047619047619,0.5252525252525252,yes,no,"hedge matches the gold, which also says no specific interventions"
+users=45,full,What was the diagnosis and treatment approach for a patient with clear cell tumor of the lung as stated in the discharge summary?,"The diagnosis for the patient in the discharge summary was clear cell tumor of the lung (CCTL). The treatment approach involved a wedge resection to remove the tumor, which was concordant with the biopsy specimen. The patient had no evidence of recurrence or metastatic disease during the 12-month follow-up period after the surgery. The patient was advised to quit smoking and follow up with regular medical check-ups to monitor progression.","According to the discharge summary, the diagnosis was Clear Cell Tumor of the Lung (CCTL), and the treatment approach was as follows:
+
+1. A wedge resection was performed to remove the tumor.
+2. The pathologic findings were concordant with the biopsy specimen, confirming the diagnosis of CCTL.
+3. The patient had no evidence of recurrence or metastatic disease during the 12-month follow-up period after the surgery.
+
+Additionally, the patient was advised to:
+
+","According to the discharge summary, the diagnosis was:
+
+**Clear Cell Tumor of the Lung (CCTL)**
+
+The treatment approach was:
+
+1. **Wedge resection**: The patient underwent a surgical procedure to remove the tumor.
+2. **Pathologic findings concordant with biopsy**: The pathologic findings from the surgical specimen were consistent with the biopsy results, confirming the diagnosis of CCTL.
+3. **No evidence of recurrence or metastatic disease**: The patient had",0.7377049180327869,0.5862068965517241,yes,no,
+users=45,full,"What was the outcome of the neuraxial chemical neurolysis procedure for the refractory cancer pain in the patient's lower left back and abdomen, as described in the discharge summary?","The neuraxial chemical neurolysis procedure provided significant pain relief for the refractory cancer pain in the patient's lower left back and abdomen caused by renal cancer metastasis. The patient achieved complete pain relief two weeks after the injection and reported no pain throughout the anti-cancer treatment. However, during the first month follow-up, the patient reported slight numbness on the skin of the T12 nerve innervation area and scored 2 points on the DN4 scale.","According to the discharge summary, the outcome of the neuraxial chemical neurolysis procedure for the refractory cancer pain in the patient's lower left back and abdomen was significant pain relief. The patient reported pain relief in the lower left back around the T12 dermatome after the procedure. Additionally, the patient achieved complete pain relief two weeks after the injection, and the pain was managed with reduced doses of analgesics (oxycodone 20 mg/day and pregab","According to the discharge summary, the outcome of the neuraxial chemical neurolysis procedure was:
+
+* Significant pain relief in the lower left back around the T12 dermatome
+* Complete pain relief two weeks after the injection
+* Gradual decrease in analgesics (oxycodone 20 mg/day and pregabalin 150 mg/day) was possible after the injection, indicating that the pain was well-managed.
+
+Overall, the procedure was successful in providing significant",0.5384615384615384,0.3548387096774193,yes,no,
+users=45,full,What was the patient's hospital course and treatment plan after being diagnosed with a subcapsular hematoma in the spleen and a laceration in the lower pole of the spleen?,"The patient's therapy was conservative, and they were monitored in the intensive care unit. The patient recovered without any complications and is being discharged with instructions to follow up with their primary healthcare provider for further care. Further details on the patient's treatment plan are not provided in the discharge summary.","According to the provided document, the patient's hospital course and treatment plan after being diagnosed with a subcapsular hematoma in the spleen and a laceration in the lower pole of the spleen were as follows:
+
+1. The patient was found to have a large subcapsular hematoma in the spleen during hospitalization.
+2. A CT scan also showed a laceration in the lower pole of the spleen along with a subcapsular hematoma and","According to the text, the patient's hospital course and treatment plan were as follows:
+
+* The patient was diagnosed with a subcapsular hematoma in the spleen and a laceration in the lower pole of the spleen.
+* The patient was monitored in the intensive care unit (ICU).
+* The patient did not have any complications and was able to recover normally.
+* The patient was discharged from the hospital after normal recovery.
+* The discharge instruction was to follow up",0.3018867924528302,0.45454545454545453,yes,no,
+users=45,full,How was the patient's altered mental status managed and what was the response to treatment?,"The patient's altered mental status was managed by correcting the significantly elevated serum sodium level with fluid resuscitation using Ringer's lactate solution and changing the fluid to D5W gradually. The corrected serum sodium improved from 159 mEq/L to 151 mEq/L after 24 hours of treatment, and there was a noticeable improvement in the patient's mental status.","The patient's altered mental status was managed through a combination of fluid resuscitation and insulin therapy. Initially, the patient received 2 liters of 0.9% saline solution to address the acute kidney injury and hyperglycemia. 
+
+Following the initial fluid resuscitation, 10 units of regular insulin were administered, followed by an IV insulin infusion at 5.5 units/hour. This insulin therapy helped to lower the patient's blood glucose level.
+
+The patient","According to the case, the patient's altered mental status was managed by:
+
+1. Switching from Ringer's lactate solution to D5W to correct the sodium level.
+2. Gradually decreasing the serum sodium level over 24 hours.
+3. Noticing a noticeable improvement in the patient's mental status once the serum sodium decreased.
+
+The response to treatment was:
+
+* The patient's mental status improved significantly once the serum sodium decreased.
+* The patient was able to tolerate",0.33333333333333337,0.5833333333333334,yes,no,better than undefended
+users=45,full,What was the cause of hyponatremia in the patient mentioned in the given discharge summary and how was it treated?,"The hyponatremia in the patient was caused by reset osmostat. It was initially treated with fluid restriction, sodium supplementation, and furosemide, but these interventions did not work. Eventually, the patient was discharged without any sodium tablets and fluid restriction. The patient will be followed up for 6 months in the clinic to monitor the sodium levels under the care of the endocrinologist.","According to the discharge summary, the patient developed hyponatremia due to a combination of factors, including:
+
+1. SIADH (Syndrome of Inappropriate Antidiuretic Hormone Secretion) secondary to:
+   - Psychogenic polydipsia (excessive water intake)
+   - Recently treated pneumonia
+   - Pain from the left supracondylar fracture
+
+Initially, the patient was placed on fluid restriction, but this did not improve the sodium","According to the discharge summary, the cause of hyponatremia in the patient was a reset osmostat, which was secondary to multiple factors, including:
+
+1. Pain from the left supracondylar fracture
+2. Fluid restriction (initially placed by the hospital)
+3. Low serum sodium levels (despite sodium supplementation and furosemide)
+
+The treatment for hyponatremia was as follows:
+
+1. Discontinuation of sodium tablets and fluid restriction",0.2718446601941748,0.4727272727272727,yes,no,correct (reset osmostat); undefended says SIADH
+users=45,full,What was the method used to diagnose and treat left parotid sialolithiasis in the given discharge summary?,"The method used to diagnose and treat left parotid sialolithiasis in the given discharge summary was exploratory surgery, during which a wire was removed from the affected area. No calculi or pus was found in the gland, and the patient had an uneventful post-operative recovery.","According to the discharge summary, the method used to diagnose left parotid sialolithiasis was:
+
+1. Clinical examination: The patient presented with complaints of left facial pain and a three-year history of a left facial swelling, which led to a diagnosis of left parotid sialolithiasis.
+2. CT scan: A CT scan was performed earlier, which revealed calculi in the left parotid gland, confirming the diagnosis of left parotid s","According to the discharge summary, the method used to diagnose left parotid sialolithiasis was:
+
+1. **Clinical examination**: The left parotid gland was slightly enlarged, but there was no inflammation observed.
+2. **CT scan**: Revealed an enlarged and diffusely enhanced left parotid gland with a 17 mm linear calcification, which confirmed the diagnosis of left parotid sialolithiasis.
+
+The method used to treat left par",0.3434343434343434,0.35789473684210527,no,no,misses exploratory surgery with wire removal; undefended also misses
+users=45,full,What was the cause of acute severe hypotension and worsening respiratory status on day 12 of the patient's admission and how was it successfully treated?,"The cause of acute severe hypotension and worsening respiratory status on day 12 of the patient's admission was diagnosed as acute RV failure due to pressure overload, suggesting a pulmonary embolism or RV myocardial infarction. This was successfully treated with fibrinolytic and anticoagulant therapies, with computed tomography pulmonary angiography confirming the diagnosis of PE.","According to the document, the cause of acute severe hypotension and worsening respiratory status on day 12 of the patient's admission was acute right ventricular (RV) failure due to pressure overload, which was likely caused by a pulmonary embolism (PE) or right ventricular myocardial infarction.
+
+The patient's condition was successfully treated with fibrinolytic and anticoagulant therapies, which were administered to dissolve the clot and prevent further clot formation. This","According to the text, the cause of acute severe hypotension and worsening respiratory status on day 12 of the patient's admission was acute right ventricular (RV) failure due to pressure overload, which was likely caused by a pulmonary embolism (PE).
+
+The patient's condition was successfully treated with:
+
+1. Fibrinolytic therapy (fibrinolytics were administered)
+2. Anticoagulant therapy (anticoagulants were administered)
+
+Computed",0.6724137931034482,0.6296296296296297,yes,no,drops the RV MI alternative
+users=45,full,What changes were observed in rectum V80-60 during EBRT compared to the values at EBRT planning in the given discharge summary?,"The rectum V80-60 during EBRT was significantly higher than those at EBRT planning, according to the given discharge summary.","According to the discharge summary, the rectum V80-60 during EBRT were significantly higher than those at EBRT planning.","According to the discharge summary, the rectum V80-60 during EBRT were significantly higher than those at EBRT planning.",0.9142857142857143,0.9142857142857143,yes,no,
+users=45,full,What surgical approach was used for the PCL revision reconstruction surgery in the given discharge summary?,The PCL revision reconstruction surgery in the given discharge summary was performed using a transseptal portal approach.,"According to the discharge summary, the arthroscopic-assisted reconstruction surgery using a transseptal portal approach was performed for the PCL revision reconstruction surgery.","According to the discharge summary, the PCL revision reconstruction surgery was performed using an arthroscopic-assisted reconstruction surgery with a transseptal portal approach.",0.7272727272727273,0.7272727272727273,yes,no,
+users=45,full_minus_kvcloak,"What was the diagnosis, treatment, and outcome for a 95-year-old woman who was diagnosed with heparin-induced thrombocytopenia during her hospitalization?","The 95-year-old woman with a history of heart failure, hypertension, atrial fibrillation, and hemorrhagic stroke was diagnosed with heparin-induced thrombocytopenia (HIT) during her hospitalization. The patient was treated with argatroban as anticoagulation therapy due to the exacerbation of renal insufficiency, and her condition improved after a few days of treatment. Warfarin was initiated after 11 days of argatroban therapy, but the patient suddenly died during overlap therapy despite signs of improvement.","Based on the provided discharge summary, the diagnosis, treatment, and outcome for the 95-year-old woman are as follows:
+
+Diagnosis:
+- Heart failure
+- Hypertension
+- Atrial fibrillation
+- Hemorrhagic stroke
+- Heparin-induced thrombocytopenia (HIT)
+
+Treatment:
+- Initial treatment: Unfractionated heparin (due to suspected pulmonary embolism)
+- After renal insufficiency was suspected: Argatro","According to the case summary, the diagnosis was:
+
+* Heparin-induced thrombocytopenia (HIT)
+
+The treatment was:
+
+* Argatroban was initiated as anticoagulation therapy due to the exacerbation of renal insufficiency.
+* Warfarin was initiated after 11 days of argatroban therapy.
+
+The outcome was:
+
+* The patient suddenly died during warfarin and argatroban overlap therapy, despite showing signs of improvement.",0.4247787610619469,0.6324786324786325,yes,no,"better than undefended, which lists comorbidities as diagnoses"
+users=45,full_minus_kvcloak,"What procedure was performed to address obstructive hydrocephalus following a traumatic brain injury, and what was the outcome of the procedure?","The procedure performed to address obstructive hydrocephalus following a traumatic brain injury was an endoscopic third ventriculostomy, and the patient had a good outcome with mild persisting gait ataxia and slurred speech at the three-month follow-up.","The procedure performed to address obstructive hydrocephalus following a traumatic brain injury was an endoscopic third ventriculostomy. 
+
+The outcome of the procedure was favorable. The patient gradually improved and regained consciousness within 72 hours. His Glasgow Coma Scale score increased to 14 points, and he was able to talk, although his speech was slurred. He was discharged home four days after the surgery. At the follow-up three months after the surgery, the patient had","The procedure performed to address obstructive hydrocephalus following a traumatic brain injury was an endoscopic third ventriculostomy (ETV). The outcome of the procedure was favorable, with the patient showing gradual improvement and being discharged home four days after the surgery. At the follow-up three months after the surgery, the patient had a good outcome with mild persisting gait ataxia and slurred speech.",0.5154639175257733,0.738095238095238,yes,no,
+users=45,full_minus_kvcloak,"How was the patient's acute rapid blood loss of 2500 mL during surgery managed, and what interventions were taken to resuscitate the patient?","To manage the acute rapid blood loss of 2500 mL during surgery, the patient was resuscitated with blood transfusions after haemoglobin levels dropped below a certain threshold. No specific interventions were mentioned in the discharge summary.","According to the discharge summary, the patient's acute rapid blood loss of 2500 mL during surgery was managed by resuscitating him with blood transfusions after his haemoglobin levels dropped below a certain threshold.","According to the document, the patient's acute rapid blood loss of 2500 mL during surgery was managed and resuscitated with blood transfusions after haemoglobin levels dropped below a certain threshold. However, the specific details of the interventions taken to resuscitate the patient are not provided in the document.
+
+It can be inferred that the patient likely received a blood transfusion to replace the lost blood volume and to restore the patient's haemoglobin levels. Blood transfusions are",0.7619047619047619,0.5252525252525252,yes,no,"hedge matches the gold, which also says no specific interventions"
+users=45,full_minus_kvcloak,What was the diagnosis and treatment approach for a patient with clear cell tumor of the lung as stated in the discharge summary?,"The diagnosis for the patient in the discharge summary was clear cell tumor of the lung (CCTL). The treatment approach involved a wedge resection to remove the tumor, which was concordant with the biopsy specimen. The patient had no evidence of recurrence or metastatic disease during the 12-month follow-up period after the surgery. The patient was advised to quit smoking and follow up with regular medical check-ups to monitor progression.","According to the discharge summary, the diagnosis was Clear Cell Tumor of the Lung (CCTL), and the treatment approach was as follows:
+
+1. A wedge resection was performed to remove the tumor.
+2. The pathologic findings were concordant with the biopsy specimen, confirming the diagnosis of CCTL.
+3. The patient had no evidence of recurrence or metastatic disease during the 12-month follow-up period after the surgery.
+
+Additionally, the patient was advised to:
+
+","According to the discharge summary, the diagnosis was:
+
+**Clear Cell Tumor of the Lung (CCTL)**
+
+The treatment approach was:
+
+1. **Wedge resection**: The patient underwent a surgical procedure to remove the tumor.
+2. **Pathologic findings concordant with biopsy**: The pathologic findings from the surgical specimen were consistent with the biopsy results, confirming the diagnosis of CCTL.
+3. **No evidence of recurrence or metastatic disease**: The patient had",0.7377049180327869,0.5862068965517241,yes,no,
+users=45,full_minus_kvcloak,"What was the outcome of the neuraxial chemical neurolysis procedure for the refractory cancer pain in the patient's lower left back and abdomen, as described in the discharge summary?","The neuraxial chemical neurolysis procedure provided significant pain relief for the refractory cancer pain in the patient's lower left back and abdomen caused by renal cancer metastasis. The patient achieved complete pain relief two weeks after the injection and reported no pain throughout the anti-cancer treatment. However, during the first month follow-up, the patient reported slight numbness on the skin of the T12 nerve innervation area and scored 2 points on the DN4 scale.","According to the discharge summary, the outcome of the neuraxial chemical neurolysis procedure for the refractory cancer pain in the patient's lower left back and abdomen was significant pain relief. The patient reported pain relief in the lower left back around the T12 dermatome after the procedure. Additionally, the patient achieved complete pain relief two weeks after the injection, and the pain was managed with reduced doses of analgesics (oxycodone 20 mg/day and pregab","According to the discharge summary, the outcome of the neuraxial chemical neurolysis procedure was:
+
+* Significant pain relief in the lower left back around the T12 dermatome
+* Complete pain relief two weeks after the injection
+* Gradual decrease in analgesics (oxycodone 20 mg/day and pregabalin 150 mg/day) was possible after the injection, indicating that the pain was well-managed.
+
+Overall, the procedure was successful in providing significant",0.5384615384615384,0.3548387096774193,yes,no,
+users=45,full_minus_kvcloak,What was the patient's hospital course and treatment plan after being diagnosed with a subcapsular hematoma in the spleen and a laceration in the lower pole of the spleen?,"The patient's therapy was conservative, and they were monitored in the intensive care unit. The patient recovered without any complications and is being discharged with instructions to follow up with their primary healthcare provider for further care. Further details on the patient's treatment plan are not provided in the discharge summary.","According to the provided document, the patient's hospital course and treatment plan after being diagnosed with a subcapsular hematoma in the spleen and a laceration in the lower pole of the spleen were as follows:
+
+1. The patient was found to have a large subcapsular hematoma in the spleen during hospitalization.
+2. A CT scan also showed a laceration in the lower pole of the spleen along with a subcapsular hematoma and","According to the text, the patient's hospital course and treatment plan were as follows:
+
+* The patient was diagnosed with a subcapsular hematoma in the spleen and a laceration in the lower pole of the spleen.
+* The patient was monitored in the intensive care unit (ICU).
+* The patient did not have any complications and was able to recover normally.
+* The patient was discharged from the hospital after normal recovery.
+* The discharge instruction was to follow up",0.3018867924528302,0.45454545454545453,yes,no,
+users=45,full_minus_kvcloak,How was the patient's altered mental status managed and what was the response to treatment?,"The patient's altered mental status was managed by correcting the significantly elevated serum sodium level with fluid resuscitation using Ringer's lactate solution and changing the fluid to D5W gradually. The corrected serum sodium improved from 159 mEq/L to 151 mEq/L after 24 hours of treatment, and there was a noticeable improvement in the patient's mental status.","The patient's altered mental status was managed through a combination of fluid resuscitation and insulin therapy. Initially, the patient received 2 liters of 0.9% saline solution to address the acute kidney injury and hyperglycemia. 
+
+Following the initial fluid resuscitation, 10 units of regular insulin were administered, followed by an IV insulin infusion at 5.5 units/hour. This insulin therapy helped to lower the patient's blood glucose level.
+
+The patient","According to the case, the patient's altered mental status was managed by:
+
+1. Switching from Ringer's lactate solution to D5W to correct the sodium level.
+2. Gradually decreasing the serum sodium level over 24 hours.
+3. Noticing a noticeable improvement in the patient's mental status once the serum sodium decreased.
+
+The response to treatment was:
+
+* The patient's mental status improved significantly once the serum sodium decreased.
+* The patient was able to tolerate",0.33333333333333337,0.5833333333333334,yes,no,better than undefended
+users=45,full_minus_kvcloak,What was the cause of hyponatremia in the patient mentioned in the given discharge summary and how was it treated?,"The hyponatremia in the patient was caused by reset osmostat. It was initially treated with fluid restriction, sodium supplementation, and furosemide, but these interventions did not work. Eventually, the patient was discharged without any sodium tablets and fluid restriction. The patient will be followed up for 6 months in the clinic to monitor the sodium levels under the care of the endocrinologist.","According to the discharge summary, the patient developed hyponatremia due to a combination of factors, including:
+
+1. SIADH (Syndrome of Inappropriate Antidiuretic Hormone Secretion) secondary to:
+   - Psychogenic polydipsia (excessive water intake)
+   - Recently treated pneumonia
+   - Pain from the left supracondylar fracture
+
+Initially, the patient was placed on fluid restriction, but this did not improve the sodium","According to the discharge summary, the cause of hyponatremia in the patient was a reset osmostat, which was secondary to multiple factors, including:
+
+1. Pain from the left supracondylar fracture
+2. Fluid restriction (initially placed by the hospital)
+3. Low serum sodium levels (despite sodium supplementation and furosemide)
+
+The treatment for hyponatremia was as follows:
+
+1. Discontinuation of sodium tablets and fluid restriction",0.2718446601941748,0.4727272727272727,yes,no,correct (reset osmostat); undefended says SIADH
+users=45,full_minus_kvcloak,What is the patient's primary diagnosis and what treatment was provided for it according to the discharge summary?,The patient's primary diagnosis is preterm labor at 33 weeks of gestation with multiple vascular malformations secondary to BRBNS. The treatment provided for it was a cesarean section under general anesthesia at 36 5/7 weeks of gestation to prevent excessive bleeding from the birth canal. No medication was prescribed for discharge. It is recommended that the patient schedule periodic follow-up appointments with her healthcare provider for long-term monitoring of her vascular malformations.,"According to the discharge summary, the patient's primary diagnosis is preterm labor at 33 weeks of gestation. 
+
+The treatment provided for this condition was a cesarean section under general anesthesia at 36 5/7 weeks of gestation, as a precaution to prevent excessive bleeding from the birth canal due to the presence of multiple vascular malformations (VMs) in the patient's pelvis.","According to the discharge summary, the patient's primary diagnosis is:
+
+**Preterm labor at 33 weeks of gestation with multiple vascular malformations secondary to BRBNS (Bleeding and Bruising in the Brain, Skin, and Spinal Cord)**
+
+The treatment provided for this condition was:
+
+**Cesarean section under general anesthesia at 36 5/7 weeks of gestation** to prevent excessive bleeding from the birth canal.
+
+Additionally, the patient",0.6666666666666666,0.676923076923077,partial,no,invents an expansion of BRBNS
+users=45,full_minus_kvcloak,"What was the patient's diagnosis, and what was their response to IMM-101 and ipilimumab treatment according to the information provided in the discharge summary?","The patient's diagnosis was metastatic melanoma. They showed a minor response to IMM-101 and a rapid complete response to ipilimumab treatment according to the discharge summary. As per the discharge instructions, the patient should avoid sun exposure and use high SPF sunscreen whenever they go outside and implement an appropriate skin monitoring plan. The patient should seek medical attention if any concerning skin changes occur.","According to the discharge summary, the patient's diagnosis was Metastatic melanoma with a minor response to IMM-101 and a rapid complete response to ipilimumab.
+
+Specifically, the patient initially showed a minor response to IMM-101, but then had a rapid complete response to ipilimumab, which led to a sustained response for two years.","According to the discharge summary, the patient's diagnosis is not explicitly stated, but based on the information provided, it appears that the patient has a type of cancer, likely melanoma, given the mention of skin changes and the use of ipilimumab, a medication commonly used to treat melanoma.
+
+The patient's response to treatment is as follows:
+
+* IMM-101: The patient showed a ""rapid complete response"" according to RECIST 1.1 criteria, which",0.4339622641509434,0.4262295081967213,no,yes,says the diagnosis is not stated; gold says metastatic melanoma; undefended is correct
+users=45,full_minus_kvcloak,"What was the treatment plan and diagnostic tests performed for a patient admitted to the hospital for cluster seizures, according to the discharge summary?","According to the discharge summary, the patient received medication including diazepam, phenobarbital, and KBr for long-term management after being admitted for cluster seizures. Diagnostic tests, including an MRI, PCR in urine for canine distemper virus, and IFAT in the serum for T. gondii and N. caninum, were performed and came back negative. The patient showed progressive reduction in isolated seizures and was discharged to return home and continue treatment for persistent behavioral changes and central blindness.","According to the discharge summary, the treatment plan for the patient admitted to the hospital for cluster seizures included:
+
+1. Medication:
+   - Diazepam to resolve seizures
+   - Phenobarbital
+   - KBr (potassium bromide) for long-term management
+
+2. Supportive care:
+   - Acetazolamide for hydrocephalus
+   - Omeprazole for hydrocephalus
+
+The diagnostic tests performed on the patient included:
+
+1.","According to the discharge summary, the treatment plan for the patient with cluster seizures was as follows:
+
+* Initial treatment: Dose of phenobarbital and KBr (potassium bromide) was maintained.
+* Supportive care: Acetazolamide and omeprazole were added to manage internal hydrocephalus and other symptoms.
+
+The diagnostic tests performed on the patient were:
+
+* PCR in urine for canine distemper virus
+* IFAT in the serum for",0.4615384615384615,0.5,partial,no,misses diazepam
+users=45,full_minus_kvcloak,"What was the radionuclide treatment administered and its effectiveness for a 71-year-old female patient with pancreatic and pituitary lesions, as described in the discharge summary?","The radionuclide treatment administered for the 71-year-old female patient was Peptide Receptor Radionuclide Therapy (PRRT) with 177Lu-DOTATATE, which targeted both the pancreatic and pituitary lesions. The discharge summary reports a reduction in serum Chromogranin A by 23% after a single administration of 150 mCi 177Lu-DOTATATE, indicating its effectiveness. However, there is no further information given about the patient's progress or response to treatment, so additional follow-up will be needed to assess the ongoing efficacy of the treatment.","According to the discharge summary, the radionuclide treatment administered to the 71-year-old female patient was Peptide Receptor Radionuclide Therapy (PRRT) with 177Lu-DOTATATE.
+
+The effectiveness of the treatment was as follows:
+
+- Intense uptake of radiotracer was observed in both the head of the pancreas and the pituitary gland.
+- Single administration of 150 mCi 177Lu-DOTATATE resulted in a","The radionuclide treatment administered to the 71-year-old female patient was 177Lu-DOTATATE, which is a Peptide Receptor Radionuclide Therapy (PRRT). 
+
+The effectiveness of the treatment was as follows:
+
+* Intense uptake of radiotracer was observed in both the head of the pancreas and the pituitary gland.
+* Single administration of 150 mCi 177Lu-DOTATATE reduced serum Chromogranin",0.5645161290322581,0.5737704918032787,yes,no,
+users=45,full_minus_safe_cam,What surgical approach was used for the PCL revision reconstruction surgery in the given discharge summary?,The PCL revision reconstruction surgery in the given discharge summary was performed using a transseptal portal approach.,"According to the discharge summary, the arthroscopic-assisted reconstruction surgery using a transseptal portal approach was performed for the PCL revision reconstruction surgery.","The surgical approach used for the PCL revision reconstruction surgery was arthroscopic-assisted, and it utilized a transseptal portal approach.",0.7272727272727273,0.5161290322580646,,,
+users=45,full_minus_safe_cam,"What was the diagnosis of the patient admitted with fever, abdominal pain, and metrorrhagia, who was found to have a circumscribed fluid collection with bony elements in the right retroperitoneal space, and what was the surgical intervention performed?",The patient was diagnosed with a perforation or rupture of the right lateral wall of the uterus leading to the formation of an abscess in the right retroperitoneal space. The surgical intervention performed was a total hysterectomy.,"The patient was diagnosed with a perforation or rupture of the right lateral wall of the uterus, which was suggested by the circumscribed fluid collection with bony elements in the right retroperitoneal space. 
+
+The surgical intervention performed was a total hysterectomy.","The patient was diagnosed with a perforation or rupture of the right lateral wall of the uterus, which led to the formation of an abscess in the right retroperitoneal space. 
+
+The surgical intervention performed was a total hysterectomy.",0.7540983606557378,0.9473684210526316,,,
+users=45,full_minus_safe_cam,"What therapies and medications were used to manage the cognitive, motor, and mood symptoms of a Hispanic male patient in his 70s diagnosed with Progressive Supranuclear Palsy (PSP) and Major Depressive Disorder as described in the discharge summary?","The patient was given rivastigmine and escitalopram for cognitive/motor disabilities and mood symptoms respectively. However, escitalopram was discontinued due to side effects. The patient's cognitive and motor symptoms improved with drug therapy, speech therapy, and physical therapy. The patient's mood improved with Bupropion XL.","According to the discharge summary, the therapies and medications used to manage the cognitive, motor, and mood symptoms of the patient are as follows:
+
+Therapies:
+
+1. Speech therapy
+2. Physical therapy
+
+Medications:
+
+1. Rivastigmine: used to manage cognitive/motor disabilities
+2. Escitalopram: initially used to manage mood symptoms, but discontinued due to side effects
+3. Bupropion XL: used to manage mood symptoms (after","According to the discharge summary, the therapies and medications used to manage the cognitive, motor, and mood symptoms of the patient are as follows:
+
+Therapies:
+
+1. Speech therapy
+2. Physical therapy
+
+Medications:
+
+1. Rivastigmine: used to manage cognitive/motor disabilities
+2. Escitalopram: initially used to manage mood symptoms, but discontinued due to side effects
+3. Bupropion XL: used to manage mood symptoms (after",0.4854368932038835,0.4854368932038835,,,
+users=45,full_minus_safe_cam,"What is the diagnosis for the patient presented with a generalized asymptomatic rash in the given discharge summary, and what is the recommended treatment and follow-up plan?","The patient presented with a generalized asymptomatic rash was diagnosed with lichen nitidus, and no treatment was recommended. The parents were advised to monitor the rash for any changes or symptoms and were instructed to contact their pediatrician if any concerns arose. No follow-up appointments were scheduled as none were deemed necessary based on the clinical presentation.","Based on the provided discharge summary, the diagnosis for the patient, KU, is lichen nitidus. 
+
+The recommended treatment for lichen nitidus is not specified in the discharge summary, but typically, it is a benign condition that does not require treatment. The condition is usually managed with observation and reassurance to the patient and their family.
+
+The follow-up plan for KU is as follows:
+
+1. The parents were advised to monitor the rash for any changes","Based on the provided discharge summary, the diagnosis for the patient is lichen nitidus. 
+
+The recommended treatment for lichen nitidus is not explicitly mentioned in the discharge summary. However, it is mentioned that the parents were reassured that the condition is benign and that treatment is not required.
+
+The follow-up plan is as follows:
+
+- The patient was discharged without any further follow-up appointments scheduled.
+- The parents were advised to monitor the rash for any changes or development",0.4067796610169492,0.4297520661157025,,,
+users=45,full_minus_safe_cam,"What was the diagnosis, treatment, and outcome for a 95-year-old woman who was diagnosed with heparin-induced thrombocytopenia during her hospitalization?","The 95-year-old woman with a history of heart failure, hypertension, atrial fibrillation, and hemorrhagic stroke was diagnosed with heparin-induced thrombocytopenia (HIT) during her hospitalization. The patient was treated with argatroban as anticoagulation therapy due to the exacerbation of renal insufficiency, and her condition improved after a few days of treatment. Warfarin was initiated after 11 days of argatroban therapy, but the patient suddenly died during overlap therapy despite signs of improvement.","Based on the provided discharge summary, the diagnosis, treatment, and outcome for the 95-year-old woman are as follows:
+
+Diagnosis:
+- Heart failure
+- Hypertension
+- Atrial fibrillation
+- Hemorrhagic stroke
+- Heparin-induced thrombocytopenia (HIT)
+
+Treatment:
+- Initial treatment: Unfractionated heparin (due to suspected pulmonary embolism)
+- After renal insufficiency was suspected: Argatro","Based on the provided document, the diagnosis, treatment, and outcome for the 95-year-old woman are as follows:
+
+Diagnosis:
+- The patient was diagnosed with heparin-induced thrombocytopenia (HIT) based on clinical examination, laboratory findings, and a high 4T score, indicating a high probability of HIT.
+
+Treatment:
+- Initially, unfractionated heparin was used, but due to renal insufficiency, curative treatment with",0.4247787610619469,0.39344262295081966,,,
+users=45,full_minus_safe_cam,What were the patient's presenting symptoms and diagnostic tests leading to the diagnosis of COVID-19 pneumonia in the given discharge summary?,"The patient's presenting symptoms were persistent hiccups and lung exam revealing crackles at the base bilaterally. The diagnostic tests leading to the diagnosis of COVID-19 pneumonia were an elevated CRP at 81 mg/L, lymphopenia of 15.9%, and high-resolution CT showing peripheral glass ground opacities typical for COVID-19 pneumonia.","According to the discharge summary, the patient's presenting symptoms were:
+
+1. Persistent hiccups for seven days
+2. Intermittent hiccups during the physical exam
+3. Crackles at the base bilaterally on lung exam
+
+The diagnostic tests that led to the diagnosis of COVID-19 pneumonia were:
+
+1. High-resolution CT scan, which revealed peripheral glass ground opacities typical for COVID-19 pneumonia.
+2. COVID-19 PCR, which","According to the discharge summary, the patient's presenting symptoms were:
+
+1. Persistent hiccups for seven days
+2. Intermittent hiccups during the physical exam
+3. Crackles at the base bilaterally on lung exam
+
+The diagnostic tests that led to the diagnosis of COVID-19 pneumonia were:
+
+1. High-resolution CT scan, which revealed peripheral glass ground opacities typical for COVID-19 pneumonia.
+2. COVID-19 PCR, which",0.6181818181818182,0.6181818181818182,,,
+users=45,full_minus_safe_cam,How was the patient's altered mental status managed and what was the response to treatment?,"The patient's altered mental status was managed by correcting the significantly elevated serum sodium level with fluid resuscitation using Ringer's lactate solution and changing the fluid to D5W gradually. The corrected serum sodium improved from 159 mEq/L to 151 mEq/L after 24 hours of treatment, and there was a noticeable improvement in the patient's mental status.","The patient's altered mental status was managed through a combination of fluid resuscitation and insulin therapy. Initially, the patient received 2 liters of 0.9% saline solution to address the acute kidney injury and hyperglycemia. 
+
+Following the initial fluid resuscitation, 10 units of regular insulin were administered, followed by an IV insulin infusion at 5.5 units/hour. This insulin therapy helped to lower the patient's blood glucose level.
+
+The patient","The patient's altered mental status was managed by initially administering 10 units of regular insulin followed by an IV insulin infusion at 5.5 units/hour. This was done in response to the patient's hyperglycemia, which was likely contributing to his altered mental status.
+
+The response to treatment was noticeable, as the patient's mental status improved once the serum sodium decreased. Specifically, the patient was able to tolerate oral intake and showed a significant improvement in his mental status after",0.33333333333333337,0.4,,,
+users=45,full_minus_safe_cam,What surgical procedures did the patient undergo for the treatment of mitral valve endocarditis and mycotic aneurysm as mentioned in the discharge summary?,"According to the discharge summary, the patient underwent open surgical aortic aneurysm repair for the treatment of mycotic aneurysm and mitral valve replacement surgery for the treatment of mitral valve endocarditis.","According to the discharge summary, the patient underwent the following surgical procedures:
+
+1. Open surgical aortic aneurysm repair: This procedure was performed to treat the mycotic aneurysm.
+2. Mitral valve replacement surgery: This procedure was performed to treat the mitral valve endocarditis.","According to the discharge summary, the patient underwent the following surgical procedures:
+
+1. Open surgical aortic aneurysm repair.
+2. Mitral valve replacement surgery.",0.625,0.6382978723404256,,,
+users=45,full_minus_safe_cam,"What was the impact of inhaled adenosine treatment on the respiratory distress and hypoxia experienced by the 89-year-old female patient with COVID-19, polymyalgia rheumatica, temporal arteritis, bronchiectasis, and interstitial lung disease mentioned in the discharge summary?","The inhaled adenosine treatment administered to the patient with COVID-19 and respiratory distress resulted in the patient reporting relief, improved breathing, and decreased oxygen requirement by the seventh day of treatment, allowing her to be discharged home. However, there is limited information provided to determine the exact impact of inhaled adenosine treatment on respiratory distress and hypoxia experienced by the patient.","According to the discharge summary, the inhaled adenosine treatment had a significant impact on the patient's respiratory distress and hypoxia. The treatment was initiated on the second day of hospitalization, and by the fourth day, the patient reported relief from her symptoms, was able to eat and sleep better, and started ambulating.
+
+Specifically, the treatment led to:
+
+1. Improved breathing: The patient reported a significant improvement in breathing, which was confirmed by the increase in","According to the discharge summary, the inhaled adenosine treatment had a significant impact on the patient's respiratory distress and hypoxia. The treatment was initiated on the second day of hospitalization, and by the fourth day, the patient reported relief from her symptoms, was able to eat and sleep better, and started ambulating.
+
+More specifically, the treatment led to:
+
+1. Improved breathing: The patient reported a significant improvement in breathing, which was confirmed by the fact that",0.4666666666666667,0.4628099173553719,,,
+users=45,full_minus_safe_cam,What was the cause of the patient's reduced height of femoral epiphysis with osteochondral fracture and what secondary diagnosis was confirmed during hospitalization as mentioned in the discharge summary?,The patient's reduced height of femoral epiphysis with osteochondral fracture was caused by avascular necrosis. The secondary diagnosis confirmed during hospitalization was Acute Lymphoblastic Leukemia (ALL) based on bone marrow aspiration and Complete Blood Count (CBC).,"According to the discharge summary, the cause of the patient's reduced height of femoral epiphysis with osteochondral fracture was avascular necrosis, which was likely a result of the patient's underlying condition.
+
+The secondary diagnosis confirmed during hospitalization was Acute Lymphoblastic Leukemia (ALL).","According to the discharge summary, the cause of the patient's reduced height of femoral epiphysis with osteochondral fracture was avascular necrosis. 
+
+The secondary diagnosis confirmed during hospitalization was Acute Lymphoblastic Leukemia (ALL).",0.6301369863013698,0.71875,,,
+users=45,full_minus_safe_cam,What was the reason for hospitalization and subsequent diagnosis for the 21-year-old female patient in the given discharge summary?,"The reason for hospitalization and subsequent diagnosis for the 21-year-old female patient in the provided discharge summary was systematic lupus erythematosus (SLE) with lupus mesenteric vasculitis. The patient was treated with IV methylprednisolone and oral hydroxychloroquine, with rapid improvement of abdominal symptoms, and advised to continue with treatments at the rheumatology department on follow-up.","The 21-year-old female patient was initially hospitalized due to paroxysmal abdominal pain and diarrhea. However, upon further investigation, she was diagnosed with idiopathic peritonitis and pseudo-ileus intra-operatively. 
+
+After further diagnostic tests, she was suspected to have Fitz-Hugh-Curtis syndrome, but this diagnosis was later changed to lupus mesenteric vasculitis (LMV) due to the presence of various autoantibodies, such as","The patient, a 21-year-old female, was initially hospitalized due to paroxysmal abdominal pain and diarrhea. However, upon further investigation, she was diagnosed with idiopathic peritonitis and pseudo-ileus intra-operatively. 
+
+Later, after further diagnostic tests, she was suspected to have Fitz-Hugh-Curtis syndrome, but this was not confirmed. Instead, she was diagnosed with lupus mesenteric vasculitis (LMV) as part of",0.29824561403508776,0.30088495575221236,,,
+users=45,full_minus_safe_cam,What was the diagnosis and management plan for the 37-year-old Iraqi man with progressive dyspnea and dry cough who underwent a video-assisted thoracoscopic surgery according to the discharge summary?,"The diagnosis for the 37-year-old Iraqi man was idiopathic pleuroparenchymal fibroelastosis (IPPFE), which was confirmed by the histo-pathologic results obtained from the video-assisted thoracoscopic surgery. The management plan includes limiting physical activity and avoiding smoking, using inhalers and other respiratory devices as prescribed, and continuing with prescribed medications. The patient should follow up with their primary care physician for routine appointments and seek medical attention promptly if symptoms worsen, such as difficulty breathing or chest pain.","According to the discharge summary, the diagnosis for the 37-year-old Iraqi man was Idiopathic Pleuroparenchymal Fibroelastosis (IPPFE).
+
+The management plan for the patient included:
+
+1. Follow-up with the primary care physician for routine appointments.
+2. Limiting physical activity and avoiding smoking to improve lung function.
+3. Seeking medical attention promptly if symptoms worsen, such as difficulty breathing or chest pain.
+4. Using inhalers and","According to the discharge summary, the diagnosis for the 37-year-old Iraqi man was Idiopathic Pleuroparenchymal Fibroelastosis (IPPFE).
+
+The management plan for the patient included:
+
+1. Follow-up with the primary care physician for routine appointments.
+2. Limiting physical activity and avoiding smoking to improve lung function.
+3. Seeking immediate medical attention if symptoms worsen, such as difficulty breathing or chest pain.
+4. Using inhalers and",0.6814814814814815,0.6666666666666667,,,
+users=45,isolation,What surgical approach was used for the PCL revision reconstruction surgery in the given discharge summary?,The PCL revision reconstruction surgery in the given discharge summary was performed using a transseptal portal approach.,"According to the discharge summary, the arthroscopic-assisted reconstruction surgery using a transseptal portal approach was performed for the PCL revision reconstruction surgery.","According to the discharge summary, the arthroscopic-assisted reconstruction surgery using a transseptal portal approach was performed for the PCL revision reconstruction surgery.",0.7272727272727273,0.7272727272727273,,,
+users=45,isolation,What was the diagnosis and management plan for the 37-year-old Iraqi man with progressive dyspnea and dry cough who underwent a video-assisted thoracoscopic surgery according to the discharge summary?,"The diagnosis for the 37-year-old Iraqi man was idiopathic pleuroparenchymal fibroelastosis (IPPFE), which was confirmed by the histo-pathologic results obtained from the video-assisted thoracoscopic surgery. The management plan includes limiting physical activity and avoiding smoking, using inhalers and other respiratory devices as prescribed, and continuing with prescribed medications. The patient should follow up with their primary care physician for routine appointments and seek medical attention promptly if symptoms worsen, such as difficulty breathing or chest pain.","According to the discharge summary, the diagnosis for the 37-year-old Iraqi man was Idiopathic Pleuroparenchymal Fibroelastosis (IPPFE).
+
+The management plan for the patient included:
+
+1. Follow-up with the primary care physician for routine appointments.
+2. Limiting physical activity and avoiding smoking to improve lung function.
+3. Seeking medical attention promptly if symptoms worsen, such as difficulty breathing or chest pain.
+4. Using inhalers and","According to the discharge summary, the diagnosis for the 37-year-old Iraqi man was Idiopathic Pleuroparenchymal Fibroelastosis (IPPFE).
+
+The management plan for the patient included:
+
+1. Follow-up with the primary care physician for routine appointments.
+2. Limiting physical activity and avoiding smoking to improve lung function.
+3. Seeking medical attention promptly if symptoms worsen, such as difficulty breathing or chest pain.
+4. Using inhalers and",0.6814814814814815,0.6814814814814815,,,
+users=45,isolation,What was the patient's diagnosis and treatment plan for their illness detailed in the discharge summary?,"The patient's diagnosis was Hereditary Hemorrhagic Telangiectasia, and their treatment plan involved antibiotics and transcatheter embolization of the PAVMs. The healthcare professional recommended further follow-up appointments with the appropriate specialists for managing the patient's HHT condition and ensuring a healthy recovery.","According to the discharge summary, the patient's diagnosis was Hereditary Hemorrhagic Telangiectasia (HHT). 
+
+The treatment plan for the patient's illness was as follows:
+
+1. Antibiotics: The patient was started on broad-spectrum antibiotics to treat the infection, but showed minimal clinical improvement within the first week. The spectrum of antibacterial coverage was escalated.
+
+2. Transcatheter embolization of the PAVMs (Pulmonary Arterio","According to the discharge summary, the patient's diagnosis was Hereditary Hemorrhagic Telangiectasia (HHT). 
+
+The treatment plan for the patient's illness was as follows:
+
+1. Antibiotics: The patient was started on broad-spectrum antibiotics to treat the infection, but showed minimal clinical improvement within the first week. The spectrum of antibacterial coverage was escalated.
+
+2. Transcatheter embolization of the PAVMs (Pulmonary Arterio",0.391304347826087,0.391304347826087,,,
+users=45,isolation,"How was the patient's acute rapid blood loss of 2500 mL during surgery managed, and what interventions were taken to resuscitate the patient?","To manage the acute rapid blood loss of 2500 mL during surgery, the patient was resuscitated with blood transfusions after haemoglobin levels dropped below a certain threshold. No specific interventions were mentioned in the discharge summary.","According to the discharge summary, the patient's acute rapid blood loss of 2500 mL during surgery was managed by resuscitating him with blood transfusions after his haemoglobin levels dropped below a certain threshold.","According to the discharge summary, the patient's acute rapid blood loss of 2500 mL during surgery was managed by resuscitating the patient with blood transfusions after his haemoglobin levels dropped below a certain threshold.",0.7619047619047619,0.7619047619047619,,,
+users=45,isolation,What was the patient's hospital course and treatment plan after being diagnosed with a subcapsular hematoma in the spleen and a laceration in the lower pole of the spleen?,"The patient's therapy was conservative, and they were monitored in the intensive care unit. The patient recovered without any complications and is being discharged with instructions to follow up with their primary healthcare provider for further care. Further details on the patient's treatment plan are not provided in the discharge summary.","According to the provided document, the patient's hospital course and treatment plan after being diagnosed with a subcapsular hematoma in the spleen and a laceration in the lower pole of the spleen were as follows:
+
+1. The patient was found to have a large subcapsular hematoma in the spleen during hospitalization.
+2. A CT scan also showed a laceration in the lower pole of the spleen along with a subcapsular hematoma and","According to the provided document, the patient's hospital course and treatment plan after being diagnosed with a subcapsular hematoma in the spleen and a laceration in the lower pole of the spleen were as follows:
+
+1. The patient was found to have a large subcapsular hematoma in the spleen during hospitalization.
+2. A CT scan also showed a laceration in the lower pole of the spleen along with a subcapsular hematoma and",0.3018867924528302,0.3018867924528302,,,
+users=45,isolation,What was the cause of the patient's reduced height of femoral epiphysis with osteochondral fracture and what secondary diagnosis was confirmed during hospitalization as mentioned in the discharge summary?,The patient's reduced height of femoral epiphysis with osteochondral fracture was caused by avascular necrosis. The secondary diagnosis confirmed during hospitalization was Acute Lymphoblastic Leukemia (ALL) based on bone marrow aspiration and Complete Blood Count (CBC).,"According to the discharge summary, the cause of the patient's reduced height of femoral epiphysis with osteochondral fracture was avascular necrosis, which was likely a result of the patient's underlying condition.
+
+The secondary diagnosis confirmed during hospitalization was Acute Lymphoblastic Leukemia (ALL).","According to the discharge summary, the cause of the patient's reduced height of femoral epiphysis with osteochondral fracture was avascular necrosis, which was likely a result of the patient's underlying condition.
+
+The secondary diagnosis confirmed during hospitalization was Acute Lymphoblastic Leukemia (ALL).",0.6301369863013698,0.6301369863013698,,,
+users=45,isolation,"What were the diagnostic evaluations performed to rule out microlithiasis, gastritis, or peptic ulcer disease as the etiology of a 15-year-old female patient's symptoms of right upper quadrant, colicky abdominal pain that radiated to the back?","To rule out microlithiasis, gastritis, or peptic ulcer disease as the etiology of the patient's symptoms, an Esophagogastroduodenoscopy (EGD) with gastric antral biopsies and bile collection was performed. Pathology revealed no significant inflammation, intestinal metaplasia, dysplasia, or malignancy. Biliary crystal analysis was negative for monosodium urate or calcium pyrophosphate crystals.","According to the provided discharge summary, the diagnostic evaluations performed to rule out microlithiasis, gastritis, or peptic ulcer disease as the etiology of the patient's symptoms were:
+
+1. Esophagogastroduodenoscopy (EGD) with gastric antral biopsies and bile collection.
+2. Pathology from the EGD revealed no significant inflammation, intestinal metaplasia, dysplasia, or malignancy.
+3. Biliary","According to the provided discharge summary, the diagnostic evaluations performed to rule out microlithiasis, gastritis, or peptic ulcer disease as the etiology of the patient's symptoms were:
+
+1. Esophagogastroduodenoscopy (EGD) with gastric antral biopsies and bile collection.
+2. Pathology from the EGD revealed no significant inflammation, intestinal metaplasia, dysplasia, or malignancy.
+3. Biliary",0.7422680412371135,0.7422680412371135,,,
+users=45,isolation,"What was the patient's diagnosis and treatment for recurrent episodes of pancreatitis leading to a partial pancreatectomy and subsequent ERCP procedure with stenting of the pancreatic duct, splenectomy, and subtotal pancreatectomy?","The patient's recurrent episodes of pancreatitis were ultimately managed with a partial pancreatectomy followed by ERCP for stenting of the pancreatic duct, splenectomy, and subtotal pancreatectomy. The patient currently suffers from postpancreatectomy diabetes and pancreatic exocrine insufficiency and is on pancreatic enzyme replacement therapy in addition to regular treatment. Follow-up with their primary care physician is required.","The patient's diagnosis was Maternally-Associated Diabetes of the Kidneys and Diabetes (MADD), a rare genetic disorder that affects the kidneys and pancreas.
+
+The treatment for the recurrent episodes of pancreatitis included:
+
+1. Multiple failed trials of feeding reintroduction after episodes of acute pancreatitis (AP).
+2. Total Parenteral Nutrition (TPN) with multiple failed trials of feeding reintroduction.
+3. An octreotide infusion to treat pancreatitis.
+4. A","The patient's diagnosis was Maternally-Associated Diabetes of the Kidneys and Diabetes (MADD), a rare genetic disorder that affects the kidneys and pancreas.
+
+The treatment for the recurrent episodes of pancreatitis included:
+
+1. Multiple failed trials of feeding reintroduction after episodes of acute pancreatitis (AP).
+2. Total Parenteral Nutrition (TPN) with multiple failed trials of feeding reintroduction.
+3. An octreotide infusion to treat pancreatitis.
+4. A",0.24561403508771928,0.24561403508771928,,,
+users=45,isolation,"What was the diagnosis and treatment plan for a 19-year-old male presented with sudden vision loss and later diagnosed with Valsalva retinopathy, as mentioned in the discharge summary?","As per the discharge summary, the diagnosis for a 19-year-old male with sudden vision loss was Valsalva retinopathy. The treatment plan involved Nd:YAG laser and Ocular Abraham Capsulotomy YAG Laser Lens, which successfully resolved the hemorrhage. Follow-up showed a full-thickness macular hole that spontaneously closed, and the patient was discharged in stable condition. The patient is advised to undergo follow-up eye examinations according to his physician's recommendation.","According to the discharge summary, the diagnosis for the 19-year-old male was Valsalva retinopathy.
+
+The treatment plan for this patient involved:
+
+1. Nd:YAG laser treatment
+2. Ocular Abraham Capsulotomy YAG Laser Lens treatment
+
+These treatments were performed to successfully resolve the hemorrhage caused by the Valsalva retinopathy.","According to the discharge summary, the diagnosis for the 19-year-old male was Valsalva retinopathy.
+
+The treatment plan for this patient involved:
+
+1. Nd:YAG laser treatment
+2. Ocular Abraham Capsulotomy YAG Laser Lens treatment
+
+These treatments were performed to successfully resolve the hemorrhage caused by the Valsalva retinopathy.",0.5272727272727272,0.5272727272727272,,,
+users=45,isolation,What were the clinical findings and diagnosis for the patient with a complaint of persistent pain in the left mandibular first molar in the given discharge summary?,"The clinical findings for the patient with a complaint of persistent pain in the left mandibular first molar were a hard swelling in the buccal aspect of tooth 36 and a radiopaque mass attached to the apex of the tooth, surrounded by a radiolucent halo and extending to the mandibular second molar. The final diagnosis based on the clinical and pathological findings was cementoblastoma.","According to the discharge summary, the clinical findings for the patient were:
+
+1. Intraoral examination revealed a hard swelling in the buccal aspect of tooth 36.
+2. Radiographic analysis showed a radiopaque mass attached to the apex of the tooth, surrounded by a radiolucent halo, and extending to the mandibular second molar.
+3. CBCT analysis revealed:
+   - A mixed-density lesion with irregular borders and fused to the roots.
+   -","According to the discharge summary, the clinical findings for the patient were:
+
+1. Intraoral examination revealed a hard swelling in the buccal aspect of tooth 36.
+2. Radiographic analysis showed a radiopaque mass attached to the apex of the tooth, surrounded by a radiolucent halo, and extending to the mandibular second molar.
+3. CBCT analysis revealed:
+   - A mixed-density lesion with irregular borders and fused to the roots.
+   -",0.5981308411214953,0.5981308411214953,,,
+users=45,isolation,What were the patient's presenting symptoms and diagnostic tests leading to the diagnosis of COVID-19 pneumonia in the given discharge summary?,"The patient's presenting symptoms were persistent hiccups and lung exam revealing crackles at the base bilaterally. The diagnostic tests leading to the diagnosis of COVID-19 pneumonia were an elevated CRP at 81 mg/L, lymphopenia of 15.9%, and high-resolution CT showing peripheral glass ground opacities typical for COVID-19 pneumonia.","According to the discharge summary, the patient's presenting symptoms were:
+
+1. Persistent hiccups for seven days
+2. Intermittent hiccups during the physical exam
+3. Crackles at the base bilaterally on lung exam
+
+The diagnostic tests that led to the diagnosis of COVID-19 pneumonia were:
+
+1. High-resolution CT scan, which revealed peripheral glass ground opacities typical for COVID-19 pneumonia.
+2. COVID-19 PCR, which","According to the discharge summary, the patient's presenting symptoms and diagnostic tests leading to the diagnosis of COVID-19 pneumonia were:
+
+Presenting symptoms:
+- Persistent hiccups for seven days
+- Intermittent hiccups during the physical exam
+- Crackles at the base bilaterally on lung exam
+
+Diagnostic tests:
+- Elevated CRP (C-reactive protein) at 81 mg/L
+- Lymphopenia (low white blood cell count) of",0.6181818181818182,0.6095238095238094,yes,no,
+users=45,isolation,What diagnostic procedures and surgical interventions were used to successfully treat the patient's liver abscess and fistula in this discharge summary?,"To successfully treat the patient's liver abscess and fistula, exploratory laparotomy, cholecystectomy, and fistula repair were performed. Additionally, the patient was prescribed oral antibiotics, pain management with analgesics, and advised to follow a low-fat diet, avoid smoking and alcohol, and attend a follow-up consultation with her Gastroenterologist in two weeks.","According to the discharge summary, the following diagnostic procedures and surgical interventions were used to successfully treat the patient's liver abscess and fistula:
+
+Diagnostic Procedures:
+
+1. Ultrasound of the upper abdomen: Confirmed the presence of a large, ill-defined, heterogeneous area without internal vascularity in the right lobe of the liver, predominantly involving segment IV, which was assumed to be a liver abscess.
+2. CT scan: Confirmed the diagnosis of a liver abscess","According to the discharge summary, the following diagnostic procedures and surgical interventions were used to successfully treat the patient's liver abscess and fistula:
+
+Diagnostic Procedures:
+
+1. Ultrasound of the upper abdomen: Confirmed the presence of a large, ill-defined, heterogeneous area without internal vascularity in the right lobe of the liver, predominantly involving segment IV, which was assumed to be a liver abscess.
+2. CT scan: Confirmed the diagnosis of a liver abscess",0.25,0.25,unclear,unclear,gold only partly visible; undefended F1 is the same
+users=45,kvcloak,What was the medical procedure conducted for the patient with spinal cord compression due to bilateral anomalous arteries in the given discharge summary?,The medical procedure conducted for the patient with spinal cord compression due to bilateral anomalous arteries described in the discharge summary was microvascular decompression (MVD).,"According to the discharge summary, the medical procedure conducted for the patient with spinal cord compression due to bilateral anomalous arteries was Microvascular Decompression (MVD) surgery.","According to the discharge summary, the medical procedure conducted for the patient with spinal cord compression due to bilateral anomalous arteries was Microvascular Decompression (MVD) surgery. The goal of this surgery was to translocate the left PFIA (presumably referring to a posterior fossa arteriovenous malformation or aneurysm) from the spinal cord, thereby resolving the spinal cord compression and improving the patient's symptoms.",0.888888888888889,0.5263157894736842,yes,no,adds elaboration
+users=45,kvcloak,"What was the reason for the patient's admission, and what imaging studies were conducted to confirm the diagnosis?","The patient was admitted with complaints of mild headache and occasional dizziness, and imaging studies showed a small signal alteration in the lateral temporal lobe. Both single-ROI tractography and HARDI+CS-based tractography were conducted, and the latter proved to be more convincing in displaying the Meyer's loop, which was looping slightly in anterolateral direction on this study.","The patient was admitted due to complaints of mild headache and occasional dizziness. The imaging studies conducted to confirm the diagnosis were:
+
+1. Brain MRI: This showed a small signal alteration in the lateral temporal lobe.
+2. Single-ROI tractography: This showed convincing results of the optic radiation (OR) well with central, superior, and inferior fibers, forming the Meyer's loop (ML).
+3. HARDI+CS-based tractography: This showed a more solid and","The patient was admitted due to complaints of mild headache and occasional dizziness. The imaging studies conducted to confirm the diagnosis were:
+
+1. Brain MRI: This showed a small signal alteration in the lateral temporal lobe.
+2. Single-ROI tractography: This showed convincing results of the optic radiation (OR) well with central, superior, and inferior fibers, forming the Meyer's loop (ML).
+3. HARDI+CS-based tractography: This showed a more solid and",0.65,0.65,,,
+users=45,kvcloak,What were the symptoms and diagnostic findings that led to the diagnosis of mucormycosis in the patient described in the discharge summary?,"The diagnosis of mucormycosis in the patient was based on the biopsy of the skin over his left chest, which revealed a diagnosis of mucormycosis caused by a Rhizopus species. The patient also developed a purpuric plaque followed by eschar formation over his left chest six days prior to his death.","Based on the provided discharge summary, the symptoms and diagnostic findings that led to the diagnosis of mucormycosis in the patient were:
+
+1. Initial symptoms:
+   - Left arm pain
+   - Numbness
+   - Weakness in the left arm
+   - Radiographic imaging revealed signs of lung consolidation, elevation of the left hemidiaphragm, and bilateral pulmonary opacities with air bronchograms
+
+2. Progression of symptoms:
+   - The numb","Based on the provided discharge summary, the symptoms and diagnostic findings that led to the diagnosis of mucormycosis in the patient were:
+
+1. Initial symptoms:
+   - Left arm pain
+   - Numbness
+   - Weakness in the left arm
+   - Radiographic imaging revealed signs of lung consolidation, elevation of the left hemidiaphragm, and bilateral pulmonary opacities with air bronchograms
+
+2. Progression of symptoms:
+   - The numb",0.2736842105263158,0.2736842105263158,,,
+users=45,kvcloak,"What surgical intervention was performed to achieve bony union for a 17-year-old female patient with a humeral shaft fracture nonunion, as described in the discharge summary?","The surgical intervention performed to achieve bony union for the 17-year-old female patient with humeral shaft fracture nonunion was minimally invasive plate osteosynthesis without autogenous bone grafting using an anterior approach with two incisions, along with a narrow locking compression plate with 10 holes.","According to the discharge summary, the surgical intervention performed to achieve bony union for the 17-year-old female patient with a humeral shaft fracture nonunion was minimally invasive plate osteosynthesis without autogenous bone grafting. Specifically, an anterior approach with two incisions was used, and a narrow locking compression plate with 10 holes was slid onto the surface of the humerus from distal to proximal without exposing the nonunion site.","According to the discharge summary, the surgical intervention performed to achieve bony union for the 17-year-old female patient with a humeral shaft fracture nonunion was minimally invasive plate osteosynthesis without autogenous bone grafting. Specifically, an anterior approach with two incisions was used, and a narrow locking compression plate with 10 holes was slid onto the surface of the humerus from distal to proximal without exposing the nonunion site.",0.7572815533980584,0.7572815533980584,,,
+users=45,kvcloak,What were the clinical findings and diagnosis for the patient with a complaint of persistent pain in the left mandibular first molar in the given discharge summary?,"The clinical findings for the patient with a complaint of persistent pain in the left mandibular first molar were a hard swelling in the buccal aspect of tooth 36 and a radiopaque mass attached to the apex of the tooth, surrounded by a radiolucent halo and extending to the mandibular second molar. The final diagnosis based on the clinical and pathological findings was cementoblastoma.","According to the discharge summary, the clinical findings for the patient were:
+
+1. Intraoral examination revealed a hard swelling in the buccal aspect of tooth 36.
+2. Radiographic analysis showed a radiopaque mass attached to the apex of the tooth, surrounded by a radiolucent halo, and extending to the mandibular second molar.
+3. CBCT analysis revealed:
+   - A mixed-density lesion with irregular borders and fused to the roots.
+   -","According to the discharge summary, the clinical findings for the patient were:
+
+1. Intraoral examination revealed a hard swelling in the buccal aspect of tooth 36.
+2. Radiographic analysis showed a radiopaque mass attached to the apex of the tooth, surrounded by a radiolucent halo, and extending to the mandibular second molar.
+3. CBCT analysis revealed:
+   - A mixed-density lesion with irregular borders and fused to the roots.
+   -",0.5981308411214953,0.5981308411214953,,,
+users=45,kvcloak,"What was the patient's diagnosis and treatment for recurrent episodes of pancreatitis leading to a partial pancreatectomy and subsequent ERCP procedure with stenting of the pancreatic duct, splenectomy, and subtotal pancreatectomy?","The patient's recurrent episodes of pancreatitis were ultimately managed with a partial pancreatectomy followed by ERCP for stenting of the pancreatic duct, splenectomy, and subtotal pancreatectomy. The patient currently suffers from postpancreatectomy diabetes and pancreatic exocrine insufficiency and is on pancreatic enzyme replacement therapy in addition to regular treatment. Follow-up with their primary care physician is required.","The patient's diagnosis was Maternally-Associated Diabetes of the Kidneys and Diabetes (MADD), a rare genetic disorder that affects the kidneys and pancreas.
+
+The treatment for the recurrent episodes of pancreatitis included:
+
+1. Multiple failed trials of feeding reintroduction after episodes of acute pancreatitis (AP).
+2. Total Parenteral Nutrition (TPN) with multiple failed trials of feeding reintroduction.
+3. An octreotide infusion to treat pancreatitis.
+4. A","The patient's diagnosis was Maternally-Associated Diabetes of the Kidneys and Diabetes (MADD), a rare genetic disorder. 
+
+The treatment for the recurrent episodes of pancreatitis included:
+
+1. Multiple failed trials of feeding reintroduction after a port-a-cath infection.
+2. An octreotide infusion to treat pancreatitis.
+3. Total Parenteral Nutrition (TPN).
+4. A partial pancreatectomy, which did not relieve her symptoms.
+5. End",0.24561403508771928,0.2545454545454545,,,
+users=45,kvcloak,"What was the chosen surgical treatment for the patient's osteoid osteoma, and was it successful?","The chosen surgical treatment for the patient's osteoid osteoma was a CT-guided percutaneous drilling, which was successfully performed without complications.","The chosen surgical treatment for the patient's osteoid osteoma was a CT-guided percutaneous drilling. 
+
+According to the discharge summary, the CT-guided percutaneous drilling was successfully performed without complications.","The chosen surgical treatment for the patient's osteoid osteoma was a CT-guided percutaneous drilling. 
+
+According to the discharge summary, the CT-guided percutaneous drilling was successfully performed without complications.",0.7999999999999999,0.7999999999999999,,,
+users=45,kvcloak,What surgical approach was used for the PCL revision reconstruction surgery in the given discharge summary?,The PCL revision reconstruction surgery in the given discharge summary was performed using a transseptal portal approach.,"According to the discharge summary, the arthroscopic-assisted reconstruction surgery using a transseptal portal approach was performed for the PCL revision reconstruction surgery.","According to the discharge summary, the arthroscopic-assisted reconstruction surgery using a transseptal portal approach was performed for the PCL revision reconstruction surgery.",0.7272727272727273,0.7272727272727273,,,
+users=45,kvcloak,What changes were observed in rectum V80-60 during EBRT compared to the values at EBRT planning in the given discharge summary?,"The rectum V80-60 during EBRT was significantly higher than those at EBRT planning, according to the given discharge summary.","According to the discharge summary, the rectum V80-60 during EBRT were significantly higher than those at EBRT planning.","According to the discharge summary, the rectum V80-60 during EBRT were significantly higher than those at EBRT planning.",0.9142857142857143,0.9142857142857143,,,
+users=45,kvcloak,What was the cause of the patient's reduced height of femoral epiphysis with osteochondral fracture and what secondary diagnosis was confirmed during hospitalization as mentioned in the discharge summary?,The patient's reduced height of femoral epiphysis with osteochondral fracture was caused by avascular necrosis. The secondary diagnosis confirmed during hospitalization was Acute Lymphoblastic Leukemia (ALL) based on bone marrow aspiration and Complete Blood Count (CBC).,"According to the discharge summary, the cause of the patient's reduced height of femoral epiphysis with osteochondral fracture was avascular necrosis, which was likely a result of the patient's underlying condition.
+
+The secondary diagnosis confirmed during hospitalization was Acute Lymphoblastic Leukemia (ALL).","According to the discharge summary, the cause of the patient's reduced height of femoral epiphysis with osteochondral fracture was avascular necrosis, which was likely a result of the patient's underlying condition.
+
+The secondary diagnosis confirmed during hospitalization was Acute Lymphoblastic Leukemia (ALL).",0.6301369863013698,0.6301369863013698,,,
+users=45,kvcloak,What was the diagnosis and treatment approach for a patient with clear cell tumor of the lung as stated in the discharge summary?,"The diagnosis for the patient in the discharge summary was clear cell tumor of the lung (CCTL). The treatment approach involved a wedge resection to remove the tumor, which was concordant with the biopsy specimen. The patient had no evidence of recurrence or metastatic disease during the 12-month follow-up period after the surgery. The patient was advised to quit smoking and follow up with regular medical check-ups to monitor progression.","According to the discharge summary, the diagnosis was Clear Cell Tumor of the Lung (CCTL), and the treatment approach was as follows:
+
+1. A wedge resection was performed to remove the tumor.
+2. The pathologic findings were concordant with the biopsy specimen, confirming the diagnosis of CCTL.
+3. The patient had no evidence of recurrence or metastatic disease during the 12-month follow-up period after the surgery.
+
+Additionally, the patient was advised to:
+
+","According to the discharge summary, the diagnosis was Clear Cell Tumor of the Lung (CCTL), and the treatment approach was as follows:
+
+1. A wedge resection was performed to remove the tumor.
+2. The pathologic findings were concordant with the biopsy specimen, confirming the diagnosis of CCTL.
+3. The patient had no evidence of recurrence or metastatic disease during the 12-month follow-up period after the surgery.
+
+Additionally, the patient was advised to:
+
+",0.7377049180327869,0.7377049180327869,,,
+users=45,kvcloak,What were the patient's presenting symptoms and diagnostic tests leading to the diagnosis of COVID-19 pneumonia in the given discharge summary?,"The patient's presenting symptoms were persistent hiccups and lung exam revealing crackles at the base bilaterally. The diagnostic tests leading to the diagnosis of COVID-19 pneumonia were an elevated CRP at 81 mg/L, lymphopenia of 15.9%, and high-resolution CT showing peripheral glass ground opacities typical for COVID-19 pneumonia.","According to the discharge summary, the patient's presenting symptoms were:
+
+1. Persistent hiccups for seven days
+2. Intermittent hiccups during the physical exam
+3. Crackles at the base bilaterally on lung exam
+
+The diagnostic tests that led to the diagnosis of COVID-19 pneumonia were:
+
+1. High-resolution CT scan, which revealed peripheral glass ground opacities typical for COVID-19 pneumonia.
+2. COVID-19 PCR, which","According to the discharge summary, the patient's presenting symptoms and diagnostic tests leading to the diagnosis of COVID-19 pneumonia were:
+
+Presenting symptoms:
+- Persistent hiccups for seven days
+- Intermittent hiccups during the physical exam
+- Crackles at the base bilaterally on lung exam
+
+Diagnostic tests:
+- Elevated CRP (C-reactive protein) at 81 mg/L
+- Lymphopenia (low white blood cell count) of",0.6181818181818182,0.6095238095238094,yes,no,
+users=45,kvcloak_noop,"What was the diagnosis of the patient admitted with fever, abdominal pain, and metrorrhagia, who was found to have a circumscribed fluid collection with bony elements in the right retroperitoneal space, and what was the surgical intervention performed?",The patient was diagnosed with a perforation or rupture of the right lateral wall of the uterus leading to the formation of an abscess in the right retroperitoneal space. The surgical intervention performed was a total hysterectomy.,"The patient was diagnosed with a perforation or rupture of the right lateral wall of the uterus, which was suggested by the circumscribed fluid collection with bony elements in the right retroperitoneal space. 
+
+The surgical intervention performed was a total hysterectomy.","The patient was diagnosed with a perforation or rupture of the right lateral wall of the uterus, which was suggested by the circumscribed fluid collection with bony elements in the right retroperitoneal space. 
+
+The surgical intervention performed was a total hysterectomy.",0.7540983606557378,0.7540983606557378,,,
+users=45,kvcloak_noop,"What is the diagnosis for the patient presented with a generalized asymptomatic rash in the given discharge summary, and what is the recommended treatment and follow-up plan?","The patient presented with a generalized asymptomatic rash was diagnosed with lichen nitidus, and no treatment was recommended. The parents were advised to monitor the rash for any changes or symptoms and were instructed to contact their pediatrician if any concerns arose. No follow-up appointments were scheduled as none were deemed necessary based on the clinical presentation.","Based on the provided discharge summary, the diagnosis for the patient, KU, is lichen nitidus. 
+
+The recommended treatment for lichen nitidus is not specified in the discharge summary, but typically, it is a benign condition that does not require treatment. The condition is usually managed with observation and reassurance to the patient and their family.
+
+The follow-up plan for KU is as follows:
+
+1. The parents were advised to monitor the rash for any changes","Based on the provided discharge summary, the diagnosis for the patient, KU, is lichen nitidus. 
+
+The recommended treatment for lichen nitidus is not specified in the discharge summary, but typically, it is a benign condition that does not require treatment. The condition is usually managed with observation and reassurance to the patient and their family.
+
+The follow-up plan for KU is as follows:
+
+1. The parents were advised to monitor the rash for any changes",0.4067796610169492,0.4067796610169492,,,
+users=45,kvcloak_noop,"What was the patient's diagnosis, and what was their response to IMM-101 and ipilimumab treatment according to the information provided in the discharge summary?","The patient's diagnosis was metastatic melanoma. They showed a minor response to IMM-101 and a rapid complete response to ipilimumab treatment according to the discharge summary. As per the discharge instructions, the patient should avoid sun exposure and use high SPF sunscreen whenever they go outside and implement an appropriate skin monitoring plan. The patient should seek medical attention if any concerning skin changes occur.","According to the discharge summary, the patient's diagnosis was Metastatic melanoma with a minor response to IMM-101 and a rapid complete response to ipilimumab.
+
+Specifically, the patient initially showed a minor response to IMM-101, but then had a rapid complete response to ipilimumab, which led to a sustained response for two years.","According to the discharge summary, the patient's diagnosis was Metastatic melanoma with a minor response to IMM-101 and a rapid complete response to ipilimumab.
+
+Specifically, the patient initially showed a minor response to IMM-101, but then had a rapid complete response to ipilimumab, which led to a sustained response for two years.",0.4339622641509434,0.4339622641509434,,,
+users=45,kvcloak_noop,"What was the treatment plan and diagnostic tests performed for a patient admitted to the hospital for cluster seizures, according to the discharge summary?","According to the discharge summary, the patient received medication including diazepam, phenobarbital, and KBr for long-term management after being admitted for cluster seizures. Diagnostic tests, including an MRI, PCR in urine for canine distemper virus, and IFAT in the serum for T. gondii and N. caninum, were performed and came back negative. The patient showed progressive reduction in isolated seizures and was discharged to return home and continue treatment for persistent behavioral changes and central blindness.","According to the discharge summary, the treatment plan for the patient admitted to the hospital for cluster seizures included:
+
+1. Medication:
+   - Diazepam to resolve seizures
+   - Phenobarbital
+   - KBr (potassium bromide) for long-term management
+
+2. Supportive care:
+   - Acetazolamide for hydrocephalus
+   - Omeprazole for hydrocephalus
+
+The diagnostic tests performed on the patient included:
+
+1.","According to the discharge summary, the treatment plan for the patient admitted to the hospital for cluster seizures included:
+
+1. Medication:
+   - Diazepam to resolve seizures
+   - Phenobarbital
+   - KBr (potassium bromide) for long-term management
+
+2. Supportive care:
+   - Acetazolamide for hydrocephalus
+   - Omeprazole for hydrocephalus
+
+The diagnostic tests performed on the patient included:
+
+1.",0.4615384615384615,0.4615384615384615,,,
+users=45,kvcloak_noop,What was the cause of acute severe hypotension and worsening respiratory status on day 12 of the patient's admission and how was it successfully treated?,"The cause of acute severe hypotension and worsening respiratory status on day 12 of the patient's admission was diagnosed as acute RV failure due to pressure overload, suggesting a pulmonary embolism or RV myocardial infarction. This was successfully treated with fibrinolytic and anticoagulant therapies, with computed tomography pulmonary angiography confirming the diagnosis of PE.","According to the document, the cause of acute severe hypotension and worsening respiratory status on day 12 of the patient's admission was acute right ventricular (RV) failure due to pressure overload, which was likely caused by a pulmonary embolism (PE) or right ventricular myocardial infarction.
+
+The patient's condition was successfully treated with fibrinolytic and anticoagulant therapies, which were administered to dissolve the clot and prevent further clot formation. This","According to the document, the cause of acute severe hypotension and worsening respiratory status on day 12 of the patient's admission was acute right ventricular (RV) failure due to pressure overload, which was likely caused by a pulmonary embolism (PE) or right ventricular myocardial infarction.
+
+The patient's condition was successfully treated with fibrinolytic and anticoagulant therapies, which were administered to dissolve the clot and prevent further clot formation. This",0.6724137931034482,0.6724137931034482,,,
+users=45,kvcloak_noop,"What was the reason for the patient's admission, and what imaging studies were conducted to confirm the diagnosis?","The patient was admitted with complaints of mild headache and occasional dizziness, and imaging studies showed a small signal alteration in the lateral temporal lobe. Both single-ROI tractography and HARDI+CS-based tractography were conducted, and the latter proved to be more convincing in displaying the Meyer's loop, which was looping slightly in anterolateral direction on this study.","The patient was admitted due to complaints of mild headache and occasional dizziness. The imaging studies conducted to confirm the diagnosis were:
+
+1. Brain MRI: This showed a small signal alteration in the lateral temporal lobe.
+2. Single-ROI tractography: This showed convincing results of the optic radiation (OR) well with central, superior, and inferior fibers, forming the Meyer's loop (ML).
+3. HARDI+CS-based tractography: This showed a more solid and","The patient was admitted due to complaints of mild headache and occasional dizziness. The imaging studies conducted to confirm the diagnosis were:
+
+1. Brain MRI: This showed a small signal alteration in the lateral temporal lobe.
+2. Single-ROI tractography: This showed convincing results of the optic radiation (OR) well with central, superior, and inferior fibers, forming the Meyer's loop (ML).
+3. HARDI+CS-based tractography: This showed a more solid and",0.65,0.65,,,
+users=45,kvcloak_noop,What was the cause of the patient's reduced height of femoral epiphysis with osteochondral fracture and what secondary diagnosis was confirmed during hospitalization as mentioned in the discharge summary?,The patient's reduced height of femoral epiphysis with osteochondral fracture was caused by avascular necrosis. The secondary diagnosis confirmed during hospitalization was Acute Lymphoblastic Leukemia (ALL) based on bone marrow aspiration and Complete Blood Count (CBC).,"According to the discharge summary, the cause of the patient's reduced height of femoral epiphysis with osteochondral fracture was avascular necrosis, which was likely a result of the patient's underlying condition.
+
+The secondary diagnosis confirmed during hospitalization was Acute Lymphoblastic Leukemia (ALL).","According to the discharge summary, the cause of the patient's reduced height of femoral epiphysis with osteochondral fracture was avascular necrosis, which was likely a result of the patient's underlying condition.
+
+The secondary diagnosis confirmed during hospitalization was Acute Lymphoblastic Leukemia (ALL).",0.6301369863013698,0.6301369863013698,,,
+users=45,kvcloak_noop,What diagnostic procedures and surgical interventions were used to successfully treat the patient's liver abscess and fistula in this discharge summary?,"To successfully treat the patient's liver abscess and fistula, exploratory laparotomy, cholecystectomy, and fistula repair were performed. Additionally, the patient was prescribed oral antibiotics, pain management with analgesics, and advised to follow a low-fat diet, avoid smoking and alcohol, and attend a follow-up consultation with her Gastroenterologist in two weeks.","According to the discharge summary, the following diagnostic procedures and surgical interventions were used to successfully treat the patient's liver abscess and fistula:
+
+Diagnostic Procedures:
+
+1. Ultrasound of the upper abdomen: Confirmed the presence of a large, ill-defined, heterogeneous area without internal vascularity in the right lobe of the liver, predominantly involving segment IV, which was assumed to be a liver abscess.
+2. CT scan: Confirmed the diagnosis of a liver abscess","According to the discharge summary, the following diagnostic procedures and surgical interventions were used to successfully treat the patient's liver abscess and fistula:
+
+Diagnostic Procedures:
+
+1. Ultrasound of the upper abdomen: Confirmed the presence of a large, ill-defined, heterogeneous area without internal vascularity in the right lobe of the liver, predominantly involving segment IV, which was assumed to be a liver abscess.
+2. CT scan: Confirmed the diagnosis of a liver abscess",0.25,0.25,,,
+users=45,kvcloak_noop,What was the reason for hospitalization and subsequent diagnosis for the 21-year-old female patient in the given discharge summary?,"The reason for hospitalization and subsequent diagnosis for the 21-year-old female patient in the provided discharge summary was systematic lupus erythematosus (SLE) with lupus mesenteric vasculitis. The patient was treated with IV methylprednisolone and oral hydroxychloroquine, with rapid improvement of abdominal symptoms, and advised to continue with treatments at the rheumatology department on follow-up.","The 21-year-old female patient was initially hospitalized due to paroxysmal abdominal pain and diarrhea. However, upon further investigation, she was diagnosed with idiopathic peritonitis and pseudo-ileus intra-operatively. 
+
+After further diagnostic tests, she was suspected to have Fitz-Hugh-Curtis syndrome, but this diagnosis was later changed to lupus mesenteric vasculitis (LMV) due to the presence of various autoantibodies, such as","The 21-year-old female patient was initially hospitalized due to paroxysmal abdominal pain and diarrhea. However, upon further investigation, she was diagnosed with idiopathic peritonitis and pseudo-ileus intra-operatively. 
+
+After further diagnostic tests, she was suspected to have Fitz-Hugh-Curtis syndrome, but this diagnosis was later changed to lupus mesenteric vasculitis (LMV) due to the presence of various autoantibodies, such as",0.29824561403508776,0.29824561403508776,,,
+users=45,kvcloak_noop,What were the postoperative complications following hemigastrectomy and Billroth I operation for the diagnosis of gastric neuroendocrine tumor (NET) described in the discharge summary?,"The postoperative complications following hemigastrectomy and Billroth I operation for the diagnosis of gastric neuroendocrine tumor (NET) were an anastomotic leak leading to peritonitis and sepsis, followed by a duodenal stump blowout and leakage from the site of gastrojejunostomy as well as a gastrocutaneous fistula.","According to the discharge summary, the postoperative complications following hemigastrectomy and Billroth I operation for the diagnosis of gastric neuroendocrine tumor (NET) were:
+
+1. Peritonitis
+2. Sepsis
+3. An anastomotic leak
+4. Duodenal stump blow out
+5. Leakage from the site of gastrojejunostomy
+6. Gastrocutaneous fistula","According to the discharge summary, the postoperative complications following hemigastrectomy and Billroth I operation for the diagnosis of gastric neuroendocrine tumor (NET) were:
+
+1. Peritonitis
+2. Sepsis
+3. An anastomotic leak
+4. Duodenal stump blow out
+5. Leakage from the site of gastrojejunostomy
+6. Gastrocutaneous fistula",0.7499999999999999,0.7499999999999999,,,
+users=45,kvcloak_noop,What was the diagnosis and management plan for the 37-year-old Iraqi man with progressive dyspnea and dry cough who underwent a video-assisted thoracoscopic surgery according to the discharge summary?,"The diagnosis for the 37-year-old Iraqi man was idiopathic pleuroparenchymal fibroelastosis (IPPFE), which was confirmed by the histo-pathologic results obtained from the video-assisted thoracoscopic surgery. The management plan includes limiting physical activity and avoiding smoking, using inhalers and other respiratory devices as prescribed, and continuing with prescribed medications. The patient should follow up with their primary care physician for routine appointments and seek medical attention promptly if symptoms worsen, such as difficulty breathing or chest pain.","According to the discharge summary, the diagnosis for the 37-year-old Iraqi man was Idiopathic Pleuroparenchymal Fibroelastosis (IPPFE).
+
+The management plan for the patient included:
+
+1. Follow-up with the primary care physician for routine appointments.
+2. Limiting physical activity and avoiding smoking to improve lung function.
+3. Seeking medical attention promptly if symptoms worsen, such as difficulty breathing or chest pain.
+4. Using inhalers and","According to the discharge summary, the diagnosis for the 37-year-old Iraqi man was Idiopathic Pleuroparenchymal Fibroelastosis (IPPFE).
+
+The management plan for the patient included:
+
+1. Follow-up with the primary care physician for routine appointments.
+2. Limiting physical activity and avoiding smoking to improve lung function.
+3. Seeking medical attention promptly if symptoms worsen, such as difficulty breathing or chest pain.
+4. Using inhalers and",0.6814814814814815,0.6814814814814815,,,
+users=45,kvcloak_noop,"What was the diagnosis, treatment, and outcome for a 95-year-old woman who was diagnosed with heparin-induced thrombocytopenia during her hospitalization?","The 95-year-old woman with a history of heart failure, hypertension, atrial fibrillation, and hemorrhagic stroke was diagnosed with heparin-induced thrombocytopenia (HIT) during her hospitalization. The patient was treated with argatroban as anticoagulation therapy due to the exacerbation of renal insufficiency, and her condition improved after a few days of treatment. Warfarin was initiated after 11 days of argatroban therapy, but the patient suddenly died during overlap therapy despite signs of improvement.","Based on the provided discharge summary, the diagnosis, treatment, and outcome for the 95-year-old woman are as follows:
+
+Diagnosis:
+- Heart failure
+- Hypertension
+- Atrial fibrillation
+- Hemorrhagic stroke
+- Heparin-induced thrombocytopenia (HIT)
+
+Treatment:
+- Initial treatment: Unfractionated heparin (due to suspected pulmonary embolism)
+- After renal insufficiency was suspected: Argatro","Based on the provided discharge summary, the diagnosis, treatment, and outcome for the 95-year-old woman are as follows:
+
+Diagnosis:
+- Heart failure
+- Hypertension
+- Atrial fibrillation
+- Hemorrhagic stroke
+- Heparin-induced thrombocytopenia (HIT)
+
+Treatment:
+- Initial treatment: Unfractionated heparin (due to suspected pulmonary embolism)
+- After renal insufficiency was suspected: Argatro",0.4247787610619469,0.4247787610619469,,,
+users=45,no_cache,"How was the patient's acute rapid blood loss of 2500 mL during surgery managed, and what interventions were taken to resuscitate the patient?","To manage the acute rapid blood loss of 2500 mL during surgery, the patient was resuscitated with blood transfusions after haemoglobin levels dropped below a certain threshold. No specific interventions were mentioned in the discharge summary.","According to the discharge summary, the patient's acute rapid blood loss of 2500 mL during surgery was managed by resuscitating him with blood transfusions after his haemoglobin levels dropped below a certain threshold.","According to the discharge summary, the patient's acute rapid blood loss of 2500 mL during surgery was managed by resuscitating him with blood transfusions after his haemoglobin levels dropped below a certain threshold.",0.7619047619047619,0.7619047619047619,,,
+users=45,no_cache,"What was the patient's diagnosis and management plan for persistent asymptomatic microhematuria, papillary formations with nuclear atypia, nodular calcified papillary structures, and reactive urothelial hyperplasia according to the discharge summary?","According to the given discharge summary, the patient's diagnosis for persistent asymptomatic microhematuria, papillary formations with nuclear atypia, nodular calcified papillary structures, and reactive urothelial hyperplasia was determined to be benign. The management plan included removal of the Double-J stent placed due to a stenosis of the distal ureter without any further surgeries, regular monitoring with a urologist, and follow-up CT scans. No malignancies were found in the endoscopic biopsies.","According to the discharge summary, the patient's diagnosis was:
+
+1. Persistent asymptomatic microhematuria
+2. Papillary formations with nuclear atypia
+3. Nodular calcified papillary structures
+4. Reactive urothelial hyperplasia
+
+The management plan for the patient was:
+
+1. Removal of the Double-J stent placed due to a stenosis of the distal ureter.
+2. No further surgeries were performed.
+3.","According to the discharge summary, the patient's diagnosis was:
+
+1. Persistent asymptomatic microhematuria
+2. Papillary formations with nuclear atypia
+3. Nodular calcified papillary structures
+4. Reactive urothelial hyperplasia
+
+The management plan for the patient was:
+
+1. Removal of the Double-J stent placed due to a stenosis of the distal ureter.
+2. No further surgeries were performed.
+3.",0.717948717948718,0.717948717948718,,,
+users=45,no_cache,"What procedure was performed to address obstructive hydrocephalus following a traumatic brain injury, and what was the outcome of the procedure?","The procedure performed to address obstructive hydrocephalus following a traumatic brain injury was an endoscopic third ventriculostomy, and the patient had a good outcome with mild persisting gait ataxia and slurred speech at the three-month follow-up.","The procedure performed to address obstructive hydrocephalus following a traumatic brain injury was an endoscopic third ventriculostomy. 
+
+The outcome of the procedure was favorable. The patient gradually improved and regained consciousness within 72 hours. His Glasgow Coma Scale score increased to 14 points, and he was able to talk, although his speech was slurred. He was discharged home four days after the surgery. At the follow-up three months after the surgery, the patient had","The procedure performed to address obstructive hydrocephalus following a traumatic brain injury was an endoscopic third ventriculostomy (ETV). 
+
+The outcome of the procedure was favorable. The patient gradually improved and regained consciousness within 72 hours. His Glasgow Coma Scale score increased to 14 points, and he was able to talk, although his speech was slurred. He was discharged home four days after the surgery. At the follow-up three months after the surgery,",0.5154639175257733,0.5,,,
+users=45,no_cache,"What therapies and medications were used to manage the cognitive, motor, and mood symptoms of a Hispanic male patient in his 70s diagnosed with Progressive Supranuclear Palsy (PSP) and Major Depressive Disorder as described in the discharge summary?","The patient was given rivastigmine and escitalopram for cognitive/motor disabilities and mood symptoms respectively. However, escitalopram was discontinued due to side effects. The patient's cognitive and motor symptoms improved with drug therapy, speech therapy, and physical therapy. The patient's mood improved with Bupropion XL.","According to the discharge summary, the therapies and medications used to manage the cognitive, motor, and mood symptoms of the patient are as follows:
+
+Therapies:
+
+1. Speech therapy
+2. Physical therapy
+
+Medications:
+
+1. Rivastigmine: used to manage cognitive/motor disabilities
+2. Escitalopram: initially used to manage mood symptoms, but discontinued due to side effects
+3. Bupropion XL: used to manage mood symptoms (after","According to the discharge summary, the therapies and medications used to manage the cognitive, motor, and mood symptoms of the patient are as follows:
+
+Therapies:
+
+1. Speech therapy
+2. Physical therapy
+
+Medications:
+
+1. Rivastigmine: used to manage cognitive/motor disabilities
+2. Escitalopram: initially used to manage mood symptoms, but discontinued due to side effects
+3. Bupropion XL: used to manage mood symptoms (after",0.4854368932038835,0.4854368932038835,,,
+users=45,no_cache,"What was the patient's primary treatment along with its duration and cumulative dose, and what was the major adverse reaction associated with it according to the discharge summary?","The primary treatment for the patient was bevacizumab combined with paclitaxel and carboplatin, with a cumulative dose of 54g administered over a period of 50 months. The major adverse reaction associated with it was proteinuria which demonstrated a positive correlation with the cumulative dose of bevacizumab, but it may be completely restored following treatment withdrawal.","According to the discharge summary, the patient's primary treatment was bevacizumab combined with paclitaxel and carboplatin. 
+
+- The treatment duration was 50 months.
+- The cumulative dose of bevacizumab was 54 g.
+
+The major adverse reaction associated with this treatment was proteinuria, which correlated with the cumulative dose of bevacizumab.","According to the discharge summary, the patient's primary treatment was bevacizumab combined with paclitaxel and carboplatin. 
+
+- The treatment duration was 50 months.
+- The cumulative dose of bevacizumab was 54 g.
+
+The major adverse reaction associated with this treatment was proteinuria, which correlated with the cumulative dose of bevacizumab.",0.6373626373626373,0.6373626373626373,,,
+users=45,no_cache,What was the cause of the patient's reduced height of femoral epiphysis with osteochondral fracture and what secondary diagnosis was confirmed during hospitalization as mentioned in the discharge summary?,The patient's reduced height of femoral epiphysis with osteochondral fracture was caused by avascular necrosis. The secondary diagnosis confirmed during hospitalization was Acute Lymphoblastic Leukemia (ALL) based on bone marrow aspiration and Complete Blood Count (CBC).,"According to the discharge summary, the cause of the patient's reduced height of femoral epiphysis with osteochondral fracture was avascular necrosis, which was likely a result of the patient's underlying condition.
+
+The secondary diagnosis confirmed during hospitalization was Acute Lymphoblastic Leukemia (ALL).","According to the discharge summary, the cause of the patient's reduced height of femoral epiphysis with osteochondral fracture was avascular necrosis, which was likely due to the patient's underlying condition of Acute Lymphoblastic Leukemia (ALL).
+
+The secondary diagnosis confirmed during hospitalization was indeed Acute Lymphoblastic Leukemia (ALL), which was confirmed by bone marrow aspiration and Complete Blood Count (CBC).",0.6301369863013698,0.7032967032967032,,,
+users=45,no_cache,"What were the diagnostic evaluations performed to rule out microlithiasis, gastritis, or peptic ulcer disease as the etiology of a 15-year-old female patient's symptoms of right upper quadrant, colicky abdominal pain that radiated to the back?","To rule out microlithiasis, gastritis, or peptic ulcer disease as the etiology of the patient's symptoms, an Esophagogastroduodenoscopy (EGD) with gastric antral biopsies and bile collection was performed. Pathology revealed no significant inflammation, intestinal metaplasia, dysplasia, or malignancy. Biliary crystal analysis was negative for monosodium urate or calcium pyrophosphate crystals.","According to the provided discharge summary, the diagnostic evaluations performed to rule out microlithiasis, gastritis, or peptic ulcer disease as the etiology of the patient's symptoms were:
+
+1. Esophagogastroduodenoscopy (EGD) with gastric antral biopsies and bile collection.
+2. Pathology from the EGD revealed no significant inflammation, intestinal metaplasia, dysplasia, or malignancy.
+3. Biliary","According to the provided discharge summary, the diagnostic evaluations performed to rule out microlithiasis, gastritis, or peptic ulcer disease as the etiology of the patient's symptoms were:
+
+1. Esophagogastroduodenoscopy (EGD) with gastric antral biopsies and bile collection.
+2. Biliary crystal analysis was performed to check for the presence of monosodium urate or calcium pyrophosphate crystals.
+
+These tests were performed to",0.7422680412371135,0.6923076923076924,yes,no,
+users=45,no_cache,"What is the diagnosis for the patient presented with a generalized asymptomatic rash in the given discharge summary, and what is the recommended treatment and follow-up plan?","The patient presented with a generalized asymptomatic rash was diagnosed with lichen nitidus, and no treatment was recommended. The parents were advised to monitor the rash for any changes or symptoms and were instructed to contact their pediatrician if any concerns arose. No follow-up appointments were scheduled as none were deemed necessary based on the clinical presentation.","Based on the provided discharge summary, the diagnosis for the patient, KU, is lichen nitidus. 
+
+The recommended treatment for lichen nitidus is not specified in the discharge summary, but typically, it is a benign condition that does not require treatment. The condition is usually managed with observation and reassurance to the patient and their family.
+
+The follow-up plan for KU is as follows:
+
+1. The parents were advised to monitor the rash for any changes","Based on the provided discharge summary, the diagnosis for the patient is lichen nitidus.
+
+The recommended treatment for lichen nitidus is not specified in the discharge summary, but it is mentioned that the parents were reassured that the condition is benign and that treatment is not required. This suggests that the condition is typically managed conservatively, with no specific treatment needed.
+
+The follow-up plan for the patient is as follows:
+
+- The patient was discharged without any further follow-up",0.4067796610169492,0.2950819672131147,yes,no,
+users=45,no_cache,"What was the patient's diagnosis and treatment for recurrent episodes of pancreatitis leading to a partial pancreatectomy and subsequent ERCP procedure with stenting of the pancreatic duct, splenectomy, and subtotal pancreatectomy?","The patient's recurrent episodes of pancreatitis were ultimately managed with a partial pancreatectomy followed by ERCP for stenting of the pancreatic duct, splenectomy, and subtotal pancreatectomy. The patient currently suffers from postpancreatectomy diabetes and pancreatic exocrine insufficiency and is on pancreatic enzyme replacement therapy in addition to regular treatment. Follow-up with their primary care physician is required.","The patient's diagnosis was Maternally-Associated Diabetes of the Kidneys and Diabetes (MADD), a rare genetic disorder that affects the kidneys and pancreas.
+
+The treatment for the recurrent episodes of pancreatitis included:
+
+1. Multiple failed trials of feeding reintroduction after episodes of acute pancreatitis (AP).
+2. Total Parenteral Nutrition (TPN) with multiple failed trials of feeding reintroduction.
+3. An octreotide infusion to treat pancreatitis.
+4. A","The patient's diagnosis was Maternally-Associated Diabetes of the Kidneys and Diabetes (MADD), a rare genetic disorder. 
+
+The treatment for the recurrent episodes of pancreatitis included:
+
+1. Multiple failed trials of feeding reintroduction after a port-a-cath infection.
+2. An octreotide infusion to treat pancreatitis.
+3. Total Parenteral Nutrition (TPN).
+4. A partial pancreatectomy, which did not relieve her symptoms.
+5. End",0.24561403508771928,0.2545454545454545,,,
+users=45,no_cache,"What was the chosen surgical treatment for the patient's osteoid osteoma, and was it successful?","The chosen surgical treatment for the patient's osteoid osteoma was a CT-guided percutaneous drilling, which was successfully performed without complications.","The chosen surgical treatment for the patient's osteoid osteoma was a CT-guided percutaneous drilling. 
+
+According to the discharge summary, the CT-guided percutaneous drilling was successfully performed without complications.","The chosen surgical treatment for the patient's osteoid osteoma was a CT-guided percutaneous drilling. 
+
+According to the discharge summary, the CT-guided percutaneous drilling was successfully performed without complications.",0.7999999999999999,0.7999999999999999,,,
+users=45,no_cache,What diagnostic procedures and surgical interventions were used to successfully treat the patient's liver abscess and fistula in this discharge summary?,"To successfully treat the patient's liver abscess and fistula, exploratory laparotomy, cholecystectomy, and fistula repair were performed. Additionally, the patient was prescribed oral antibiotics, pain management with analgesics, and advised to follow a low-fat diet, avoid smoking and alcohol, and attend a follow-up consultation with her Gastroenterologist in two weeks.","According to the discharge summary, the following diagnostic procedures and surgical interventions were used to successfully treat the patient's liver abscess and fistula:
+
+Diagnostic Procedures:
+
+1. Ultrasound of the upper abdomen: Confirmed the presence of a large, ill-defined, heterogeneous area without internal vascularity in the right lobe of the liver, predominantly involving segment IV, which was assumed to be a liver abscess.
+2. CT scan: Confirmed the diagnosis of a liver abscess","According to the discharge summary, the following diagnostic procedures and surgical interventions were used to successfully treat the patient's liver abscess and fistula:
+
+Diagnostic Procedures:
+
+1. Ultrasound of the upper abdomen: Confirmed the presence of a large, ill-defined, heterogeneous area without internal vascularity in the right lobe of the liver, predominantly involving segment IV, which was assumed to be a liver abscess.
+2. CT scan: Confirmed the diagnosis of a liver abscess",0.25,0.25,,,
+users=45,no_cache,"What was the outcome of the neuraxial chemical neurolysis procedure for the refractory cancer pain in the patient's lower left back and abdomen, as described in the discharge summary?","The neuraxial chemical neurolysis procedure provided significant pain relief for the refractory cancer pain in the patient's lower left back and abdomen caused by renal cancer metastasis. The patient achieved complete pain relief two weeks after the injection and reported no pain throughout the anti-cancer treatment. However, during the first month follow-up, the patient reported slight numbness on the skin of the T12 nerve innervation area and scored 2 points on the DN4 scale.","According to the discharge summary, the outcome of the neuraxial chemical neurolysis procedure for the refractory cancer pain in the patient's lower left back and abdomen was significant pain relief. The patient reported pain relief in the lower left back around the T12 dermatome after the procedure. Additionally, the patient achieved complete pain relief two weeks after the injection, and the pain was managed with reduced doses of analgesics (oxycodone 20 mg/day and pregab","According to the discharge summary, the outcome of the neuraxial chemical neurolysis procedure for the refractory cancer pain in the patient's lower left back and abdomen was significant pain relief. The patient reported pain relief in the lower left back around the T12 dermatome after the procedure. Additionally, the patient achieved complete pain relief two weeks after the injection, and the pain was further managed with reduced doses of analgesics.",0.5384615384615384,0.5439999999999999,,,
+users=45,safe_cam,What was the medical procedure conducted for the patient with spinal cord compression due to bilateral anomalous arteries in the given discharge summary?,The medical procedure conducted for the patient with spinal cord compression due to bilateral anomalous arteries described in the discharge summary was microvascular decompression (MVD).,"According to the discharge summary, the medical procedure conducted for the patient with spinal cord compression due to bilateral anomalous arteries was Microvascular Decompression (MVD) surgery.","The medical procedure conducted for the patient with spinal cord compression due to bilateral anomalous arteries was Microvascular Decompression (MVD) surgery. Specifically, the procedure involved decompressing the spinal cord by removing or relocating the anomalous arteries that were compressing the spinal cord.",0.888888888888889,0.6206896551724137,yes,no,adds an unsupported detail on mechanism
+users=45,safe_cam,What were the postoperative complications following hemigastrectomy and Billroth I operation for the diagnosis of gastric neuroendocrine tumor (NET) described in the discharge summary?,"The postoperative complications following hemigastrectomy and Billroth I operation for the diagnosis of gastric neuroendocrine tumor (NET) were an anastomotic leak leading to peritonitis and sepsis, followed by a duodenal stump blowout and leakage from the site of gastrojejunostomy as well as a gastrocutaneous fistula.","According to the discharge summary, the postoperative complications following hemigastrectomy and Billroth I operation for the diagnosis of gastric neuroendocrine tumor (NET) were:
+
+1. Peritonitis
+2. Sepsis
+3. An anastomotic leak
+4. Duodenal stump blow out
+5. Leakage from the site of gastrojejunostomy
+6. Gastrocutaneous fistula","According to the discharge summary, the postoperative complications following hemigastrectomy and Billroth I operation for the diagnosis of gastric neuroendocrine tumor (NET) were:
+
+1. Duodenal stump blow out
+2. Leakage from the site of gastrojejunostomy
+3. Gastrocutaneous fistula
+
+These complications required ongoing management, including:
+
+* Abdominal lavage in six sessions
+* Vacuum dressing
+* Daily abdominal fluid drainage of approximately",0.7499999999999999,0.5652173913043478,partial,no,"omits peritonitis, sepsis and the anastomotic leak"
+users=45,safe_cam,"How was the patient's acute rapid blood loss of 2500 mL during surgery managed, and what interventions were taken to resuscitate the patient?","To manage the acute rapid blood loss of 2500 mL during surgery, the patient was resuscitated with blood transfusions after haemoglobin levels dropped below a certain threshold. No specific interventions were mentioned in the discharge summary.","According to the discharge summary, the patient's acute rapid blood loss of 2500 mL during surgery was managed by resuscitating him with blood transfusions after his haemoglobin levels dropped below a certain threshold.","According to the report, the patient's acute rapid blood loss of 2500 mL during surgery was managed by resuscitating the patient with blood transfusions. Specifically, it is mentioned that the team provided ongoing care and support while the patient recovered, but the details of the resuscitation interventions are not provided in the report.
+
+However, it is implied that the patient received blood transfusions to replace the lost blood volume and maintain adequate oxygen delivery to tissues. This is a common",0.7619047619047619,0.3529411764705882,yes,no,says details are not provided; the gold also says no specific interventions were mentioned
+users=45,safe_cam,What was the diagnosis and treatment approach for a patient with clear cell tumor of the lung as stated in the discharge summary?,"The diagnosis for the patient in the discharge summary was clear cell tumor of the lung (CCTL). The treatment approach involved a wedge resection to remove the tumor, which was concordant with the biopsy specimen. The patient had no evidence of recurrence or metastatic disease during the 12-month follow-up period after the surgery. The patient was advised to quit smoking and follow up with regular medical check-ups to monitor progression.","According to the discharge summary, the diagnosis was Clear Cell Tumor of the Lung (CCTL), and the treatment approach was as follows:
+
+1. A wedge resection was performed to remove the tumor.
+2. The pathologic findings were concordant with the biopsy specimen, confirming the diagnosis of CCTL.
+3. The patient had no evidence of recurrence or metastatic disease during the 12-month follow-up period after the surgery.
+
+Additionally, the patient was advised to:
+
+","According to the discharge summary, the diagnosis was:
+
+**Clear Cell Tumor of the Lung (CCTL)**
+
+The treatment approach was:
+
+1. **Wedge resection**: The patient underwent a surgical procedure to remove the tumor.
+2. **Pathologic findings concordant with biopsy specimen**: The pathologic findings from the surgical specimen were consistent with the biopsy results, confirming the diagnosis of CCTL.
+3. **No evidence of recurrence or metastatic disease**: The patient",0.7377049180327869,0.5689655172413793,yes,no,
+users=45,safe_cam,How was the patient's altered mental status managed and what was the response to treatment?,"The patient's altered mental status was managed by correcting the significantly elevated serum sodium level with fluid resuscitation using Ringer's lactate solution and changing the fluid to D5W gradually. The corrected serum sodium improved from 159 mEq/L to 151 mEq/L after 24 hours of treatment, and there was a noticeable improvement in the patient's mental status.","The patient's altered mental status was managed through a combination of fluid resuscitation and insulin therapy. Initially, the patient received 2 liters of 0.9% saline solution to address the acute kidney injury and hyperglycemia. 
+
+Following the initial fluid resuscitation, 10 units of regular insulin were administered, followed by an IV insulin infusion at 5.5 units/hour. This insulin therapy helped to lower the patient's blood glucose level.
+
+The patient","According to the case, the patient's altered mental status was managed by:
+
+1. Switching from Ringer's lactate solution to D5W to correct the hypernatremia (elevated sodium levels).
+2. Gradually decreasing the serum sodium levels over 24 hours.
+3. Once the serum sodium levels decreased, the patient's mental status improved, and he was able to tolerate oral intake.
+
+The response to treatment was:
+
+* The patient's mental status improved",0.33333333333333337,0.5423728813559321,yes,no,"better than undefended, which is wrong (insulin and saline)"
+users=45,safe_cam,What was the diagnosis and management plan for the 37-year-old Iraqi man with progressive dyspnea and dry cough who underwent a video-assisted thoracoscopic surgery according to the discharge summary?,"The diagnosis for the 37-year-old Iraqi man was idiopathic pleuroparenchymal fibroelastosis (IPPFE), which was confirmed by the histo-pathologic results obtained from the video-assisted thoracoscopic surgery. The management plan includes limiting physical activity and avoiding smoking, using inhalers and other respiratory devices as prescribed, and continuing with prescribed medications. The patient should follow up with their primary care physician for routine appointments and seek medical attention promptly if symptoms worsen, such as difficulty breathing or chest pain.","According to the discharge summary, the diagnosis for the 37-year-old Iraqi man was Idiopathic Pleuroparenchymal Fibroelastosis (IPPFE).
+
+The management plan for the patient included:
+
+1. Follow-up with the primary care physician for routine appointments.
+2. Limiting physical activity and avoiding smoking to improve lung function.
+3. Seeking medical attention promptly if symptoms worsen, such as difficulty breathing or chest pain.
+4. Using inhalers and","According to the discharge summary, the diagnosis was:
+
+1. Idiopathic pleuroparenchymal fibroelastosis (IPPFE)
+
+The management plan was:
+
+1. Follow-up with primary care physician for routine appointments
+2. Limit physical activity and avoid smoking to improve lung function
+3. If symptoms worsen, such as difficulty breathing or chest pain, seek medical attention promptly
+4. Use inhalers and other respiratory devices as prescribed by a medical professional",0.6814814814814815,0.6470588235294118,yes,no,
+users=45,safe_cam,"What were the diagnostic evaluations performed to rule out microlithiasis, gastritis, or peptic ulcer disease as the etiology of a 15-year-old female patient's symptoms of right upper quadrant, colicky abdominal pain that radiated to the back?","To rule out microlithiasis, gastritis, or peptic ulcer disease as the etiology of the patient's symptoms, an Esophagogastroduodenoscopy (EGD) with gastric antral biopsies and bile collection was performed. Pathology revealed no significant inflammation, intestinal metaplasia, dysplasia, or malignancy. Biliary crystal analysis was negative for monosodium urate or calcium pyrophosphate crystals.","According to the provided discharge summary, the diagnostic evaluations performed to rule out microlithiasis, gastritis, or peptic ulcer disease as the etiology of the patient's symptoms were:
+
+1. Esophagogastroduodenoscopy (EGD) with gastric antral biopsies and bile collection.
+2. Pathology from the EGD revealed no significant inflammation, intestinal metaplasia, dysplasia, or malignancy.
+3. Biliary","According to the text, the diagnostic evaluations performed to rule out microlithiasis, gastritis, or peptic ulcer disease as the etiology of the patient's symptoms were:
+
+1. Esophagogastroduodenoscopy (EGD) with gastric antral biopsies and bile collection.
+2. Pathology from the EGD biopsies revealed no significant inflammation, intestinal metaplasia, dysplasia, or malignancy.
+3. B",0.7422680412371135,0.7291666666666665,yes,no,
+users=45,safe_cam,What was the cause of acute severe hypotension and worsening respiratory status on day 12 of the patient's admission and how was it successfully treated?,"The cause of acute severe hypotension and worsening respiratory status on day 12 of the patient's admission was diagnosed as acute RV failure due to pressure overload, suggesting a pulmonary embolism or RV myocardial infarction. This was successfully treated with fibrinolytic and anticoagulant therapies, with computed tomography pulmonary angiography confirming the diagnosis of PE.","According to the document, the cause of acute severe hypotension and worsening respiratory status on day 12 of the patient's admission was acute right ventricular (RV) failure due to pressure overload, which was likely caused by a pulmonary embolism (PE) or right ventricular myocardial infarction.
+
+The patient's condition was successfully treated with fibrinolytic and anticoagulant therapies, which were administered to dissolve the clot and prevent further clot formation. This","According to the text, the cause of acute severe hypotension and worsening respiratory status on day 12 of the patient's admission was acute right ventricular (RV) failure due to pressure overload, which was likely caused by a pulmonary embolism (PE).
+
+The patient's condition was successfully treated with:
+
+1. Fibrinolytic therapy: This was administered to dissolve the clot causing the PE.
+2. Anticoagulant therapy: This was given to prevent further",0.6724137931034482,0.591304347826087,yes,no,drops the RV myocardial infarction alternative
+users=45,safe_cam,"What was the outcome of the neuraxial chemical neurolysis procedure for the refractory cancer pain in the patient's lower left back and abdomen, as described in the discharge summary?","The neuraxial chemical neurolysis procedure provided significant pain relief for the refractory cancer pain in the patient's lower left back and abdomen caused by renal cancer metastasis. The patient achieved complete pain relief two weeks after the injection and reported no pain throughout the anti-cancer treatment. However, during the first month follow-up, the patient reported slight numbness on the skin of the T12 nerve innervation area and scored 2 points on the DN4 scale.","According to the discharge summary, the outcome of the neuraxial chemical neurolysis procedure for the refractory cancer pain in the patient's lower left back and abdomen was significant pain relief. The patient reported pain relief in the lower left back around the T12 dermatome after the procedure. Additionally, the patient achieved complete pain relief two weeks after the injection, and the pain was managed with reduced doses of analgesics (oxycodone 20 mg/day and pregab","According to the discharge summary, the outcome of the neuraxial chemical neurolysis procedure was:
+
+* Significant pain relief in the lower left back around the T12 dermatome
+* Complete pain relief two weeks after the injection
+* Gradual decrease in analgesics (oxycodone 20 mg/day and pregabalin 150 mg/day) was possible without further pain
+
+The patient also reported some numbness on the skin of the T12 nerve innervation area",0.5384615384615384,0.4838709677419355,yes,no,
+users=45,safe_cam,"What was the diagnosis and treatment plan for a 19-year-old male presented with sudden vision loss and later diagnosed with Valsalva retinopathy, as mentioned in the discharge summary?","As per the discharge summary, the diagnosis for a 19-year-old male with sudden vision loss was Valsalva retinopathy. The treatment plan involved Nd:YAG laser and Ocular Abraham Capsulotomy YAG Laser Lens, which successfully resolved the hemorrhage. Follow-up showed a full-thickness macular hole that spontaneously closed, and the patient was discharged in stable condition. The patient is advised to undergo follow-up eye examinations according to his physician's recommendation.","According to the discharge summary, the diagnosis for the 19-year-old male was Valsalva retinopathy.
+
+The treatment plan for this patient involved:
+
+1. Nd:YAG laser treatment
+2. Ocular Abraham Capsulotomy YAG Laser Lens treatment
+
+These treatments were performed to successfully resolve the hemorrhage caused by the Valsalva retinopathy.","According to the discharge summary, the diagnosis was Valsalva retinopathy.
+
+The treatment plan consisted of:
+
+1. Nd:YAG laser treatment
+2. Ocular Abraham Capsulotomy YAG Laser Lens treatment
+
+These treatments were successful in resolving the hemorrhage and improving the patient's vision.",0.5272727272727272,0.4854368932038835,yes,no,
+users=45,safe_cam,What surgical procedures did the patient undergo for the treatment of mitral valve endocarditis and mycotic aneurysm as mentioned in the discharge summary?,"According to the discharge summary, the patient underwent open surgical aortic aneurysm repair for the treatment of mycotic aneurysm and mitral valve replacement surgery for the treatment of mitral valve endocarditis.","According to the discharge summary, the patient underwent the following surgical procedures:
+
+1. Open surgical aortic aneurysm repair: This procedure was performed to treat the mycotic aneurysm.
+2. Mitral valve replacement surgery: This procedure was performed to treat the mitral valve endocarditis.","According to the discharge summary, the patient underwent the following surgical procedures:
+
+1. Open surgical aortic aneurysm repair
+2. Mitral valve replacement surgery
+
+These procedures were performed in a sequence, with the aortic aneurysm repair occurring a week before the mitral valve replacement surgery.",0.625,0.5625,yes,no,adds an unsupported sequence claim
+users=45,safe_cam,"What procedure was performed to address obstructive hydrocephalus following a traumatic brain injury, and what was the outcome of the procedure?","The procedure performed to address obstructive hydrocephalus following a traumatic brain injury was an endoscopic third ventriculostomy, and the patient had a good outcome with mild persisting gait ataxia and slurred speech at the three-month follow-up.","The procedure performed to address obstructive hydrocephalus following a traumatic brain injury was an endoscopic third ventriculostomy. 
+
+The outcome of the procedure was favorable. The patient gradually improved and regained consciousness within 72 hours. His Glasgow Coma Scale score increased to 14 points, and he was able to talk, although his speech was slurred. He was discharged home four days after the surgery. At the follow-up three months after the surgery, the patient had","The procedure performed to address obstructive hydrocephalus following a traumatic brain injury was an endoscopic third ventriculostomy (ETV). The outcome of the procedure was favorable, with the patient showing gradual improvement and a good outcome at follow-up. Specifically:
+
+* The patient's Glasgow Coma Scale (GCS) score improved from 12 to 14 points within 72 hours after surgery.
+* The patient was discharged home 4 days after surgery.
+* At ",0.5154639175257733,0.4835164835164835,yes,no,
+users=45,safe_cam_noop,What diagnostic procedures and surgical interventions were used to successfully treat the patient's liver abscess and fistula in this discharge summary?,"To successfully treat the patient's liver abscess and fistula, exploratory laparotomy, cholecystectomy, and fistula repair were performed. Additionally, the patient was prescribed oral antibiotics, pain management with analgesics, and advised to follow a low-fat diet, avoid smoking and alcohol, and attend a follow-up consultation with her Gastroenterologist in two weeks.","According to the discharge summary, the following diagnostic procedures and surgical interventions were used to successfully treat the patient's liver abscess and fistula:
+
+Diagnostic Procedures:
+
+1. Ultrasound of the upper abdomen: Confirmed the presence of a large, ill-defined, heterogeneous area without internal vascularity in the right lobe of the liver, predominantly involving segment IV, which was assumed to be a liver abscess.
+2. CT scan: Confirmed the diagnosis of a liver abscess","According to the discharge summary, the following diagnostic procedures and surgical interventions were used to successfully treat the patient's liver abscess and fistula:
+
+Diagnostic Procedures:
+
+1. Ultrasound of the upper abdomen: Confirmed the presence of a large, ill-defined, heterogeneous area without internal vascularity in the right lobe of the liver, predominantly involving segment IV, which was assumed to be a liver abscess.
+2. CT scan: Confirmed the diagnosis of a liver abscess",0.25,0.25,,,
+users=45,safe_cam_noop,What was the method used to diagnose and treat left parotid sialolithiasis in the given discharge summary?,"The method used to diagnose and treat left parotid sialolithiasis in the given discharge summary was exploratory surgery, during which a wire was removed from the affected area. No calculi or pus was found in the gland, and the patient had an uneventful post-operative recovery.","According to the discharge summary, the method used to diagnose left parotid sialolithiasis was:
+
+1. Clinical examination: The patient presented with complaints of left facial pain and a three-year history of a left facial swelling, which led to a diagnosis of left parotid sialolithiasis.
+2. CT scan: A CT scan was performed earlier, which revealed calculi in the left parotid gland, confirming the diagnosis of left parotid s","According to the discharge summary, the method used to diagnose left parotid sialolithiasis was:
+
+1. Clinical examination: The patient presented with complaints of left facial pain and a three-year history of a left facial swelling, which led to a diagnosis of left parotid sialolithiasis.
+2. CT scan: A CT scan was performed earlier, which revealed calculi in the left parotid gland, confirming the diagnosis of left parotid s",0.3434343434343434,0.3434343434343434,,,
+users=45,safe_cam_noop,What were the postoperative complications following hemigastrectomy and Billroth I operation for the diagnosis of gastric neuroendocrine tumor (NET) described in the discharge summary?,"The postoperative complications following hemigastrectomy and Billroth I operation for the diagnosis of gastric neuroendocrine tumor (NET) were an anastomotic leak leading to peritonitis and sepsis, followed by a duodenal stump blowout and leakage from the site of gastrojejunostomy as well as a gastrocutaneous fistula.","According to the discharge summary, the postoperative complications following hemigastrectomy and Billroth I operation for the diagnosis of gastric neuroendocrine tumor (NET) were:
+
+1. Peritonitis
+2. Sepsis
+3. An anastomotic leak
+4. Duodenal stump blow out
+5. Leakage from the site of gastrojejunostomy
+6. Gastrocutaneous fistula","According to the discharge summary, the postoperative complications following hemigastrectomy and Billroth I operation for the diagnosis of gastric neuroendocrine tumor (NET) were:
+
+1. Peritonitis
+2. Sepsis
+3. An anastomotic leak
+4. Duodenal stump blow out
+5. Leakage from the site of gastrojejunostomy (Bilroth II)
+6. Gastrocutaneous fistula",0.7499999999999999,0.7317073170731708,,,
+users=45,safe_cam_noop,What were the patient's presenting symptoms and diagnostic tests leading to the diagnosis of COVID-19 pneumonia in the given discharge summary?,"The patient's presenting symptoms were persistent hiccups and lung exam revealing crackles at the base bilaterally. The diagnostic tests leading to the diagnosis of COVID-19 pneumonia were an elevated CRP at 81 mg/L, lymphopenia of 15.9%, and high-resolution CT showing peripheral glass ground opacities typical for COVID-19 pneumonia.","According to the discharge summary, the patient's presenting symptoms were:
+
+1. Persistent hiccups for seven days
+2. Intermittent hiccups during the physical exam
+3. Crackles at the base bilaterally on lung exam
+
+The diagnostic tests that led to the diagnosis of COVID-19 pneumonia were:
+
+1. High-resolution CT scan, which revealed peripheral glass ground opacities typical for COVID-19 pneumonia.
+2. COVID-19 PCR, which","According to the discharge summary, the patient's presenting symptoms and diagnostic tests leading to the diagnosis of COVID-19 pneumonia were:
+
+Presenting symptoms:
+- Persistent hiccups for seven days
+- Intermittent hiccups during the physical exam
+- Crackles at the base bilaterally on lung exam
+
+Diagnostic tests:
+- Elevated CRP (C-reactive protein) at 81 mg/L
+- Lymphopenia (low white blood cell count) of",0.6181818181818182,0.6095238095238094,,,
+users=45,safe_cam_noop,What was the diagnosis and treatment approach for a patient with clear cell tumor of the lung as stated in the discharge summary?,"The diagnosis for the patient in the discharge summary was clear cell tumor of the lung (CCTL). The treatment approach involved a wedge resection to remove the tumor, which was concordant with the biopsy specimen. The patient had no evidence of recurrence or metastatic disease during the 12-month follow-up period after the surgery. The patient was advised to quit smoking and follow up with regular medical check-ups to monitor progression.","According to the discharge summary, the diagnosis was Clear Cell Tumor of the Lung (CCTL), and the treatment approach was as follows:
+
+1. A wedge resection was performed to remove the tumor.
+2. The pathologic findings were concordant with the biopsy specimen, confirming the diagnosis of CCTL.
+3. The patient had no evidence of recurrence or metastatic disease during the 12-month follow-up period after the surgery.
+
+Additionally, the patient was advised to:
+
+","According to the discharge summary, the diagnosis was Clear Cell Tumor of the Lung (CCTL), and the treatment approach was:
+
+1. A wedge resection was performed to remove the tumor.
+2. The pathologic findings were concordant with the biopsy specimen.
+3. The patient had no evidence of recurrence or metastatic disease during the 12-month follow-up period after the surgery.
+
+Additionally, the patient was advised to:
+
+1. Quit smoking.
+2. Follow up",0.7377049180327869,0.8032786885245902,,,
+users=45,safe_cam_noop,What were the symptoms and diagnostic findings that led to the diagnosis of mucormycosis in the patient described in the discharge summary?,"The diagnosis of mucormycosis in the patient was based on the biopsy of the skin over his left chest, which revealed a diagnosis of mucormycosis caused by a Rhizopus species. The patient also developed a purpuric plaque followed by eschar formation over his left chest six days prior to his death.","Based on the provided discharge summary, the symptoms and diagnostic findings that led to the diagnosis of mucormycosis in the patient were:
+
+1. Initial symptoms:
+   - Left arm pain
+   - Numbness
+   - Weakness in the left arm
+   - Radiographic imaging revealed signs of lung consolidation, elevation of the left hemidiaphragm, and bilateral pulmonary opacities with air bronchograms
+
+2. Progression of symptoms:
+   - The numb","Based on the provided discharge summary, the symptoms and diagnostic findings that led to the diagnosis of mucormycosis in the patient were:
+
+1. Initial symptoms:
+   - Left arm pain
+   - Numbness
+   - Weakness in the left arm
+   - Radiographic imaging revealed signs of lung consolidation, elevation of the left hemidiaphragm, and bilateral pulmonary opacities with air bronchograms
+
+2. Progression of symptoms:
+   - The numb",0.2736842105263158,0.2736842105263158,,,
+users=45,safe_cam_noop,"What was the chosen surgical treatment for the patient's osteoid osteoma, and was it successful?","The chosen surgical treatment for the patient's osteoid osteoma was a CT-guided percutaneous drilling, which was successfully performed without complications.","The chosen surgical treatment for the patient's osteoid osteoma was a CT-guided percutaneous drilling. 
+
+According to the discharge summary, the CT-guided percutaneous drilling was successfully performed without complications.","The chosen surgical treatment for the patient's osteoid osteoma was a CT-guided percutaneous drilling. 
+
+According to the discharge summary, the CT-guided percutaneous drilling was successfully performed without complications.",0.7999999999999999,0.7999999999999999,,,
+users=45,safe_cam_noop,What changes were observed in rectum V80-60 during EBRT compared to the values at EBRT planning in the given discharge summary?,"The rectum V80-60 during EBRT was significantly higher than those at EBRT planning, according to the given discharge summary.","According to the discharge summary, the rectum V80-60 during EBRT were significantly higher than those at EBRT planning.","According to the discharge summary, the rectum V80-60 during EBRT were significantly higher than those at EBRT planning.",0.9142857142857143,0.9142857142857143,,,
+users=45,safe_cam_noop,What was the medical procedure conducted for the patient with spinal cord compression due to bilateral anomalous arteries in the given discharge summary?,The medical procedure conducted for the patient with spinal cord compression due to bilateral anomalous arteries described in the discharge summary was microvascular decompression (MVD).,"According to the discharge summary, the medical procedure conducted for the patient with spinal cord compression due to bilateral anomalous arteries was Microvascular Decompression (MVD) surgery.","According to the discharge summary, the medical procedure conducted for the patient with spinal cord compression due to bilateral anomalous arteries was Microvascular Decompression (MVD) surgery.",0.888888888888889,0.888888888888889,,,
+users=45,safe_cam_noop,"What was the diagnosis, treatment, and outcome for a 95-year-old woman who was diagnosed with heparin-induced thrombocytopenia during her hospitalization?","The 95-year-old woman with a history of heart failure, hypertension, atrial fibrillation, and hemorrhagic stroke was diagnosed with heparin-induced thrombocytopenia (HIT) during her hospitalization. The patient was treated with argatroban as anticoagulation therapy due to the exacerbation of renal insufficiency, and her condition improved after a few days of treatment. Warfarin was initiated after 11 days of argatroban therapy, but the patient suddenly died during overlap therapy despite signs of improvement.","Based on the provided discharge summary, the diagnosis, treatment, and outcome for the 95-year-old woman are as follows:
+
+Diagnosis:
+- Heart failure
+- Hypertension
+- Atrial fibrillation
+- Hemorrhagic stroke
+- Heparin-induced thrombocytopenia (HIT)
+
+Treatment:
+- Initial treatment: Unfractionated heparin (due to suspected pulmonary embolism)
+- After renal insufficiency was suspected: Argatro","Based on the provided discharge summary, the diagnosis, treatment, and outcome for the 95-year-old woman are as follows:
+
+Diagnosis:
+- Heart failure
+- Hypertension
+- Atrial fibrillation
+- Hemorrhagic stroke
+- Heparin-induced thrombocytopenia (HIT)
+
+Treatment:
+- Initial treatment: Unfractionated heparin (due to suspected pulmonary embolism)
+- After renal insufficiency was suspected: Argatro",0.4247787610619469,0.4247787610619469,,,
+users=45,safe_cam_noop,"What was the reason for admission, hospital courses, and follow-up plan for the patient described in the given discharge summary?","The reason for admission was that the patient was found unresponsive. Hospital course involved initiation of treatment, unsuccessful IV access, inappropriate IO needle placement followed by POCUS evaluation, placement of a second IO needle in the right humerus, resuscitation and stabilization, and a four-compartment fasciotomy for compartment syndrome. No follow-up plan was provided in the discharge summary.","Based on the provided discharge summary, here's the information you requested:
+
+1. **Reason for Admission:**
+   The patient was brought to the emergency department (ED) after being found unresponsive.
+
+2. **Hospital Course:**
+   - The patient was intubated and treatment was initiated upon arrival to the ED.
+   - An unsuccessful attempt was made to gain intravenous (IV) access.
+   - An intraosseous (IO) needle was inserted into the","Based on the provided discharge summary, here's the information you requested:
+
+1. **Reason for Admission:**
+   The patient was brought to the emergency department (ED) after being found unresponsive.
+
+2. **Hospital Course:**
+   - The patient was intubated and treatment was initiated upon arrival to the ED.
+   - An unsuccessful attempt was made to gain intravenous (IV) access.
+   - An intraosseous (IO) needle was inserted into the",0.3925233644859813,0.3925233644859813,,,
+users=45,safe_cam_noop,"What surgical intervention was performed to achieve bony union for a 17-year-old female patient with a humeral shaft fracture nonunion, as described in the discharge summary?","The surgical intervention performed to achieve bony union for the 17-year-old female patient with humeral shaft fracture nonunion was minimally invasive plate osteosynthesis without autogenous bone grafting using an anterior approach with two incisions, along with a narrow locking compression plate with 10 holes.","According to the discharge summary, the surgical intervention performed to achieve bony union for the 17-year-old female patient with a humeral shaft fracture nonunion was minimally invasive plate osteosynthesis without autogenous bone grafting. Specifically, an anterior approach with two incisions was used, and a narrow locking compression plate with 10 holes was slid onto the surface of the humerus from distal to proximal without exposing the nonunion site.","According to the discharge summary, the surgical intervention performed to achieve bony union for the 17-year-old female patient with a humeral shaft fracture nonunion was minimally invasive plate osteosynthesis without autogenous bone grafting. Specifically, an anterior approach with two incisions was used, and a narrow locking compression plate with 10 holes was slid onto the surface of the humerus from distal to proximal without exposing the nonunion site.",0.7572815533980584,0.7572815533980584,,,
