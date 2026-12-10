@@ -1,14 +1,18 @@
 LATEX = pdflatex
 .PHONY: all clean
-all: report.pdf
+all: report.pdf figures/system-overview.pdf
 
-report.pdf: main.tex appendix.tex references.bib figures/paired-cost.pdf IEEEtran.cls | build
+report.pdf: main.tex appendix.tex references.bib $(wildcard figures/*.tex figures/*.pdf figures/*.png) IEEEtran.cls | build
 	$(LATEX) -interaction=nonstopmode -halt-on-error -output-directory=build main.tex
 	cd build && BIBINPUTS=..: bibtex main
 	$(LATEX) -interaction=nonstopmode -halt-on-error -output-directory=build main.tex
 	$(LATEX) -interaction=nonstopmode -halt-on-error -output-directory=build main.tex
 	$(LATEX) -interaction=nonstopmode -halt-on-error -output-directory=build main.tex
 	cp build/main.pdf report.pdf
+
+figures/system-overview.pdf: figures/system-overview.tex figures/system-overview-standalone.tex | build
+	$(LATEX) -interaction=nonstopmode -halt-on-error -output-directory=build -jobname=system-overview figures/system-overview-standalone.tex
+	cp build/system-overview.pdf figures/system-overview.pdf
 
 build:
 	mkdir -p build

@@ -1,0 +1,43 @@
+% Editable vector diagram; included by main.tex at native two-column width.
+\begin{tikzpicture}[
+  x=1cm,y=1cm, font=\footnotesize,
+  flow/.style={-{Stealth[length=2mm]},thick,draw=black!75},
+  exposure/.style={dashed,draw=black!55,thick},
+  stage/.style={draw=black!65,rounded corners=2pt,fill=black!3,
+    text width=2.85cm,minimum height=1.48cm,align=center,inner sep=4pt},
+  port/.style={draw=black!55,rounded corners=2pt,fill=white,
+    text width=2.65cm,minimum height=.65cm,align=center,inner sep=3pt},
+  attack/.style={draw=black!50,rounded corners=2pt,fill=white,
+    text width=3.65cm,minimum height=.72cm,align=center,inner sep=3pt}
+]
+\node[port] (document) at (1.55,4.0) {Tenant + document};
+\node[port] (chat) at (12.15,4.0) {Tenant + chat request};
+\node[port] (answer) at (15.68,4.0) {Answer\\Disclosure check};
+\node[stage] (prefill) at (1.55,2.35) {\textbf{1. Prefill}\\Declared-field boundary\\Model keys and values};
+\node[stage] (compression) at (5.08,2.35) {\textbf{2. Compression}\\Safe-CAM\\Optional filtering\\of secret spans};
+\node[stage] (storage) at (8.62,2.35) {\textbf{3. Storage}\\KV-Cloak\\Stored cache blocks};
+\node[stage] (sharing) at (12.15,2.35) {\textbf{4. Sharing}\\Isolation / salting\\Selective sharing};
+\node[stage] (reuse) at (15.68,2.35) {\textbf{5. Reuse}\\Restore cached states\\Continue inference};
+\draw[flow] (document) -- (prefill);
+\draw[flow] (prefill) -- (compression);
+\draw[flow] (compression) -- (storage);
+\draw[flow] (storage) -- (sharing);
+\draw[flow] (chat) -- (sharing);
+\draw[flow] (sharing) -- (reuse);
+\draw[flow] (reuse) -- (answer);
+\node[font=\scriptsize,align=center] at (10.39,3.36) {Insert / look up\\eligible blocks};
+\node[attack] (borrow) at (2.0,.25) {\textbf{Borrow it}\\Compression / cross-model safety};
+\node[attack] (read) at (6.45,.25) {\textbf{Read it}\\Stored-tensor reconstruction};
+\node[attack] (time) at (10.9,.25) {\textbf{Time it}\\Reuse, latency, serving order};
+\node[attack] (poison) at (15.35,.25) {\textbf{Poison it}\\Independently cached chunks};
+\draw[exposure] (borrow.north) -- (2.0,1.12) -| (compression.south);
+\draw[exposure] (read.north) -- (6.45,1.0) -| (storage.south);
+\draw[exposure] (time.north) -- (10.9,1.12) -| (sharing.south);
+\draw[exposure] (poison.north) -- (reuse.south);
+\node[draw=black!45,dashed,rounded corners=2pt,text width=16.6cm,
+  align=center,inner sep=5pt,font=\scriptsize] at (8.62,-1.25)
+  {\textbf{Specialized evaluation harnesses:} scheduling and selective-sharing pools;
+   HijackKV with partial / full recomputation; cross-model reuse with VReparo / native fallback.\\
+   \textbf{Matched evaluation:} undefended attack controls + legitimate answers + latency, throughput, cache hits, and memory.
+   Timing-noise controls perturb response delay.};
+\end{tikzpicture}

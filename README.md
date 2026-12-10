@@ -39,6 +39,8 @@ From this paper repository:
 make
 ```
 
+The system overview diagram is editable TikZ in `figures/system-overview.tex`, included directly by `main.tex`. `make` also builds a standalone vector copy at `figures/system-overview.pdf` using `figures/system-overview-standalone.tex`.
+
 The committed figures and CSVs make the paper compile independently of the experiments. To refresh evidence, point the extractor at a checkout of the course repository:
 
 ```sh
