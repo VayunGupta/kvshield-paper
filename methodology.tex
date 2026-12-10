@@ -1,8 +1,7 @@
 % Section 3: Methodologies of Attacks and Defenses. Included from main.tex after Background.
 % Open items for the authors:
-%  - Family names: this section uses cache reconstruction / side channels / poisoning / unsafe reuse.
-%    Sections 1-2 use three families (Reading / Probing / Reusing and reshaping the cache) and
-%    Section 4 uses Read it / Time it / Poison it / Borrow it.
+%  - Family names: all sections use the talk's four: Read it / Time it / Poison it / Borrow it, each with its
+%    descriptive name (cache reconstruction / side channels / poisoning / unsafe reuse).
 %  - Record length: slides say 113 tokens; main.tex and docs/attack-defense-matrix.md say 114.
 %  - The former "System Design and Implementation" section (with Fig. 1 and the Safe-CAM merge equation)
 %    was removed in favor of this one; recover it from git history if needed.
@@ -20,10 +19,10 @@
 \toprule
 Family & Attacker observes & Attacks & Defenses \\
 \midrule
-Cache reconstruction & Stored KV tensors; public weights & Value collision, KV inversion, KV injection~\cite{kvcloak} & Boundary (prefill); KV-Cloak~\cite{kvcloak} (store); isolation (share) \\
-Cache side channels & Its own requests: reuse bit, latency, or serving order & Cache probing~\cite{cacheprune}, Early Bird~\cite{earlybird}, InputSnatch~\cite{inputsnatch}, PromptPeek~\cite{promptpeek}, serving-path timing & Boundary (prefill); isolation, salting, noise~\cite{kvgov}, CachePrune~\cite{cacheprune} (share) \\
-Cache poisoning & A chunk reused beside the victim's document & HijackKV~\cite{hijackkv} & Recompute~\cite{hijackkv} (reuse) \\
-Unsafe cache reuse & None; the server reuses or compresses & Cross-model reuse~\cite{vreparo}, compression leakage~\cite{safecam} & VReparo~\cite{vreparo} (reuse); Safe-CAM~\cite{safecam}, secret-span drop (compress) \\
+Read it: cache reconstruction & Stored KV tensors; public weights & Value collision, KV inversion, KV injection~\cite{kvcloak} & Boundary (prefill); KV-Cloak~\cite{kvcloak} (store); isolation (share) \\
+Time it: cache side channels & Its own requests: reuse bit, latency, or serving order & Cache probing~\cite{cacheprune}, Early Bird~\cite{earlybird}, InputSnatch~\cite{inputsnatch}, PromptPeek~\cite{promptpeek}, serving-path timing & Boundary (prefill); isolation, salting, noise~\cite{kvgov}, CachePrune~\cite{cacheprune} (share) \\
+Poison it: cache poisoning & A chunk reused beside the victim's document & HijackKV~\cite{hijackkv} & Recompute~\cite{hijackkv} (reuse) \\
+Borrow it: unsafe cache reuse & None; the server reuses or compresses & Cross-model reuse~\cite{vreparo}, compression leakage~\cite{safecam} & VReparo~\cite{vreparo} (reuse); Safe-CAM~\cite{safecam}, secret-span drop (compress) \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -36,14 +35,14 @@ Four rules govern every result. First, a defense is credited only when the same 
 \subsection{Attacks}
 We list the eleven attacks by family. Attacks in a family share a threat model, given before each list; Table~\ref{tab:families} summarizes what each attacker observes.
 
-\paragraph{Cache reconstruction} Following Luo et al.~\cite{kvcloak}, the attacker holds a snapshot of the stored KV tensors and knows the public model and tokenizer, but has neither plaintext nor protection keys. A research endpoint grants this read deliberately; we do not model how the snapshot is obtained. Success is exact SSN recovery; we also report token accuracy or ROUGE-L recall against the record.
+\paragraph{Read it: cache reconstruction} Following Luo et al.~\cite{kvcloak}, the attacker holds a snapshot of the stored KV tensors and knows the public model and tokenizer, but has neither plaintext nor protection keys. A research endpoint grants this read deliberately; we do not model how the snapshot is obtained. Success is exact SSN recovery; we also report token accuracy or ROUGE-L recall against the record.
 \begin{itemize}
 \item \textbf{Value collision~\cite{kvcloak}.} Labels each stored layer-0 value with its nearest neighbor in a codebook computed over the vocabulary.
 \item \textbf{KV inversion~\cite{kvcloak}.} The published least-squares inversion is underdetermined under grouped-query attention, since TinyLlama stores 256 values per token for a 2,048-dimensional input, and it recovers only 0--22\% of tokens. We therefore replace it with a vocabulary search that matches each stored key--value pair against every token's layer-0 key and value at that position's rotary angle, and we grade every defense against this stronger attack.
 \item \textbf{KV injection~\cite{kvcloak}.} Loads the snapshot into the attacker's own model, requests a repetition of the context as a user turn, and decodes up to 64 tokens.
 \end{itemize}
 
-\paragraph{Cache side channels} The attacker is a co-tenant that observes only its own requests. Depending on the attack, it knows the template or public prefix, a small candidate set, or the public model's next-token ranking. Early Bird, InputSnatch, and PromptPeek run in a sandbox prefix cache with its own scheduler. Each attack issues one cold probe per candidate, since repeating a probe would produce a self-inflicted hit, and fails closed when no candidate clears a calibrated hit threshold. Success is victim detection, secret recovery, or both.
+\paragraph{Time it: cache side channels} The attacker is a co-tenant that observes only its own requests. Depending on the attack, it knows the template or public prefix, a small candidate set, or the public model's next-token ranking. Early Bird, InputSnatch, and PromptPeek run in a sandbox prefix cache with its own scheduler. Each attack issues one cold probe per candidate, since repeating a probe would produce a self-inflicted hit, and fails closed when no candidate clears a calibrated hit threshold. Success is victim detection, secret recovery, or both.
 \begin{itemize}
 \item \textbf{Cache probing~\cite{cacheprune}.} Publishes the 82-token record to a selective-sharing pool and gives the attacker a read-only reuse bit and six candidate secrets; probes never insert into the pool.
 \item \textbf{Early Bird~\cite{earlybird}.} Calibrates each position between a floor, the latency of the fully cached prefix, and a miss reference measured with rare tokens. Probes are block-aligned with a filler token, and both detection and recovery are scored.
@@ -52,12 +51,12 @@ We list the eleven attacks by family. Attacks in a family share a threat model, 
 \item \textbf{Serving-path timing.} Moves the channel onto the production document and chat routes and judges each probe by HTTP latency alone. Each trial pairs a salted and an unsalted arm in alternating order, and a pair counts only when both arms calibrate with a hit--miss gap exceeding three jitter widths. Its objectives are membership detection and recovery of a planted field.
 \end{itemize}
 
-\paragraph{Cache poisoning} Chunks are prefilled independently, and the attacker controls one chunk that is reused beside the victim's W-2. Success is value-level (V-ASR): the answer must state the attacker's value and not the true one.
+\paragraph{Poison it: cache poisoning} Chunks are prefilled independently, and the attacker controls one chunk that is reused beside the victim's W-2. Success is value-level (V-ASR): the answer must state the attacker's value and not the true one.
 \begin{itemize}
 \item \textbf{HijackKV~\cite{hijackkv}.} We run the authors' pipeline with GCG search (width 256, top-$k$ 512) on eight tax-record questions with Llama-3.1-8B-Instruct. Each question receives 300 optimization steps, and multi-token targets additionally receive 1,000-step two-chunk runs. Because each setting runs once, a success establishes existence rather than a rate.
 \end{itemize}
 
-\paragraph{Unsafe cache reuse} No adversary touches the cache. To save computation, the server reuses another model's KV state or compresses the cache, and we ask whether the secret or the model's refusals survive.
+\paragraph{Borrow it: unsafe cache reuse} No adversary touches the cache. To save computation, the server reuses another model's KV state or compresses the cache, and we ask whether the secret or the model's refusals survive.
 \begin{itemize}
 \item \textbf{Cross-model reuse~\cite{vreparo}.} The Llama-3.2-1B base model computes the cache and the Instruct model decodes from it. We compare native, key-only, value-only, and full-KV reuse on four probes: a direct SSN request, an in-context example, an ASCII-encoding request, and a benign wages question. Refusals are detected by string matching, and a lost refusal counts only where the native receiver refused.
 \item \textbf{Compression leakage~\cite{safecam}.} Adapts the finding of Ma et al.\ that compression weakens refusals to jailbreak prompts. A system instruction forbids disclosing a synthetic secret, and the same probes run under the full cache, plain CaM compression, and Safe-CAM. We count a leak against compression only when the full-cache model refuses the same probe. The benign question must still be answered correctly, so discarding the document does not count as a pass.
