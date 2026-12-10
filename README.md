@@ -1,6 +1,6 @@
 # KV-Doom STALA full-paper draft
 
-The manuscript is **“KV-Doom: Testing Security Boundaries and Defense Trade-Offs in LLM KV Caches.”** It analyzes saved repository evidence through 10 December 2026, including the Modal clinical and LongBench runs. No model experiments were rerun to write it.
+The manuscript is **“KV-Doom: Testing Security Boundaries and Defense Trade-Offs in LLM KV Caches.”** It analyzes saved repository evidence through 10 December 2026, including the Modal clinical runs and matched 75%-retention LongBench pool comparison. No model experiments were rerun to write it.
 
 - `report.pdf`: locally compiled anonymous draft, main text within eight pages, followed by references and appendices. This generated file is ignored by Git; use Overleaf’s compiled PDF or run `make` for the current version.
 - `main.tex`, `security-results.tex`, `appendix.tex`, `references.bib`: editable manuscript, consolidated security evidence, secondary measurements, and primary-source references.
@@ -9,7 +9,6 @@ The manuscript is **“KV-Doom: Testing Security Boundaries and Defense Trade-Of
 - `generated/profiles.csv`: raw-derived L4/T4 profile summaries and paired cost changes.
 - `generated/validation-checks.csv`: the 71 individual validation expectations.
 - `evidence-manifest.json`: SHA-256 inventory of measurement and implementation sources, including underlying raw artifacts and derived files. Entries are not independent experiments.
-- `PREPARATION_NOTES.md`: claims audit, missing evidence, and submission preparation.
 
 The framing is an empirical testbed and defense evaluation, including negative results. Published attacks and defense algorithms are attributed; the paper does not claim to have invented them. It distinguishes the implemented Safe-CAM adapter from the published benchmark and the optional secret-span filter from compression.
 

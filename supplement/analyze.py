@@ -23,7 +23,7 @@ def csv_write(name, rows):
     if not rows:
         return
     with (HERE / name).open('w', newline='') as h:
-        w = csv.DictWriter(h, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+        w = csv.DictWriter(h, fieldnames=list(rows[0]), lineterminator='\n'); w.writeheader(); w.writerows(rows)
 
 def load(name):
     return json.loads((HERE / 'data' / f'{name}.json').read_text())
