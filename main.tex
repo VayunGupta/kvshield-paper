@@ -351,7 +351,7 @@ The separate budget-320 configuration with secret-span filtering preserves all t
 
 Auxiliary T4 experiments preserve the cost ordering, with magnitudes that vary by model. KV-Cloak increases TTFT by 242\%, 96\%, and 176\% on TinyLlama, Llama-3.2-1B, and Llama-3.2-3B, respectively. Safe-CAM with filtering at budget 320 incurs increases of 1,335\%, 268\%, and 405\% on these models. Isolation and the confidentiality boundary remain within approximately 11\% TTFT on the Llama pair. These measurements are not directly comparable with the clinical L4 results because the workloads, hardware, and compression settings differ.
 
-Combining defenses can consume much of the benefit of shared caching. The magnitude remains specific to these adapters and workloads; sequential execution, few repetitions, and the missing 8B serving profile limit any inference about production capacity.
+These checks extend the evidence beyond the tax-record fixture. On both the clinical calibration set and the short LongBench subset, compression reduces answer utility; the auxiliary 1B and 3B measurements also retain the observed ordering of defense costs. However, overhead magnitudes vary by model, and the matched LongBench pool comparison shows that cache capacity can dominate apparent cost. The 8B poisoning experiment extends security coverage, not serving-performance evidence. These results support recurring qualitative trade-offs within the tested settings, rather than invariance to model size or workload. Sequential execution, few repetitions, and the missing 8B serving profile limit conclusions about production capacity.
 
 \section{Deployment Implications}
 \label{sec:assurance}
@@ -386,7 +386,13 @@ The budget-64 tax-record combination loses legitimate answers; the usable budget
 \section{Conclusion}
 \sys{} brings KV-cache attacks, defenses, utility checks, and serving measurements into one testbed. The results tie protection to the boundary a defense enforces: isolation stops the tested cross-tenant reuse signals, while obfuscation leaves timing leakage intact. Compression has a different cost: no tested Safe-CAM retention below 100\% passes the clinical calibration utility rule. Combining the four serving defenses increases TTFT by about 600\% (roughly 7$\times$ baseline) on that workload and forfeits cross-tenant reuse, even when mean answer F1 remains close to baseline. Value correction and recomputation repair some reuse failures, but their effectiveness is conditional.
 
-Defense evaluation must therefore pair attack resistance with legitimate-answer checks and cost measurements under the same configuration. Next steps are to test a usable combined stack against the complete attack suite, broaden workloads and adaptive adversaries, and measure larger models under concurrent serving.
+Defense evaluation must therefore pair attack resistance with legitimate-answer checks and cost measurements under the same configuration. Next steps are to test a usable combination against the complete attack suite and extend evaluation to larger models, workloads, and concurrent serving. We will release \sys{} as open-source software with evaluation configurations and analysis scripts, and provide the repository link by publication.
+
+\section*{Ethics Considerations}
+Experiments used dedicated testbed instances, synthetic identifiers, and public-source workloads. Clinical notes are model-generated derivatives of public case reports. Cache snapshots and reuse oracles were explicitly exposed for research; no production service or nonconsenting user was targeted. The analysis supplement excludes credentials, local account paths, and raw tensors.
+
+\section*{Generative AI Disclosure}
+OpenAI Codex (GPT-6 family) assisted with Sections II--VI, figure and table preparation, and analysis scripts. Claude Sonnet 5.5 assisted with result summaries and the answer-pair audit in Section~\ref{sec:pa-utility}. Earlier drafting also used generative AI; exact historical tool versions were not retained. The authors are responsible for the manuscript's accuracy.
 
 \label{mainend}
 \bibliographystyle{IEEEtran}

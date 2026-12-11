@@ -1,0 +1,10 @@
+{
+  "source": "results/final/defense-profile-l4/defense-profile-20261207.json",
+  "source_sha256": "abdaa1bec4f2c7722c28ac1b7c21f045260013bb12cfd801187d67f10926526a",
+  "users": 4,
+  "reuse_rate": 0.5,
+  "target_tokens": 256,
+  "repetitions": 3,
+  "latency_ratio": "within-repetition defended latency / no-defense latency; 1x is baseline",
+  "memory_units": "decimal MB and GB"
+}

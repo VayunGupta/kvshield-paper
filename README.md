@@ -41,6 +41,14 @@ make
 
 The system overview diagram is editable TikZ in `figures/system-overview.tex`, included directly by `main.tex`. `make` also builds a standalone vector copy at `figures/system-overview.pdf` using `figures/system-overview-standalone.tex`.
 
+Appendix latency and memory figures are editable through `build_serving_figures.py`; the latency figure uses baseline multipliers on log-scaled axes. To regenerate them from committed measurements, run:
+
+```sh
+python3 build_serving_figures.py
+```
+
+Matplotlib is required. To refresh the 33 saved arm/repetition records from the course checkout, add `--results-root ..`. The generated CSV and source-hash JSON are committed, so figure reproduction does not require the course repository or model execution.
+
 The committed figures and CSVs make the paper compile independently of the experiments. To refresh evidence, point the extractor at a checkout of the course repository:
 
 ```sh

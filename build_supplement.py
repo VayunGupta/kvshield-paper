@@ -53,11 +53,21 @@ def main():
     target = out / 'data/review-sample-claude.csv'
     shutil.copyfile(source, target)
     manifest.append({'file': str(target.relative_to(out)), 'sha256': hashlib.sha256(target.read_bytes()).hexdigest()})
+    # Include the paper's standalone figure recipe and its saved inputs.
+    figure_files = ('build_serving_figures.py', 'generated/tax-serving-figures.csv',
+                    'generated/tax-serving-figures.json', 'figures/pa-latency-multipliers.pdf',
+                    'figures/pa-memory.pdf')
+    for rel in figure_files:
+        source = HERE / rel
+        target = out / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+        manifest.append({'file': rel, 'sha256': hashlib.sha256(target.read_bytes()).hexdigest()})
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     archive = HERE / 'kvdoom-analysis-supplement.zip'
     with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as z:
         for path in sorted(out.rglob('*')):
-            if path.is_file() and '__pycache__' not in path.parts:
+            if path.is_file() and not {'__pycache__', 'build'} & set(path.relative_to(out).parts):
                 data = path.read_bytes()
                 for marker in (b'Vayun', b'vayun', b'/Users/', b'/home/', b'/private/', b'Columbia', b'git@github.com'):
                     if marker in data:

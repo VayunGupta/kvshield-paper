@@ -52,5 +52,25 @@
   {
     "file": "data/review-sample-claude.csv",
     "sha256": "847a46cc1ba03c8ac7ec86e25cc084e6d81ba0dcd07ac1a9c70fd047ead5ab2d"
+  },
+  {
+    "file": "build_serving_figures.py",
+    "sha256": "403af2044b5906283afd93b8d7b67e23ebde460e9d20df5614e0087e04bb46ff"
+  },
+  {
+    "file": "generated/tax-serving-figures.csv",
+    "sha256": "fc3a1722dca4afd86049ab74201010a9112b571d51aedf317b4b291d20824d0c"
+  },
+  {
+    "file": "generated/tax-serving-figures.json",
+    "sha256": "e5cf177ec8f3620f2656c02528a17e95468e9c0701d23b4f662704dfd55a584f"
+  },
+  {
+    "file": "figures/pa-latency-multipliers.pdf",
+    "sha256": "2e385cc0ecf92fe30feb9e694cd003ae984f57a59ec7732f56021dac578a63dc"
+  },
+  {
+    "file": "figures/pa-memory.pdf",
+    "sha256": "1e396ea2c160c320d3987273871730ec0b6e2c1f06fbc4b5e3a701783dc8d00a"
   }
 ]
