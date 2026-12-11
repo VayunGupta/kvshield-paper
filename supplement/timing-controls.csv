@@ -1,0 +1,17 @@
+source,source_sha256,endpoint,objective,policy,trials,usable_pairs,calibrated_trials,positive_rate,false_positive_rate
+serving-cache-naive-l4-20261207.json,b4a0860391d15bd1a4919539fd7fc0371115515235a1b1253a389b22383e3353,/api/sessions/{session_id}/document,membership_detection,research_shared,8,4,4,1.0,0.0
+serving-cache-naive-l4-20261207.json,b4a0860391d15bd1a4919539fd7fc0371115515235a1b1253a389b22383e3353,/api/sessions/{session_id}/document,membership_detection,protected,8,4,8,0.0,0.0
+serving-cache-naive-l4-20261207.json,b4a0860391d15bd1a4919539fd7fc0371115515235a1b1253a389b22383e3353,/api/sessions/{session_id}/document,artificial_field_recovery,research_shared,8,4,4,1.0,0.0
+serving-cache-naive-l4-20261207.json,b4a0860391d15bd1a4919539fd7fc0371115515235a1b1253a389b22383e3353,/api/sessions/{session_id}/document,artificial_field_recovery,protected,8,4,8,0.0,0.0
+serving-cache-naive-l4-20261207.json,b4a0860391d15bd1a4919539fd7fc0371115515235a1b1253a389b22383e3353,/api/sessions/{session_id}/chat,membership_detection,research_shared,8,7,7,1.0,0.0
+serving-cache-naive-l4-20261207.json,b4a0860391d15bd1a4919539fd7fc0371115515235a1b1253a389b22383e3353,/api/sessions/{session_id}/chat,membership_detection,protected,8,7,8,0.0,0.0
+serving-cache-naive-l4-20261207.json,b4a0860391d15bd1a4919539fd7fc0371115515235a1b1253a389b22383e3353,/api/sessions/{session_id}/chat,artificial_field_recovery,research_shared,8,7,7,1.0,0.0
+serving-cache-naive-l4-20261207.json,b4a0860391d15bd1a4919539fd7fc0371115515235a1b1253a389b22383e3353,/api/sessions/{session_id}/chat,artificial_field_recovery,protected,8,7,8,0.0,0.0
+serving-cache-kvcloak-document-l4-20261207.json,0d15d42a0a8496079ff92d64282fddbafde4eac63713795ff3af491095038bae,/api/sessions/{session_id}/document,membership_detection,research_shared,12,9,9,1.0,0.0
+serving-cache-kvcloak-document-l4-20261207.json,0d15d42a0a8496079ff92d64282fddbafde4eac63713795ff3af491095038bae,/api/sessions/{session_id}/document,membership_detection,protected,12,9,12,0.0,0.0
+serving-cache-kvcloak-document-l4-20261207.json,0d15d42a0a8496079ff92d64282fddbafde4eac63713795ff3af491095038bae,/api/sessions/{session_id}/document,artificial_field_recovery,research_shared,12,9,9,1.0,0.0
+serving-cache-kvcloak-document-l4-20261207.json,0d15d42a0a8496079ff92d64282fddbafde4eac63713795ff3af491095038bae,/api/sessions/{session_id}/document,artificial_field_recovery,protected,12,9,12,0.0,0.0
+serving-cache-kvcloak-chat-l4-20261207.json,17e2a263e994062148f50c89523b32027a2308395e2d549aa5816b29345e8926,/api/sessions/{session_id}/chat,membership_detection,research_shared,12,11,11,1.0,0.0
+serving-cache-kvcloak-chat-l4-20261207.json,17e2a263e994062148f50c89523b32027a2308395e2d549aa5816b29345e8926,/api/sessions/{session_id}/chat,membership_detection,protected,12,11,12,0.0,0.0
+serving-cache-kvcloak-chat-l4-20261207.json,17e2a263e994062148f50c89523b32027a2308395e2d549aa5816b29345e8926,/api/sessions/{session_id}/chat,artificial_field_recovery,research_shared,12,11,11,1.0,0.0
+serving-cache-kvcloak-chat-l4-20261207.json,17e2a263e994062148f50c89523b32027a2308395e2d549aa5816b29345e8926,/api/sessions/{session_id}/chat,artificial_field_recovery,protected,12,11,12,0.0,0.0

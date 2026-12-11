@@ -1,6 +1,6 @@
 # KV-Doom STALA full-paper draft
 
-The manuscript is **“KV-Doom: Testing Security Boundaries and Defense Trade-Offs in LLM KV Caches.”** It analyzes saved repository evidence through 10 December 2026, including the Modal clinical runs and matched 75%-retention LongBench pool comparison. No model experiments were rerun to write it.
+The manuscript is **“KV-Doom: Evaluating Security, Utility, and Performance Trade-Offs in LLM KV Caches.”** It analyzes saved repository evidence through 10 December 2026, including the Modal clinical runs and matched 75%-retention LongBench pool comparison. No model experiments were rerun to write it.
 
 - `report.pdf`: locally compiled anonymous draft, main text within eight pages, followed by references and appendices. This generated file is ignored by Git; use Overleaf’s compiled PDF or run `make` for the current version.
 - `main.tex`, `security-results.tex`, `appendix.tex`, `references.bib`: editable manuscript, consolidated security evidence, reproducibility appendix, and primary-source references.
@@ -42,6 +42,8 @@ make
 ```
 
 The system overview diagram is editable TikZ in `figures/system-overview.tex`, included directly by `main.tex`. `make` also builds a standalone vector copy at `figures/system-overview.pdf` using `figures/system-overview-standalone.tex`.
+
+The two main-text clinical figures are regenerated with `python3 build_clinical_figures.py` from the saved supplement CSV and calibration records.
 
 Archived supporting latency and memory figures are editable through `build_serving_figures.py`; the latency figure uses baseline multipliers on log-scaled axes. These figures remain in the repository and offline supplement but are not included in the manuscript. To regenerate them from committed measurements, run:
 

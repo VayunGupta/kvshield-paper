@@ -54,6 +54,18 @@
     "sha256": "847a46cc1ba03c8ac7ec86e25cc084e6d81ba0dcd07ac1a9c70fd047ead5ab2d"
   },
   {
+    "file": "build_clinical_figures.py",
+    "sha256": "16e2cefb9b91f7cd6d5e8dda45ac948b17f35cf0b95c20fe0fbe87e2cc56a0ca"
+  },
+  {
+    "file": "figures/clinical-overhead.pdf",
+    "sha256": "b93952e272500da3e86f6969f93368eb6db6fb7c41c3a989a542ae6a56d51364"
+  },
+  {
+    "file": "figures/clinical-calibration.pdf",
+    "sha256": "f37784dc55a777c7de8a28d326c894326896718033ff3b5e6c1104f8abbba157"
+  },
+  {
     "file": "build_serving_figures.py",
     "sha256": "403af2044b5906283afd93b8d7b67e23ebde460e9d20df5614e0087e04bb46ff"
   },
@@ -72,5 +84,9 @@
   {
     "file": "figures/pa-memory.pdf",
     "sha256": "1e396ea2c160c320d3987273871730ec0b6e2c1f06fbc4b5e3a701783dc8d00a"
+  },
+  {
+    "file": "timing-controls.csv",
+    "sha256": "47429c07d331e2407bfffb9d4a3bc0163c432f1af4fe2d977df16d2fbb7a2a35"
   }
 ]

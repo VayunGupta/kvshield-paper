@@ -8,6 +8,8 @@ The archived supporting latency plot reports **latency ratios on a logarithmic a
 
 KV-Doom will be released as open-source software with configurations and analysis scripts, and a repository link will be provided by publication. That planned release is distinct from this offline supplement; third-party components and datasets retain their own licensing conditions.
 
+The two main-text clinical figures can be regenerated with `python3 build_clinical_figures.py` (Matplotlib required), after `analyze.py`. They use `clinical-performance.csv` and `data/select.json`; performance whiskers show min–max across three repetitions. `timing-controls.csv` preserves per-endpoint calibrated comparison summaries and source hashes. False-positive rates are zero in these comparisons; failed calibrations are excluded from usable pairs.
+
 ## Evidence and configuration
 
 - `data/calibration.json`, `select.json`: 15 calibration notes, rule fixed before the experiment: F1 retention at least 0.90 and regression at most 0.10. No compressed setting passes. These are operational tolerances, not clinically validated safety thresholds.

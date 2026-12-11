@@ -3,6 +3,7 @@
 Run from this repository: python3 build_supplement.py --results-root /path/to/project-KV-Shield
 """
 import argparse
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -54,7 +55,8 @@ def main():
     shutil.copyfile(source, target)
     manifest.append({'file': str(target.relative_to(out)), 'sha256': hashlib.sha256(target.read_bytes()).hexdigest()})
     # Include the paper's standalone figure recipe and its saved inputs.
-    figure_files = ('build_serving_figures.py', 'generated/tax-serving-figures.csv',
+    figure_files = ('build_clinical_figures.py', 'figures/clinical-overhead.pdf',
+                    'figures/clinical-calibration.pdf', 'build_serving_figures.py', 'generated/tax-serving-figures.csv',
                     'generated/tax-serving-figures.json', 'figures/pa-latency-multipliers.pdf',
                     'figures/pa-memory.pdf')
     for rel in figure_files:
@@ -63,6 +65,26 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
         manifest.append({'file': rel, 'sha256': hashlib.sha256(target.read_bytes()).hexdigest()})
+    # Summarize existing calibrated timing controls without exposing raw traces.
+    timing_rows = []
+    for name in ('serving-cache-naive-l4-20261207.json',
+                 'serving-cache-kvcloak-document-l4-20261207.json',
+                 'serving-cache-kvcloak-chat-l4-20261207.json'):
+        source = root / 'results/final/serving-l4' / name
+        digest = hashlib.sha256(source.read_bytes()).hexdigest()
+        for route in json.loads(source.read_text())['routes']:
+            for comparison in route['comparisons']:
+                for policy, summary in comparison['summary'].items():
+                    timing_rows.append({'source': name, 'source_sha256': digest,
+                                        'endpoint': route['route'], 'objective': comparison['objective'],
+                                        'policy': policy, **summary})
+    target = out / 'timing-controls.csv'
+    with target.open('w', newline='') as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(timing_rows[0]), lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(timing_rows)
+    manifest.append({'file': 'timing-controls.csv',
+                     'sha256': hashlib.sha256(target.read_bytes()).hexdigest()})
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     archive = HERE / 'kvdoom-analysis-supplement.zip'
     with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as z:
