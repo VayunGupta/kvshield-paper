@@ -265,7 +265,7 @@ We evaluate Safe-CAM at retention rates of 25\%, 50\%, 75\%, and 100\%, subject 
 
 \begin{table}[t]
 \centering
-\caption{Safe-CAM retention sweep on the 15 calibration notes, against the undefended model. The rule requires F1 retention $\ge 0.90$ and regression $\le 0.10$; only 100\% (no compression) passes.}
+\caption{Safe-CAM retention sweep on the 15 calibration notes, against the undefended model. The rule requires F1 retention $\ge 0.90$ and regression $\le 0.10$. Only nominal 100\% retention passes both criteria.}
 \label{tab:pa-retention}
 \small
 \begin{tabular}{@{}lrrc@{}}
@@ -315,7 +315,7 @@ The experiments support four principles for evaluating cache defenses.
 Storage obfuscation, tenant isolation, value correction, and recomputation address different properties. KV-Cloak prevents the tested tensor recoveries but leaves serving-path timing visible; isolation blocks access rather than protecting exposed tensors. Complementary mechanisms require separate positive controls before a combined protection claim is justified.
 
 \paragraph{Use implementation controls}
-The Safe-CAM no-op path alone adds 299\% TTFT at 50\% document reuse, while KV-Cloak adds 29\%. Matched controls are therefore essential for separating the cost of integration from the protection operation, without assuming an additive breakdown. Memory and reuse also matter: isolation reaches the clinical pool capacity, and the LongBench rerun shows that storage precision and pool capacity can dominate apparent overhead.
+At 50\% document reuse, the Safe-CAM and KV-Cloak no-op paths alone increase TTFT by 299\% and 29\%, respectively. Matched controls are therefore essential for separating the cost of integration from the protection operation, without assuming an additive breakdown. Memory and reuse also matter: isolation reaches the clinical pool capacity, and the LongBench rerun shows that storage precision and pool capacity can dominate apparent overhead.
 
 At the same clinical reuse level, disabling prefix-cache reuse adds only 18\% TTFT and loses 4\% throughput. A service with similarly modest reuse benefits should compare this option directly with protected sharing. It removes cross-request reuse, but does not establish confidentiality of per-request cached states or address every reuse or storage threat.
 
