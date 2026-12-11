@@ -19,7 +19,7 @@ Serving-path timing & TL & Tenant salting, naive storage & Document 4/4; chat 7/
 Serving-path timing & TL & Tenant salting, KV-Cloak storage & Document 9/9; chat 11/11 calibrated pairs succeed & \textbf{Protection:} 0/9 document; 0/11 chat. Valid pairs: 9/12 and 11/12 attempts.\\
 HijackKV answer corruption & 8B & Full recomputation & 1/8 questions hijacked & \textbf{Conditional:} 0/1 successful hijack persists; partial repair inconsistent.\\
 Cross-model refusal loss & 1B & VReparo (value-only / full KV) & 2/2 native refusals lost under each reuse mode & \textbf{Mixed:} value-only: 2/2 restored; full KV: 0/2. Benign answer retained.\\
-Compression disclosure & TL & Conventional merging; Safe-CAM & Full cache leaks on 1/3 probes & \textbf{Protection:} 0/3 leaks under each method; no compression-induced failure established.\\
+Compression disclosure & TL & Conventional merging; Safe-CAM & Full cache leaks on 1/3 probes & \textbf{Inconclusive for compression-induced leakage:} 0/3 disclosures under either method; no compression-induced failure established.\\
 \midrule
 \multicolumn{5}{@{}l}{\textit{B. Llama-3.2-3B-Instruct security preset; one run per mechanism and configuration}}\\
 Collision; inversion & 3B & Security preset & 1/1 succeeds, each & \textbf{Protection:} 0/1 each; snapshot access denied.\\
