@@ -10,6 +10,8 @@ The manuscript is **“KV-Doom: Testing Security Boundaries and Defense Trade-Of
 - `generated/validation-checks.csv`: the 71 individual validation expectations.
 - `evidence-manifest.json`: SHA-256 inventory of measurement and implementation sources, including underlying raw artifacts and derived files. Entries are not independent experiments.
 
+The main text prioritizes security outcomes, clinical serving and utility results, and the matched LongBench check. Appendix A retains detailed tax-record costs, memory and length measurements, budget sweeps, composition results, and auxiliary T4 comparisons; Appendix B contains execution settings and the full answer-audit account.
+
 The framing is an empirical testbed and defense evaluation, including negative results. Published attacks and defense algorithms are attributed; the paper does not claim to have invented them. It distinguishes the implemented Safe-CAM adapter from the published benchmark and the optional secret-span filter from compression.
 
 ## GitHub and Overleaf synchronization

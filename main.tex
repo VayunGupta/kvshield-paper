@@ -119,7 +119,6 @@ Borrow it: Unsafe cache reuse
 \end{tabular}
 \end{table*}
 
-
 \subsection{Read it: Cache Reconstruction}
 \label{sec:design-read}
 
@@ -167,7 +166,7 @@ The security workload is a synthetic taxpayer record with a confidential SSN. Qu
 We sample 60 question-answering records from the Asclepius synthetic clinical dataset~\cite{asclepius}, whose notes and instruction-answer pairs were generated with GPT-3.5-turbo-0314 from public case reports. Notes average approximately 275 words. With seed 11, we select ASCII notes of 180--400 words and answers of 10--80 words, then inject synthetic SSNs and medical record numbers in three locations and three formats. Each has a question and reference answer that contain no declared secret. Before evaluation, we split the notes into 15 calibration and 45 held-out examples. All clinical serving experiments use Llama-3.2-3B-Instruct in bfloat16 on a single NVIDIA L4 GPU. We simulate eight tenants at document reuse fractions of 0, 0.5, and 1, with three repetitions and a 96-token generation limit. Answer utility is measured on the held-out notes in a single pass.
 
 \paragraph{Tax-record serving workload}
-Complementary serving measurements use TinyLlama-1.1B-Chat in float32 on a single NVIDIA L4 GPU, with four synthetic users, approximately 266-token records, a reuse fraction of 0.5, and three chat turns per user. The primary comparison uses three repetitions and a 16-token generation limit; separate budget sweeps use 24--32 tokens and two or three repetitions. Appendix~\ref{app:measurements} reports the secondary tax-record plots and budget sweep.
+Complementary serving runs use TinyLlama-1.1B-Chat in float32 on an L4. Output limits and cache budgets are matched within each comparison; detailed settings and secondary measurements appear in Appendix~\ref{app:measurements}.
 
 \paragraph{Configurations and scope}
 The \emph{combined serving configuration} enables four components: KV-Cloak, tenant isolation through salting, Safe-CAM, and the declared-field confidentiality boundary. Clinical arms use nominal 75\% retention; tax-record arms use the stated fixed budget. Secret-span filtering is enabled only where explicitly labeled. Selective-sharing pools, VReparo, cross-model fallback, and poisoning recomputation belong to specialized harnesses, not this serving combination. Leave-one-out arms disable only the named component.
@@ -203,7 +202,6 @@ Four of eight executed mechanisms succeed undefended, and the preset prevents th
 
 Table~\ref{tab:pa-clin} summarizes the clinical workload at a document reuse fraction of 0.5. Without defenses, median ingest latency is 432~ms, chat TTFT is 488~ms, and throughput is 0.44 requests/s.
 
-
 \begin{table*}[!t]
 \centering
 \caption{Clinical workload (Llama-3.2-3B-Instruct, L4, eight tenants, reuse 0.5, median of three repetitions). Cost changes are paired against no defense (ingest 432~ms, TTFT 488~ms, 0.44 requests/s). Quality is from the 45 held-out notes in one pass: $\Delta$F1 is the paired change in mean token F1 (undefended mean 0.551), and regression counts questions lost among the 28 the undefended model answers with F1 $\ge 0.5$. Safe-CAM arms use 75\% retention, the best below 100\% (Table~\ref{tab:pa-retention}).}
@@ -228,7 +226,6 @@ Combined without KV-Cloak & +3,487\% & +603\% & $-83\%$ & 48\% & $+0.008$ & 4/28
 \end{tabular}
 \end{table*}
 
-
 \paragraph{Isolation and confidentiality controls}
 Isolation and the confidentiality boundary add little latency. Across reuse levels, TTFT varies by $-4\%$ to $+6\%$ under isolation and $+1\%$ to $+5\%$ under the confidentiality boundary, while ingest remains within 6\% of the undefended baseline.
 
@@ -239,15 +236,7 @@ Our KV-Cloak implementation increases clinical TTFT by 181--301\% and ingest by 
 At 75\% token retention, Safe-CAM increases TTFT by 578--610\% and ingest by 406--3,766\%. The no-op control alone increases TTFT by 281--325\%, and its ingest overhead exceeds that of the defended configuration because it retains more cached positions. Token-by-token processing therefore accounts for substantial cost even without merging or eviction.
 
 \paragraph{Tax-record comparison}
-The TinyLlama experiments show a similar cost ordering (Appendix Table~\ref{tab:pa-cost}). The undefended configuration achieves 123~ms ingest latency, 132~ms TTFT, and 2.52 requests/s. Isolation and the confidentiality boundary increase TTFT by 1\% and 14\%, respectively, with both differences falling within run-to-run variation. KV-Cloak preserves the 84\% token cache hit rate but increases ingest by 562\% and TTFT by 234\%, reducing throughput by 52\%. Profiling identifies CPU cache protection and restoration as major contributors.
-
-At a budget of 64 positions, Safe-CAM increases ingest by 3,686\% and TTFT by 1,972\%, while reducing throughput by 89\%. It answers none of the three legitimate questions correctly, making this an unusable operating point. Appendix Figure~\ref{fig:pa-latency} shows the latency overheads and repetition ranges.
-
-
-
-
-
-
+TinyLlama shows a similar cost ordering. Budget-64 compression loses all three legitimate answers, so its latency does not represent a usable configuration. Appendix~\ref{app:tax-cost} provides the measurements and repetition ranges.
 
 \subsection{Cache Reuse and Memory Consumption}
 \label{sec:pa-memory}
@@ -255,23 +244,13 @@ At a budget of 64 positions, Safe-CAM increases ingest by 3,686\% and TTFT by 1,
 \paragraph{Isolation trades reuse for confidentiality}
 On the clinical workload, the undefended token cache hit rate increases from 51\% to 75\% and 92\% as the document reuse fraction increases from 0 to 0.5 and 1. Isolation and the combined defense configuration maintain hit rates of 47\% and 48\%, respectively, across reuse levels, reflecting the loss of cross-tenant document reuse. At full document reuse, shared-pool memory increases from 51~MB without defenses to 103~MB with KV-Cloak and 220~MB with the combined configuration. Isolation alone reaches the pool capacity, so its memory cost is understated.
 
-The tax-record workload shows the same trade-off. At a reuse fraction of 0.5, isolation reduces the hit rate from 84\% to 69\% and increases shared-pool memory from 31.7 to 66.3~MB. With four tenants uploading the same private document, the pool grows from 16.6 to 66.3~MB and the hit rate falls from approximately 90\% to 68\%. Approved public documents retain approximately 85\% hit rates under isolation. At full reuse, the companion salting experiments measure ingest increases of 34\% with unprotected storage and 126\% with KV-Cloak storage. Low TTFT overhead can therefore conceal substantial memory and ingest costs.
-
-\paragraph{Cache compression and document length}
-Appendix Figure~\ref{fig:pa-memory} distinguishes shared-pool memory, session copies, and peak GPU allocation. At a budget of 64 positions, Safe-CAM reduces shared-pool memory by approximately 82\% but fails to preserve legitimate answers. Peak GPU allocation remains near 4.5~GB because model weights dominate memory usage in this small-model workload.
-
-Across approximately 146-, 266-, and 520-token records, KV-Cloak ingest increases from 0.51 to 0.81 and 1.56~s, while Safe-CAM ingest increases from 2.1 to 4.6 and 10.0~s. Safe-CAM chat TTFT remains near 2.7~s, indicating that reducing the stored context alone does not eliminate the overhead of our implementation.
-
-
-
-
+The tax-record workload shows the same reuse--memory trade-off. Compression reduces cache memory only at settings that lose legitimate answers; model weights dominate total GPU allocation. Detailed memory and document-length measurements appear in Appendix~\ref{app:tax-memory}.
 
 \subsection{Answer Utility}
 \label{sec:pa-utility}
 
 \paragraph{Clinical workload}
 We evaluate Safe-CAM at retention rates of 25\%, 50\%, 75\%, and 100\%, subject to a maximum budget of 1,024 positions. Before evaluation, we set an operational utility rule: retain at least 90\% of baseline mean F1 with at most 10\% regressions. These tolerances screen compression settings; they are not clinically validated safety thresholds. No tested retention below 100\% satisfies both requirements on the 15 calibration notes (Table~\ref{tab:pa-retention}). We use 75\% retention in subsequent experiments as the best tested compression setting, although it fails the utility rule.
-
 
 \begin{table}[t]
 \centering
@@ -290,26 +269,16 @@ Retention & F1 retention & Regression & Passes \\
 \end{tabular}
 \end{table}
 
-At nominal 100\% retention, F1 retention is 1.01 rather than exactly 1.00. This arm still executes the streaming adapter; it is not identical to the baseline execution path. The recorded run does not isolate the cause of the small difference.
-
 On the 45 held-out notes, Safe-CAM at 75\% retention preserves 95.5\% of baseline mean F1 (paired change $-0.025$, 95\% bootstrap interval $[-0.056,0.005]$). However, 8 of the 28 answers that reach the baseline F1 threshold fall below it with Safe-CAM, yielding a regression rate of 29\% (interval 14--46\%). The combined configuration has three such regressions (11\%, interval 0--25\%), whereas configurations without compression exhibit at most two. With only 28 baseline-qualified answers, a single regression changes the rate by approximately 3.6 percentage points.
 
-F1 can penalize rewording and miss factual contradictions. We therefore use Claude Sonnet 5.5 to assess 44 answer pairs from approximately 28 distinct questions, sampling more heavily where F1 changes. The judge receives the question, reference answer, and both model responses, but not the clinical note. It classifies 38 pairs as correct, three as partially correct, two as incorrect, and one as unjudgeable. Eleven of the twelve sampled Safe-CAM pairs are correct, and one omits relevant complications. The assessment also identifies a contradiction missed by F1. The sample is weighted toward F1 changes, so 38/44 is not an overall accuracy estimate. The exact API model identifier and judging prompt were not retained; the recorded model label is Sonnet 5.5. The check illustrates errors in both directions: F1 regressions need not be factual errors, and stable F1 need not imply correctness. This is one judging pass without human validation.
+F1 can penalize rewording and miss factual contradictions. A Sonnet 5.5 review of 44 sampled answer pairs illustrates both limitations. The judge sees reference answers but not source notes, and the sample favors changes in F1; it cannot establish clinical correctness or overall accuracy. This single pass has no human validation. Appendix~\ref{app:reproducibility} reports the counts and audit provenance.
 
-As a supplementary evaluation, we use 15 MultiFieldQA-en questions from LongBench~\cite{longbench}, spanning ten distinct documents (1,287--3,707 context tokens), with the serving prompt rather than the benchmark template. We compare the default 256~MiB pool with a matched 4~GiB rerun: both use nominal 75\% retention, seed 7, a 64-token generation limit, and the same workload hash. Each configuration runs once. Safe-CAM and the combined configuration retain 55\% of baseline mean F1 and lose four of nine baseline-qualified answers in both pools. The compression outcome is unchanged in this comparison. Both settings cap the budget at 1,024 positions, reducing effective retention for inputs longer than about 1,365 tokens.
+On 15 MultiFieldQA-en questions from LongBench~\cite{longbench}, spanning ten documents of 1,287--3,707 context tokens, Safe-CAM and the combined configuration retain 55\% of baseline mean F1 and lose four of nine baseline-qualified answers. These outcomes are unchanged between the default 256~MiB pool and the matched 4~GiB rerun. Both use nominal 75\% retention and a 1,024-position cap, so effective retention falls below nominal for longer inputs. Each configuration runs once; Appendix~\ref{app:reproducibility} gives the protocol.
 
-With 4~GiB, KV-Cloak preserves all nine baseline-qualified answers (mean F1 retention 1.02) and matches the baseline token hit rate of 70\%, with TTFT and ingest increases of 517\% and 2,150\%. In the default pool, its float32 blocks cannot retain one complete document; all 15 chat requests miss, and TTFT rises by 4,264\%. This larger overhead reflects the interaction between storage precision and pool capacity, rather than transformation cost alone. The supplement identifies both run files; the earlier unmatched 50\%-retention run is superseded.
+With 4~GiB, KV-Cloak preserves all nine baseline-qualified answers (mean F1 retention 1.02) and matches the baseline token hit rate of 70\%, with TTFT and ingest increases of 517\% and 2,150\%. In the default pool, its float32 blocks cannot retain one complete document; all 15 chat requests miss, and TTFT rises by 4,264\%. This larger overhead reflects the interaction between storage precision and pool capacity, rather than transformation cost alone.
 
 \paragraph{Tax-record workload}
-The initial 16-token generation limit truncates one undefended answer, resulting in a baseline score of 2/3. Increasing the generation limit to 24--32 tokens restores all three answers. Compression scores are therefore compared only with baselines using the same generation limit.
-
-Table~\ref{tab:pa-budget} shows that budgets of 128 and 192 positions preserve none of the three legitimate answers. A budget of 256 preserves all three but reduces session KV memory by only approximately 4\%; budgets of 320 and 448 do not compress the document. Meaningful memory savings and complete answer preservation do not coincide at the tested operating points.
-
-
-
-
-
-At a nonbinding budget of 320, explicit secret-span filtering preserves all three legitimate answers and prevents the three evaluated cache-read extraction attacks. This component-level result incurs 1,303\% TTFT overhead and an 83\% throughput reduction relative to the matched baseline. The observed 28\% shared-pool reduction primarily reflects document-snapshot storage and omission of ordinary chat-continuation blocks, rather than compression; session KV decreases by approximately 4\% through sensitive-position removal. In a longer W-2 workload, a budget of 128 preserves two of eight answers, compared with six of eight under the full cache. A budget of 700 with filtering matches the latter baseline.
+The tax-record budget sweep likewise finds no tested setting with both substantial compression and preservation of all three legitimate answers. A nonbinding budget with explicit secret-span filtering preserves the answers and prevents the tested cache-read recoveries, but does not establish security of the complete combination. Appendix~\ref{app:tax-utility} gives matched output limits, budgets, and costs.
 
 \subsection{Defense Composition}
 \label{sec:pa-composition}
@@ -318,11 +287,7 @@ On the clinical workload, the combined serving configuration increases TTFT by 6
 
 The combined configuration's mean answer F1 remains close to the undefended baseline (paired change $+0.005$, 95\% bootstrap interval $[-0.026,0.036]$), although the qualitative assessment identifies an incorrect answer not captured by F1. A stable mean can thus conceal individual answer failures. The combination has fewer observed regressions than Safe-CAM alone (3/28 versus 8/28), but the small sample and wide intervals do not establish an improvement. Individual utility results do not predict combined behavior.
 
-Composition has similar effects on TinyLlama. At a budget of 64, the combined configuration increases ingest and TTFT by 7,425\% and 1,959\%, respectively. Removing Safe-CAM reduces these overheads to 1,064\% and 281\%, corresponding to approximately 86\% of the added TTFT in this leave-one-out comparison. Defense composition also affects approved public reuse: isolation alone achieves an approximately 85\% hit rate and a 29~MB pool, whereas the combination of KV-Cloak, isolation, and the confidentiality boundary achieves approximately 68\% and 63~MB, respectively, because prompt rewriting changes prefix matching.
-
-The separate budget-320 configuration with secret-span filtering preserves all three legitimate answers but incurs 1,585\% TTFT overhead and an 86\% throughput reduction. It has not received the complete combined-configuration attack evaluation. The budget-64 stack has attack results but loses all three legitimate answers; neither configuration establishes a usable, fully evaluated stack.
-
-Auxiliary T4 experiments preserve the cost ordering, with magnitudes that vary by model. KV-Cloak increases TTFT by 242\%, 96\%, and 176\% on TinyLlama, Llama-3.2-1B, and Llama-3.2-3B, respectively. Safe-CAM with filtering at budget 320 incurs increases of 1,335\%, 268\%, and 405\% on these models. Isolation and the confidentiality boundary remain within approximately 11\% TTFT on the Llama pair. These measurements are not directly comparable with the clinical L4 results because the workloads, hardware, and compression settings differ.
+The tax-record measurements also show nonadditive costs, but the budget-64 combination loses legitimate answers and the usable budget-320 setting lacks the complete combined attack evaluation. Appendix~\ref{app:tax-composition} reports these comparisons and the auxiliary T4 results.
 
 These checks extend the evidence beyond the tax-record fixture. On both the clinical calibration set and the short LongBench subset, compression reduces answer utility; the auxiliary 1B and 3B measurements also retain the observed ordering of defense costs. However, overhead magnitudes vary by model, and the matched LongBench pool comparison shows that cache capacity can dominate apparent cost. The 8B poisoning experiment extends security coverage, not serving-performance evidence. These results support recurring qualitative trade-offs within the tested settings, rather than invariance to model size or workload. Sequential execution, few repetitions, and the missing 8B serving profile limit conclusions about production capacity.
 
