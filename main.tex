@@ -166,7 +166,7 @@ The security workload is a synthetic taxpayer record with a confidential SSN. Qu
 We sample 60 question-answering records from the Asclepius synthetic clinical dataset~\cite{asclepius}, whose notes and instruction-answer pairs were generated with GPT-3.5-turbo-0314 from public case reports. Notes average approximately 275 words. With seed 11, we select ASCII notes of 180--400 words and answers of 10--80 words, then inject synthetic SSNs and medical record numbers in three locations and three formats. Each has a question and reference answer that contain no declared secret. Before evaluation, we split the notes into 15 calibration and 45 held-out examples. All clinical serving experiments use Llama-3.2-3B-Instruct in bfloat16 on a single NVIDIA L4 GPU. We simulate eight tenants at document reuse fractions of 0, 0.5, and 1, with three repetitions and a 96-token generation limit. Answer utility is measured on the held-out notes in a single pass.
 
 \paragraph{Tax-record serving workload}
-Complementary serving runs use TinyLlama-1.1B-Chat in float32 on an L4. Output limits and cache budgets are matched within each comparison; detailed settings and secondary measurements appear in Appendix~\ref{app:measurements}.
+Complementary serving runs use TinyLlama-1.1B-Chat in float32 on an L4. Output limits and cache budgets are matched within each comparison.
 
 \paragraph{Configurations and scope}
 The \emph{combined serving configuration} enables four components: KV-Cloak, tenant isolation through salting, Safe-CAM, and the declared-field confidentiality boundary. Clinical arms use nominal 75\% retention; tax-record arms use the stated fixed budget. Secret-span filtering is enabled only where explicitly labeled. Selective-sharing pools, VReparo, cross-model fallback, and poisoning recomputation belong to specialized harnesses, not this serving combination. Leave-one-out arms disable only the named component.
@@ -236,7 +236,7 @@ Our KV-Cloak implementation increases clinical TTFT by 181--301\% and ingest by 
 At 75\% token retention, Safe-CAM increases TTFT by 578--610\% and ingest by 406--3,766\%. The no-op control alone increases TTFT by 281--325\%, and its ingest overhead exceeds that of the defended configuration because it retains more cached positions. Token-by-token processing therefore accounts for substantial cost even without merging or eviction.
 
 \paragraph{Tax-record comparison}
-TinyLlama shows a similar cost ordering. Budget-64 compression loses all three legitimate answers, so its latency does not represent a usable configuration. Appendix~\ref{app:tax-cost} provides the measurements and repetition ranges.
+TinyLlama shows a similar cost ordering. Budget-64 compression loses all three legitimate answers, so its latency does not represent a usable configuration.
 
 \subsection{Cache Reuse and Memory Consumption}
 \label{sec:pa-memory}
@@ -244,7 +244,7 @@ TinyLlama shows a similar cost ordering. Budget-64 compression loses all three l
 \paragraph{Isolation trades reuse for confidentiality}
 On the clinical workload, the undefended token cache hit rate increases from 51\% to 75\% and 92\% as the document reuse fraction increases from 0 to 0.5 and 1. Isolation and the combined defense configuration maintain hit rates of 47\% and 48\%, respectively, across reuse levels, reflecting the loss of cross-tenant document reuse. At full document reuse, shared-pool memory increases from 51~MB without defenses to 103~MB with KV-Cloak and 220~MB with the combined configuration. Isolation alone reaches the pool capacity, so its memory cost is understated.
 
-The tax-record workload shows the same reuse--memory trade-off. Compression reduces cache memory only at settings that lose legitimate answers; model weights dominate total GPU allocation. Detailed memory and document-length measurements appear in Appendix~\ref{app:tax-memory}.
+The tax-record workload shows the same reuse--memory trade-off. Compression reduces cache memory only at settings that lose legitimate answers; model weights dominate total GPU allocation.
 
 \subsection{Answer Utility}
 \label{sec:pa-utility}
@@ -278,7 +278,7 @@ On 15 MultiFieldQA-en questions from LongBench~\cite{longbench}, spanning ten do
 With 4~GiB, KV-Cloak preserves all nine baseline-qualified answers (mean F1 retention 1.02) and matches the baseline token hit rate of 70\%, with TTFT and ingest increases of 517\% and 2,150\%. In the default pool, its float32 blocks cannot retain one complete document; all 15 chat requests miss, and TTFT rises by 4,264\%. This larger overhead reflects the interaction between storage precision and pool capacity, rather than transformation cost alone.
 
 \paragraph{Tax-record workload}
-The tax-record budget sweep likewise finds no tested setting with both substantial compression and preservation of all three legitimate answers. A nonbinding budget with explicit secret-span filtering preserves the answers and prevents the tested cache-read recoveries, but does not establish security of the complete combination. Appendix~\ref{app:tax-utility} gives matched output limits, budgets, and costs.
+The tax-record budget sweep likewise finds no tested setting with both substantial compression and preservation of all three legitimate answers. A nonbinding budget with explicit secret-span filtering preserves the answers and prevents the tested cache-read recoveries, but does not establish security of the complete combination.
 
 \subsection{Defense Composition}
 \label{sec:pa-composition}
@@ -287,7 +287,7 @@ On the clinical workload, the combined serving configuration increases TTFT by 6
 
 The combined configuration's mean answer F1 remains close to the undefended baseline (paired change $+0.005$, 95\% bootstrap interval $[-0.026,0.036]$), although the qualitative assessment identifies an incorrect answer not captured by F1. A stable mean can thus conceal individual answer failures. The combination has fewer observed regressions than Safe-CAM alone (3/28 versus 8/28), but the small sample and wide intervals do not establish an improvement. Individual utility results do not predict combined behavior.
 
-The tax-record measurements also show nonadditive costs, but the budget-64 combination loses legitimate answers and the usable budget-320 setting lacks the complete combined attack evaluation. Appendix~\ref{app:tax-composition} reports these comparisons and the auxiliary T4 results.
+The tax-record measurements also show nonadditive costs, but the budget-64 combination loses legitimate answers and the usable budget-320 setting lacks the complete combined attack evaluation.
 
 These checks extend the evidence beyond the tax-record fixture. On both the clinical calibration set and the short LongBench subset, compression reduces answer utility; the auxiliary 1B and 3B measurements also retain the observed ordering of defense costs. However, overhead magnitudes vary by model, and the matched LongBench pool comparison shows that cache capacity can dominate apparent cost. The 8B poisoning experiment extends security coverage, not serving-performance evidence. These results support recurring qualitative trade-offs within the tested settings, rather than invariance to model size or workload. Sequential execution, few repetitions, and the missing 8B serving profile limit conclusions about production capacity.
 

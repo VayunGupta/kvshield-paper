@@ -3,14 +3,14 @@
 The manuscript is **“KV-Doom: Testing Security Boundaries and Defense Trade-Offs in LLM KV Caches.”** It analyzes saved repository evidence through 10 December 2026, including the Modal clinical runs and matched 75%-retention LongBench pool comparison. No model experiments were rerun to write it.
 
 - `report.pdf`: locally compiled anonymous draft, main text within eight pages, followed by references and appendices. This generated file is ignored by Git; use Overleaf’s compiled PDF or run `make` for the current version.
-- `main.tex`, `security-results.tex`, `appendix.tex`, `references.bib`: editable manuscript, consolidated security evidence, secondary measurements, and primary-source references.
+- `main.tex`, `security-results.tex`, `appendix.tex`, `references.bib`: editable manuscript, consolidated security evidence, reproducibility appendix, and primary-source references.
 - `supplement/`: prepared anonymous offline analysis evidence and scripts; `kvdoom-analysis-supplement.zip` packages these for supplemental submission. It is not a hosted artifact or a full GPU reproduction environment.
 - `build_evidence.py`: extracts saved numerical evidence and plots; does not load models.
 - `generated/profiles.csv`: raw-derived L4/T4 profile summaries and paired cost changes.
 - `generated/validation-checks.csv`: the 71 individual validation expectations.
 - `evidence-manifest.json`: SHA-256 inventory of measurement and implementation sources, including underlying raw artifacts and derived files. Entries are not independent experiments.
 
-The main text prioritizes security outcomes, clinical serving and utility results, and the matched LongBench check. Appendix A retains detailed tax-record costs, memory and length measurements, budget sweeps, composition results, and auxiliary T4 comparisons; Appendix B contains execution settings and the full answer-audit account.
+The main text prioritizes security outcomes, clinical serving and utility results, and the matched LongBench check. The sole appendix contains reproducibility settings and the full answer-audit account. The former additional-measurements appendix has been removed from the manuscript; its saved measurements and supporting figures remain in the repository and offline supplement.
 
 The framing is an empirical testbed and defense evaluation, including negative results. Published attacks and defense algorithms are attributed; the paper does not claim to have invented them. It distinguishes the implemented Safe-CAM adapter from the published benchmark and the optional secret-span filter from compression.
 
@@ -43,7 +43,7 @@ make
 
 The system overview diagram is editable TikZ in `figures/system-overview.tex`, included directly by `main.tex`. `make` also builds a standalone vector copy at `figures/system-overview.pdf` using `figures/system-overview-standalone.tex`.
 
-Appendix latency and memory figures are editable through `build_serving_figures.py`; the latency figure uses baseline multipliers on log-scaled axes. To regenerate them from committed measurements, run:
+Archived supporting latency and memory figures are editable through `build_serving_figures.py`; the latency figure uses baseline multipliers on log-scaled axes. These figures remain in the repository and offline supplement but are not included in the manuscript. To regenerate them from committed measurements, run:
 
 ```sh
 python3 build_serving_figures.py
