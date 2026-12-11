@@ -43,7 +43,7 @@ make
 
 The system overview diagram is editable TikZ in `figures/system-overview.tex`, included directly by `main.tex`. `make` also builds a standalone vector copy at `figures/system-overview.pdf` using `figures/system-overview-standalone.tex`.
 
-The two main-text clinical figures are regenerated with `python3 build_clinical_figures.py` from the saved supplement CSV and calibration records.
+The three main-text clinical figures are regenerated with `python3 build_clinical_figures.py` from the saved supplement CSV, calibration records, and paired held-out answer scores.
 
 Archived supporting latency and memory figures are editable through `build_serving_figures.py`; the latency figure uses baseline multipliers on log-scaled axes. These figures remain in the repository and offline supplement but are not included in the manuscript. To regenerate them from committed measurements, run:
 

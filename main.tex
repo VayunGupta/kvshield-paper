@@ -289,7 +289,14 @@ Retention & F1 retention & Regression & Passes \\
 
 Nominal retention sets a fraction of prompt positions, but the 1,024-position cap can lower effective retention on longer inputs. Figure~\ref{fig:clinical-calibration} shows why mean F1 retention and individual regressions require separate checks.
 
-On the 45 held-out notes, Safe-CAM at 75\% retention preserves 95.5\% of baseline mean F1 (paired change $-0.025$, 95\% bootstrap interval $[-0.056,0.005]$). However, 8 of the 28 answers that reach the baseline F1 threshold fall below it with Safe-CAM, yielding a regression rate of 29\% (interval 14--46\%). The combined configuration has three such regressions (11\%, interval 0--25\%), whereas configurations without compression exhibit at most two. With only 28 baseline-qualified answers, a single regression changes the rate by approximately 3.6 percentage points.
+On the 45 held-out notes, Safe-CAM at 75\% retention preserves 95.5\% of baseline mean F1 (paired change $-0.025$, 95\% bootstrap interval $[-0.056,0.005]$). However, 8 of the 28 answers that reach the baseline F1 threshold fall below it with Safe-CAM, yielding a regression rate of 29\% (interval 14--46\%). The combined configuration has three such regressions (11\%, interval 0--25\%), whereas configurations without compression exhibit at most two. Figure~\ref{fig:clinical-paired-f1} shows the paired scores; with only 28 baseline-qualified answers, each regression changes the rate by about 3.6 percentage points.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/clinical-paired-f1.pdf}
+\caption{Paired F1 on 45 held-out notes at nominal 75\% retention; points may overlap. Diagonal: unchanged F1; dashed lines: F1 0.5. Downward crossings are threshold regressions, not established factual errors. Safe-CAM and Combined have six and four upward crossings.}
+\label{fig:clinical-paired-f1}
+\end{figure}
 
 F1 can penalize rewording and miss factual contradictions. A Sonnet 5.5 review of 44 sampled answer pairs illustrates both limitations. The judge sees reference answers but not source notes, and the sample favors changes in F1; it cannot establish clinical correctness or overall accuracy. This single pass has no human validation. Appendix~\ref{app:reproducibility} reports the counts and audit provenance.
 

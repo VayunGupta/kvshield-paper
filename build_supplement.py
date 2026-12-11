@@ -56,7 +56,8 @@ def main():
     manifest.append({'file': str(target.relative_to(out)), 'sha256': hashlib.sha256(target.read_bytes()).hexdigest()})
     # Include the paper's standalone figure recipe and its saved inputs.
     figure_files = ('build_clinical_figures.py', 'figures/clinical-overhead.pdf',
-                    'figures/clinical-calibration.pdf', 'build_serving_figures.py', 'generated/tax-serving-figures.csv',
+                    'figures/clinical-calibration.pdf', 'figures/clinical-paired-f1.pdf',
+                    'build_serving_figures.py', 'generated/tax-serving-figures.csv',
                     'generated/tax-serving-figures.json', 'figures/pa-latency-multipliers.pdf',
                     'figures/pa-memory.pdf')
     for rel in figure_files:
