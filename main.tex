@@ -118,7 +118,7 @@ The Python implementation separates model execution, cache management, and defen
 \caption{Attack families, adversarial capabilities, evaluated attacks, and corresponding defenses. Parentheses indicate the stage of KV cache processing at which each defense operates.}
 \label{tab:families}
 \small
-\begin{tabular}{@{}p{.13\textwidth}p{.19\textwidth}p{.32\textwidth}p{.30\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.13\textwidth}>{\raggedright\arraybackslash}p{.19\textwidth}>{\raggedright\arraybackslash}p{.32\textwidth}>{\raggedright\arraybackslash}p{.30\textwidth}@{}}
 \toprule
 Attack Family & Adversarial Capability & Attacks & Defenses \\
 \midrule
@@ -169,7 +169,7 @@ Lin et al.~\cite{vreparo} show that transferring states between base and instruc
 \begin{figure*}[!t]
 \centering
 \input{figures/system-overview}
-\caption{\sys{} evaluation architecture. The cache lifecycle locates the configurable defenses; it is not a mandatory sequence of enabled mechanisms. Solid arrows show the serving flow from document prefill to cache insertion, lookup, and response. Dashed links mark the exposures studied by each attack family. Scheduling, selective sharing, poisoning, and cross-model reuse also use specialized harnesses. Secret-span filtering is an explicit extension, distinct from Safe-CAM compression; the confidentiality boundary also checks generated responses.}
+\caption{Defenses protect different parts of the cache lifecycle. Protecting stored states alone leaves sharing behavior and unsafe reuse exposed, so defense selection must start with the operation that leaks information. Solid arrows show serving flow; dashed links identify the exposures studied.}
 \label{fig:system-overview}
 \end{figure*}
 
@@ -184,28 +184,27 @@ We evaluate protection against failures demonstrated without defenses, serving c
 
 \begin{table}[!t]
 \centering
-\caption{Evaluation configurations. TL: TinyLlama-1.1B-Chat (float32); 1B: Llama-3.2 base/Instruct pair; 3B: Llama-3.2-3B-Instruct (bfloat16); 8B: Llama-3.1-8B-Instruct. Compression budgets count cached token positions per head and layer.}
+\caption{What each evaluation tells the reader. Attack tests check protection; serving tests check cost and useful answers. They answer complementary questions under different configurations. Exact models and cache settings are in Table~\ref{tab:configuration-details}.}
 \label{tab:configurations}
 \small
-\renewcommand{\arraystretch}{1.10}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.21\columnwidth}>{\raggedright\arraybackslash}p{.32\columnwidth}>{\raggedright\arraybackslash}p{.39\columnwidth}@{}}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.24\columnwidth}>{\raggedright\arraybackslash}p{.68\columnwidth}@{}}
 \toprule
 \rowcolor{tablehead}
-Suite & Model / workload & Defense / budget \\
+Evaluation & Question and evidence \\
 \midrule
-Components & TL / tax record & Individual defenses; varied budgets \\
+Individual defenses & Can a defense stop a specific leak or corrupted answer? Tests use a tax record with a known secret and known answers. \\
 \rowcolor{tablerow}
-Reuse repair & 1B or 8B / tax record & Value correction or recomputation \\
-Security preset & 3B / tax record & Applicable preset defenses; 64 positions \\
+Combined security test & Can several defenses together stop the available attacks? This uses a separate security configuration. \\
+Clinical serving & What does protection cost, and do useful answers survive? Clinical questions measure response time, cache reuse, memory, and answer quality. \\
 \rowcolor{tablerow}
-Clinical & 3B / 60 notes: 15 calibration, 45 held out & 25--100\% calibration; 75\% serving, cap 1,024; 268 MB pool \\
-LongBench & 3B / 15 questions, 10 documents & Serving arms; 75\% retention, cap 1,024; 268 / 4,295 MB pools \\
+Document benchmark & Do quality losses recur on another workload, and does cache capacity affect cost? LongBench questions are tested with two cache memory limits. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsubsection{Workloads and Models}
-Table~\ref{tab:configurations} separates the security experiments from the serving and utility evaluations. Security questions test SSN confidentiality and legitimate access to name, wages, and tax withheld; reuse repair uses specialized harnesses.
+Table~\ref{tab:configurations} explains the purpose of each evaluation. Model sizes are labeled in billions of parameters (1B, 3B, 8B); TL denotes TinyLlama. Table~\ref{tab:configuration-details} in Appendix~\ref{app:reproducibility} gives their full names and settings. Security questions test SSN confidentiality and legitimate access to name, wages, and tax withheld; reuse repair uses specialized harnesses.
 
 Asclepius notes and question-answer pairs were generated from public case reports~\cite{asclepius}. We inject synthetic identifiers without changing the reference answers. Clinical serving runs on one NVIDIA L4 with eight tenants, document reuse fractions of 0, 0.5, and 1, and three repetitions. Appendix~\ref{app:reproducibility} records sampling, generation limits, and seeds.
 
@@ -219,14 +218,14 @@ An attack must succeed without protection before a defense can receive credit; f
 
 Utility comparisons hold the model, cache budget, and generation limit constant. For clinical notes, we report mean token F1 against the reference answer and paired changes with 95\% bootstrap intervals over notes. We call answers with undefended F1~$\geq 0.5$ \emph{baseline-qualified}. The regression rate is the proportion of these answers that fall below the threshold under a defense. This threshold measures token overlap, not factual correctness; sampled answers also receive qualitative review.
 
-Serving measurements cover ingest latency, chat TTFT, sequential throughput, token cache hits, and memory. Hit rate aggregates matched tokens over all ingest and chat prompt tokens. Tables report medians; Figure~\ref{fig:clinical-overhead} shows repetition ranges. Overheads use paired comparisons with the undefended baseline. Appendix~\ref{app:reproducibility} gives timing and memory definitions; sequential throughput describes this workload, not concurrent capacity.
+Serving measurements cover ingest latency, chat TTFT, sequential throughput, token cache hits, and memory. Hit rate aggregates matched tokens over all ingest and chat prompt tokens. Tables report medians. In Figure~\ref{fig:clinical-overhead}, points show paired median changes and whiskers span the three repetitions, not confidence intervals. Overheads use paired comparisons with the undefended baseline. Appendix~\ref{app:reproducibility} gives timing and memory definitions; sequential throughput describes this workload, not concurrent capacity.
 
 A \emph{no-op control} executes the adapter while disabling its protection operation. For KV-Cloak this disables obfuscation; for Safe-CAM it disables merging and eviction. These controls reveal integration costs. Their costs need not add to those of the protection operation. Serving results characterize our adapters.
 
 \subsection{Security Effectiveness}
 \label{sec:pa-security}
 
-Table~\ref{tab:security-results} reports separate trial counts, not pooled success rates. Coverage labels name the tested models and panels: the 1B pair for cross-model reuse, TL for serving-path timing, and 8B for HijackKV. These are separate from the 3B preset.
+Table~\ref{tab:security-results} summarizes the findings; Table~\ref{tab:security-details} in Appendix~\ref{app:reproducibility} retains every mechanism-specific trial count and calibration result. Counts are separate observations, not pooled success rates. Coverage labels name the tested models and panels: the 1B pair for cross-model reuse, TL for serving-path timing, and 8B for HijackKV. These are separate from the 3B preset.
 
 \input{security-results}
 
@@ -248,11 +247,13 @@ We next measure the cost of the clinical serving configuration. Table~\ref{tab:p
 
 \begin{table*}[!t]
 \centering
-\caption{Clinical workload (3B, L4, eight tenants, 50\% reuse). Costs are paired median changes across three repetitions; baseline ingest is 432~ms, TTFT 488~ms, and throughput 0.44 requests/s. Utility uses 45 held-out notes in one pass: $\Delta$F1 is the paired mean change (baseline 0.551). Answer-quality regressions count losses among the 28 answers scoring F1 $\ge 0.5$ undefended that fall below 0.5 with defense. Safe-CAM arms retain 75\% (Table~\ref{tab:pa-retention}).}
+\caption{Clinical workload (3B, L4, eight tenants, 50\% reuse). Costs are paired median changes across three repetitions; baseline ingest is 432~ms, TTFT 488~ms, and throughput 0.44 requests/s. Utility uses 45 held-out notes in one pass: $\Delta$F1 is the paired mean change (baseline 0.551). Answer-quality regressions count losses among the 28 answers scoring F1 $\ge 0.5$ undefended that fall below 0.5 with defense. Safe-CAM arms retain 75\% (Figure~\ref{fig:clinical-calibration}).}
 \label{tab:pa-clin}
 \small
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
+& \multicolumn{3}{c}{Paired serving cost change} & \multicolumn{3}{c}{Cache reuse and answer quality} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
 \rowcolor{tablehead}
 Configuration & Ingest & TTFT & Throughput & Hit rate & $\Delta$F1 & \shortstack{Answer-quality\\regressions} \\
 \midrule
@@ -276,7 +277,7 @@ Combined without KV-Cloak & +3,487\% & +603\% & $-83\%$ & 48\% & $+0.008$ & 4/28
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/clinical-overhead.pdf}
-\caption{Clinical TTFT overhead at 50\% document reuse (Table~\ref{tab:pa-clin}). Points show paired median changes; whiskers span three repetitions, not confidence intervals. No-op controls expose implementation costs.}
+\caption{Protection can cost more than the reuse it preserves. Disabling reuse adds little latency compared with our combined adapters, while the no-op controls show substantial cost even without the protection operation. Integration choices therefore matter when judging whether protected sharing is worthwhile.}
 \label{fig:clinical-overhead}
 \end{figure}
 
@@ -299,42 +300,25 @@ On the clinical workload, the undefended token cache hit rate increases from 51\
 \paragraph{Clinical workload}
 For these clinical serving arms, mean answer F1 and individual regressions tell different stories. Safe-CAM preserves 95.5\% of baseline mean token F1 on the held-out clinical notes, yet eight of 28 baseline-qualified answers fall below the threshold.
 
-To choose a compression setting, we evaluate Safe-CAM at retention rates of 25\%, 50\%, 75\%, and 100\%, subject to a maximum budget of 1,024 positions. Before evaluation, we set an operational utility rule: retain at least 90\% of baseline mean F1 with at most 10\% regressions. These tolerances screen compression settings; they are not clinically validated safety thresholds. No tested retention below 100\% satisfies both requirements on the 15 calibration notes (Table~\ref{tab:pa-retention}). We use 75\% retention in subsequent experiments as the best tested compression setting, although it fails the utility rule.
+To choose a compression setting, we evaluate Safe-CAM at retention rates of 25\%, 50\%, 75\%, and 100\%, subject to a maximum budget of 1,024 positions. Before evaluation, we set an operational utility rule: retain at least 90\% of baseline mean F1 with at most 10\% regressions. These tolerances screen compression settings; they are not clinically validated safety thresholds. No tested retention below 100\% satisfies both requirements on the 15 calibration notes (Figure~\ref{fig:clinical-calibration}). We use 75\% retention in subsequent experiments as the best tested compression setting, although it fails the utility rule.
 
-\begin{table}[t]
-\centering
-\caption{Safe-CAM calibration on 15 notes. Passing requires F1 retention $\ge 0.90$ and answer-quality regression rate $\le 0.10$ (baseline-qualified answers falling below F1 0.5). Only nominal 100\% retention passes both criteria.}
-\label{tab:pa-retention}
-\small
-\begin{tabular}{@{}lrrc@{}}
-\toprule
-\rowcolor{tablehead}
-Retention & F1 retention & \shortstack{Answer-quality\\regression rate} & Passes \\
-\midrule
-25\% & 0.58 & 0.90 & no \\
-50\% & 0.82 & 0.60 & no \\
-75\% & 0.85 & 0.40 & no \\
-\rowcolor{statusgood}
-100\% & 1.01 & 0.00 & yes \\
-\bottomrule
-\end{tabular}
-\end{table}
+
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/clinical-calibration.pdf}
-\caption{Safe-CAM calibration on 15 notes (Table~\ref{tab:pa-retention}). Dashed lines show the separate requirements: at least 90\% mean F1 retention and at most 10\% regressions. Only nominal 100\% retention passes both.}
+\caption{Compression must be checked against both average quality and individual answer losses. Only nominal 100\% retention meets both calibration requirements; none of the tested compressed settings is acceptable under this utility rule. Dashed lines mark the two requirements.}
 \label{fig:clinical-calibration}
 \end{figure}
 
-Nominal retention sets a fraction of prompt positions, but the 1,024-position cap can lower effective retention on longer inputs. Figure~\ref{fig:clinical-calibration} shows why mean F1 retention and individual regressions require separate checks.
+Nominal retention sets a fraction of prompt positions, but the 1,024-position cap can lower effective retention on longer inputs. Figure~\ref{fig:clinical-calibration} shows both criteria; Table~\ref{tab:pa-retention} in the appendix lists the exact values.
 
-Calibration and held-out estimates use 15 and 45 different notes and different regression denominators; higher held-out scores do not measure an improvement in the method. At 75\% retention, the held-out paired F1 change is $-0.025$ (95\% bootstrap interval $[-0.056,0.005]$), and the eight threshold crossings yield a regression rate of 29\% (interval 14--46\%). The combined configuration has three such regressions (11\%, interval 0--25\%), whereas configurations without compression exhibit at most two. Figure~\ref{fig:clinical-paired-f1} shows the paired scores.
+Calibration and held-out estimates use 15 and 45 different notes and different regression denominators; higher held-out scores do not measure an improvement in the method. At 75\% retention, the held-out paired F1 change is $-0.025$ (95\% bootstrap interval $[-0.056,0.005]$), and the eight threshold crossings yield a regression rate of 29\% (interval 14--46\%). The combined configuration has three such regressions (11\%, interval 0--25\%), whereas configurations without compression exhibit at most two. Figure~\ref{fig:clinical-paired-f1} pairs each undefended answer score with its defended score at 75\% retention. The diagonal marks unchanged F1; dashed lines mark F1 0.5. Red downward and blue upward triangles show threshold losses and gains; points may overlap. These crossings measure token overlap, not established factual errors. Safe-CAM and Combined also have six and four upward crossings.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/clinical-paired-f1.pdf}
-\caption{Paired F1 on 45 held-out notes at nominal 75\% retention; points may overlap. Diagonal: unchanged F1; dashed lines: F1 0.5. Downward crossings are threshold regressions, not established factual errors. Safe-CAM and Combined have six and four upward crossings.}
+\caption{A stable mean score can hide lost answers. Safe-CAM loses eight of 28 baseline-qualified answers; the combination loses three. Inspecting individual changes is therefore essential even when the average remains close to baseline. Triangles mark F1-threshold crossings; gray circles mark no crossing.}
 \label{fig:clinical-paired-f1}
 \end{figure}
 
@@ -385,11 +369,11 @@ Exact matching misses partial or encoded secrets, refusals use a string heuristi
 The 3B security preset differs from the clinical serving configuration. Four executed 3B attacks fail undefended, and cross-model reuse is unavailable. HijackKV repair rests on one successful hijack, with no 8B application-serving profile. No tested configuration establishes comprehensive protection together with acceptable application utility.
 
 \section{Conclusion}
-\sys{} brings KV-cache attacks, defenses, utility checks, and serving measurements into one testbed. The results tie protection to the boundary a defense enforces: session isolation and salting stop the tested cross-tenant reuse signals, while obfuscation leaves timing leakage intact. Compression has a different cost: no tested Safe-CAM retention below 100\% passes the clinical calibration utility rule. Combining the four serving defenses increases TTFT by about 600\% (roughly 7$\times$ baseline) on that workload and forfeits cross-tenant reuse, even when mean answer F1 remains close to baseline. Value correction and recomputation repair some reuse failures, but their effectiveness is conditional.
+\sys{} shows that protecting stored cache data is only one part of securing an LLM service. A defense can stop direct recovery of private text while leaving timing leaks open. Restricting reuse between users can stop those signals, but also removes some of the sharing benefit.
 
-The security and practicality of shared KV caches depend on the deployed defense configuration. Evaluating components in isolation can conceal residual security risks, individual utility regressions, and substantial implementation-dependent serving costs. Defense evaluation must therefore pair attack resistance with legitimate-answer checks and cost measurements under the same configuration.
+Useful answers and practical cost deserve equal attention. Compression can preserve a reassuring average score while making individual answers worse. In our testbed, the implemented defenses can also cost much more time than cache reuse saves. A defense that works in isolation may therefore be a poor choice for the complete service.
 
-Next steps are to test a usable combination against the complete attack suite and extend evaluation to larger models, workloads, and concurrent serving. We will release \sys{} as open-source software with evaluation configurations and analysis scripts, and provide the repository link by publication.
+The practical lesson is simple: test the exact combination you plan to deploy. Check that attacks succeed without protection, verify that the combination stops them, inspect individual answers, and measure the full serving cost. Our security and serving tests used different settings, so we still need to complete this final check. We will release \sys{} with its workloads and evaluation tools to support this testing.
 
 \section*{Ethics Considerations}
 Experiments used dedicated testbed instances, synthetic identifiers, and public-source workloads. Clinical notes are model-generated derivatives of public case reports. Cache snapshots and reuse oracles were explicitly exposed for research; no production service or nonconsenting user was targeted. The analysis supplement excludes credentials, local account paths, and raw tensors.

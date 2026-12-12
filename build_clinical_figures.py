@@ -65,7 +65,7 @@ held_out = quality['sections']['serving']['cells'][0]['repetitions'][0]['arms']
 baseline = {(a['user'], a['turn']): a['score'] for a in held_out['none']['answers']}
 assert len(baseline) == 45
 fig, axes = plt.subplots(1, 2, figsize=(3.5, 2.35), sharex=True, sharey=True)
-fig.subplots_adjust(left=.14, right=.98, bottom=.30, top=.81, wspace=.17)
+fig.subplots_adjust(left=.14, right=.98, bottom=.19, top=.81, wspace=.23)
 for ax, arm, title, expected in zip(axes, ['safe_cam', 'full'],
                                   ['Safe-CAM', 'Combined'], [(8, 6), (3, 4)]):
     answers = held_out[arm]['answers']
@@ -84,8 +84,9 @@ for ax, arm, title, expected in zip(axes, ['safe_cam', 'full'],
     ax.axhline(.5, color='.45', linestyle='--', linewidth=.7, zorder=0)
     ax.axvline(.5, color='.45', linestyle='--', linewidth=.7, zorder=0)
     for points, marker, color, label in reversed(groups):
-        ax.scatter([b for b, d in points], [d for b, d in points], s=19,
-                   marker=marker, color=color, alpha=.8, linewidths=.25,
+        ax.scatter([b for b, d in points], [d for b, d in points],
+                   s=12 if marker == 'o' else 22, marker=marker, color=color,
+                   alpha=.45 if marker == 'o' else .9, linewidths=.25,
                    edgecolors='white', label=label)
     ax.set_title(f'{title}\n{len(groups[0][0])}/28 regressions', fontsize=9, pad=7)
     ax.set_xlim(-.04, 1.04); ax.set_ylim(-.04, 1.04)
@@ -93,11 +94,7 @@ for ax, arm, title, expected in zip(axes, ['safe_cam', 'full'],
     ax.set_yticks([0, .5, 1], ['0', '0.5', '1'])
     ax.set_aspect('equal')
 axes[0].set_ylabel('Defended answer F1', labelpad=3)
-fig.supxlabel('Undefended answer F1', fontsize=9, y=.14)
-handles, labels = axes[0].get_legend_handles_labels()
-fig.legend(handles[::-1], labels[::-1], loc='lower center', ncol=3,
-           frameon=False, fontsize=7, handletextpad=.2, columnspacing=.6,
-           bbox_to_anchor=(.5, .005))
+fig.supxlabel('Undefended answer F1', fontsize=9, y=.035)
 fig.savefig(OUT / 'clinical-paired-f1.pdf',
             metadata={'Author': 'Anonymous', 'CreationDate': None, 'ModDate': None})
 plt.close(fig)

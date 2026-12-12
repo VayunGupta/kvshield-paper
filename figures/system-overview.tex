@@ -34,10 +34,4 @@
 \draw[exposure] (read.north) -- (6.45,1.0) -| (storage.south);
 \draw[exposure] (time.north) -- (10.9,1.12) -| (sharing.south);
 \draw[exposure] (poison.north) -- (reuse.south);
-\node[draw=black!45,dashed,rounded corners=2pt,text width=16.6cm,
-  align=center,inner sep=5pt,font=\scriptsize] at (8.62,-1.25)
-  {\textbf{Specialized evaluation harnesses:} scheduling and selective-sharing pools;
-   HijackKV with partial / full recomputation; cross-model reuse with VReparo / native fallback.\\
-   \textbf{Matched evaluation:} undefended attack controls + legitimate answers + latency, throughput, cache hits, and memory.
-   Timing-noise controls perturb response delay.};
 \end{tikzpicture}

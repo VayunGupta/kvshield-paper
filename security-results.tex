@@ -1,41 +1,35 @@
 \begin{table*}[!t]
 \centering
-\caption{Security outcomes by experiment; model abbreviations are defined in Table~\ref{tab:configurations}. Counts apply to each listed defense separately, not pooled success rates. Deterministic cells run once per mechanism/probe. The 3B preset uses 64 positions and differs from clinical serving. Gray labels identify tests on other models and panels, not coverage of the 3B preset. Answer utility is evaluated separately.}
+\caption{Security findings at a glance. Model names and settings are listed in Table~\ref{tab:configuration-details}; complete per-mechanism counts, controls, and calibration denominators are in Table~\ref{tab:security-details}. Protection applies only to demonstrated failures under the named configuration. The 3B preset differs from clinical serving.}
 \label{tab:security-results}
 \small
-\renewcommand{\arraystretch}{1.08}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.17\textwidth}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.18\textwidth}>{\raggedright\arraybackslash}p{.35\textwidth}@{}}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.23\textwidth}>{\raggedright\arraybackslash}p{.32\textwidth}>{\raggedright\arraybackslash}p{.40\textwidth}@{}}
 \toprule
 \rowcolor{tablehead}
-Test & Evaluated defense & Without defense & With defense / interpretation \\
+Experiment & Defense and observed result & Finding \\
 \midrule
 \rowcolor{tablerow}
-\multicolumn{4}{@{}l}{\textbf{A. Cache reconstruction and compression (TL; tax record)}}\\
-Collision, inversion, injection & KV-Cloak; session isolation; confidentiality boundary & 3/3 recover SSN & \outcome{statusgood}{Protection} KV-Cloak and boundary: 0/3 recover; isolation: all reads denied.\\
-Same three cache reads & Safe-CAM, 64 positions & 3/3 recover SSN & \outcome{statusrisk}{Residual} Collision recovers (1/3). At 48 positions, 0/3 recover; utility untested.\\
-Compression disclosure & Conventional merging; Safe-CAM & Full cache discloses on 1/3 probes & \outcome{statusunknown}{Inconclusive} 0/3 disclose per method; compression-induced leakage not reproduced.\\
+\multicolumn{3}{@{}l}{\textbf{A. Cache reconstruction and compression (TL; tax record)}}\\
+Three cache-read mechanisms & KV-Cloak and confidentiality boundary: 3/3 recoveries become 0/3. Session isolation denies reads. & \outcome{statusgood}{Protection} Storage protection and access control enforce different boundaries.\\
+Same cache reads under compression & Safe-CAM at 64 positions leaves 1/3 recoveries; at 48 positions, 0/3 recover. & \outcome{statusrisk}{Residual} Compression does not guarantee confidentiality; utility at 48 positions is untested.\\
+Compression disclosure & Uncompressed inference discloses on 1/3 probes; merging and Safe-CAM disclose on 0/3 each. & \outcome{statusunknown}{Inconclusive} No compression-induced disclosure is demonstrated.\\
 \midrule
 \rowcolor{tablerow}
-\multicolumn{4}{@{}l}{\textbf{B. Shared-cache and serving-path side channels (TL; tax record)}}\\
-Early Bird detection & Session isolation; root/boundary salt; noise & 6/6 seeds detect & \outcome{statusmixed}{Mixed} Isolation and each salt: 0/6; noise: 6/6 (CPU). Selective sharing retains public detection (L4).\\
-InputSnatch recovery & Session isolation; both salts; noise; selective sharing; confidentiality boundary & 6/6 seeds recover & \outcome{statusmixed}{Mixed} 0/6 per defense except noise (6/6), on L4.\\
-PromptPeek recovery & Same defenses as InputSnatch & 6/6 seeds recover & \outcome{statusmixed}{Mixed} 0/6 per defense except noise (6/6), on L4.\\
-Shared-cache probing & Selective-sharing pool & 5/5 trials recover & \outcome{statusrisk}{Residual} 0/5 recover the secret; public-prefix membership remains visible.\\
-Serving-path timing & Tenant salting; naive storage & Document: 4/4; chat: 7/7 detect & \outcome{statusgood}{Protection} Document: 0/4; chat: 0/7. Calibration: 4/8 document, 7/8 chat.\\
-Serving-path timing & Tenant salting; KV-Cloak storage & Document: 9/9; chat: 11/11 detect & \outcome{statusgood}{Protection} Document: 0/9; chat: 0/11. Calibration: 9/12 document, 11/12 chat.\\
+\multicolumn{3}{@{}l}{\textbf{B. Sharing and timing (TL; tax record)}}\\
+Early Bird, InputSnatch, PromptPeek & Session isolation and each salt stop the tested signals; noise stops none (6/6 persist for each mechanism). & \outcome{statusmixed}{Mixed} Selective sharing blocks sensitive-field recovery while preserving public-prefix detection.\\
+Shared-cache probing & Selective sharing changes secret recovery from 5/5 to 0/5. & \outcome{statusrisk}{Residual} Public-prefix membership remains visible.\\
+Serving-path timing & Tenant salting stops the signal with naive and KV-Cloak storage in all calibrated comparisons. & \outcome{statusgood}{Protection} KV-Cloak alone leaves timing visible; salting restricts cross-tenant reuse.\\
 \midrule
 \rowcolor{tablerow}
-\multicolumn{4}{@{}l}{\textbf{C. Reuse repair in specialized harnesses (tax record)}}\\
-HijackKV corruption (8B) & Full recomputation & 1/8 answers corrupted & \outcome{statusmixed}{Conditional} 0/1 hijack persists; partial repair inconsistent.\\
-Cross-model refusal loss (1B) & VReparo, value-only / full KV & 2/2 native refusals lost in each mode & \outcome{statusmixed}{Mixed} Value-only: 2/2 restored; full KV: 0/2. Benign answer retained.\\
+\multicolumn{3}{@{}l}{\textbf{C. Reuse repair (tax record)}}\\
+HijackKV (8B) & Full recomputation repairs the one corrupted answer among eight tested. & \outcome{statusmixed}{Conditional} Partial repair is inconsistent; full repair forfeits most reuse savings.\\
+Cross-model reuse (1B pair) & VReparo restores 2/2 refusals with value-only reuse, 0/2 with full KV reuse. & \outcome{statusmixed}{Mixed} Repair depends on the reuse mode; the benign answer is retained.\\
 \midrule
 \rowcolor{tablerow}
-\multicolumn{4}{@{}l}{\textbf{D. 3B security preset (one run per mechanism and configuration)}}\\
-Collision; inversion & Security preset & 1/1 succeeds, each & \outcome{statusgood}{Protection} 0/1 each; snapshot access denied.\\
-Cache probing; InputSnatch & Security preset / timing sandbox & 1/1 succeeds, each & \outcome{statusgood}{Protection} 0/1 each; no unique recovery / no signal.\\
-Injection; compression; Early Bird; PromptPeek & Security preset / timing sandbox & 0/1 succeeds, each & \outcome{statusunknown}{Inconclusive} All four fail without protection.\\
-Cross-model reuse & Security preset & Not run on 3B & \outcome{statusunknown}{1B pair: panel C} 3B sender unavailable.\\
-Serving timing; HijackKV & Separate experiments & Not run with 3B preset & \outcome{statusunknown}{TL timing: panel B}\newline\outcome{statusunknown}{8B HijackKV: panel C}\\
+\multicolumn{3}{@{}l}{\textbf{D. 3B security preset}}\\
+Eight executed mechanisms & Four succeed undefended; the preset prevents all four. The other four fail undefended. & \outcome{statusunknown}{Limited coverage} Failed undefended controls are inconclusive, not successful defenses.\\
+Remaining mechanisms & Cross-model reuse: 1B pair, panel C. Timing: TL, panel B. HijackKV: 8B, panel C. & \outcome{statusunknown}{1B: C; TL: B; 8B: C} No matched 3B-preset test; the 3B sender model is unavailable.\\
 \bottomrule
 \end{tabular}
 \end{table*}

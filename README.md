@@ -3,7 +3,7 @@
 The manuscript is **“KV-Doom: Evaluating Security, Utility, and Performance Trade-Offs in LLM KV Caches.”** It analyzes saved repository evidence through 10 December 2026, including the Modal clinical runs and matched 75%-retention LongBench pool comparison. No model experiments were rerun to write it.
 
 - `report.pdf`: locally compiled anonymous draft, main text within eight pages, followed by references and appendices. This generated file is ignored by Git; use Overleaf’s compiled PDF or run `make` for the current version.
-- `main.tex`, `security-results.tex`, `appendix.tex`, `references.bib`: editable manuscript, consolidated security evidence, reproducibility appendix, and primary-source references.
+- `main.tex`, `security-results.tex`, `security-details.tex`, `appendix.tex`, `references.bib`: editable manuscript, consolidated security evidence, reproducibility appendix, and primary-source references.
 - `supplement/`: prepared anonymous offline analysis evidence and scripts; `kvdoom-analysis-supplement.zip` packages these for supplemental submission. It is not a hosted artifact or a full GPU reproduction environment.
 - `build_evidence.py`: extracts saved numerical evidence and plots; does not load models.
 - `generated/profiles.csv`: raw-derived L4/T4 profile summaries and paired cost changes.
@@ -73,7 +73,7 @@ The builder scans the packaged files for local identity markers and omits verbos
 
 The extractor needs Python with Matplotlib. The manuscript needs pdfLaTeX, BibTeX, and standard TeX packages (Times, AMS, booktabs, TikZ, cite, hyperref). Generated measurements are committed as readable CSVs; the existing plot PDF permits a LaTeX-only rebuild. The build directory is ignored.
 
-For Overleaf, upload `main.tex`, `security-results.tex`, `appendix.tex`, `references.bib`, `IEEEtran.cls`, and the `figures/` directory, and select `main.tex` as the main document. The Python script and model dependencies are not required to compile.
+For Overleaf, upload `main.tex`, `security-results.tex`, `security-details.tex`, `appendix.tex`, `references.bib`, `IEEEtran.cls`, and the `figures/` directory, and select `main.tex` as the main document. The Python script and model dependencies are not required to compile.
 
 ## Format and source provenance
 
@@ -82,3 +82,7 @@ The [official STALA 2027 CFP](https://www.ndss-symposium.org/ndss2027/submission
 `IEEEtran.cls` was downloaded from the [official NDSS 2027 template page](https://www.ndss-symposium.org/ndss2027/submissions/templates/) using its `IEEEtran-4.cls` link. `ndss2027-template.tex` preserves the original template, including its license and contribution notices; it is not the paper entry point. The actual manuscript uses that class with Times at 10 pt, letter paper, and its standard two-column dimensions. The first-page block is explicitly a review draft notice: it does not invent a publication DOI or copy the main symposium's ISBN as if it belonged to STALA. Reconcile the final notice with any workshop-specific instructions supplied by the chairs.
 
 The compiled PDF has anonymous author text and PDF author metadata, and no repository URL or local account path. Anonymity of the broader project name and any released artifact still needs author review. Do not submit the local preparation notes or the unmodified sample template as part of the paper.
+
+The main security table summarizes findings; `security-details.tex` preserves the full trial and calibration counts in the appendix. The exact Safe-CAM calibration table is also in the appendix; the main text retains its two-metric figure.
+
+Table II is a question-led evaluation roadmap; detailed model and cache settings are retained in the appendix. Figure captions state the practical takeaway, with plotting conventions and measurement details in the evaluation text.
