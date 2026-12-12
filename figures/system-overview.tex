@@ -16,7 +16,7 @@
 \node[stage] (prefill) at (1.55,2.35) {\textbf{1. Prefill}\\Declared-field boundary\\Model keys and values};
 \node[stage] (compression) at (5.08,2.35) {\textbf{2. Compression}\\Safe-CAM\\Optional filtering\\of secret spans};
 \node[stage] (storage) at (8.62,2.35) {\textbf{3. Storage}\\KV-Cloak\\Stored cache blocks};
-\node[stage] (sharing) at (12.15,2.35) {\textbf{4. Sharing}\\Isolation / salting\\Selective sharing};
+\node[stage] (sharing) at (12.15,2.35) {\textbf{4. Sharing}\\Session isolation\\Salting\\Selective sharing};
 \node[stage] (reuse) at (15.68,2.35) {\textbf{5. Reuse}\\Restore cached states\\Continue inference};
 \draw[flow] (document) -- (prefill);
 \draw[flow] (prefill) -- (compression);
