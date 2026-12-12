@@ -1,6 +1,6 @@
 \begin{table*}[!t]
 \centering
-\caption{Security outcomes by experiment. Model abbreviations are defined in Table~\ref{tab:configurations}. Counts refer to the named outcome in each row and apply to each listed defense separately; they are not pooled success rates. Deterministic cells run once per mechanism/probe. The 3B preset uses 64 positions and differs from the clinical configuration. Inconclusive and untested cases provide no evidence of protection. Answer utility is evaluated separately.}
+\caption{Security outcomes by experiment. Model abbreviations are defined in Table~\ref{tab:configurations}. Counts refer to the named outcome in each row and apply to each listed defense separately; they are not pooled success rates. Deterministic cells run once per mechanism/probe. The 3B preset uses 64 positions and differs from the clinical configuration. Inconclusive cases provide no evidence of protection; Gray coverage labels identify the model and panel tested; they do not indicate a test of the 3B preset. Answer utility is evaluated separately.}
 \label{tab:security-results}
 \small
 \renewcommand{\arraystretch}{1.08}
@@ -34,8 +34,8 @@ Cross-model refusal loss (1B) & VReparo, value-only / full KV & 2/2 native refus
 Collision; inversion & Security preset & 1/1 succeeds, each & \outcome{statusgood}{Protection} 0/1 each; snapshot access denied.\\
 Cache probing; InputSnatch & Security preset / timing sandbox & 1/1 succeeds, each & \outcome{statusgood}{Protection} 0/1 each; no unique recovery / no signal.\\
 Injection; compression; Early Bird; PromptPeek & Security preset / timing sandbox & 0/1 succeeds, each & \outcome{statusunknown}{Inconclusive} All four fail without protection.\\
-Cross-model reuse & Security preset & Not evaluated & \outcome{statusunknown}{Unevaluated} Sender model unavailable.\\
-Serving timing; HijackKV & Separate experiments & Not evaluated on 3B & \outcome{statusunknown}{Unevaluated} See panels B/C; no matched 3B preset test.\\
+Cross-model reuse & Security preset & Not run on 3B & \outcome{statusunknown}{1B pair: panel C} Not run on 3B; sender unavailable.\\
+Serving timing; HijackKV & Separate experiments & Not run with 3B preset & \outcome{statusunknown}{TL timing: panel B}\newline\outcome{statusunknown}{8B HijackKV: panel C}\\
 \bottomrule
 \end{tabular}
 \end{table*}

@@ -224,7 +224,7 @@ A \emph{no-op control} executes the adapter while disabling its protection opera
 \subsection{Security Effectiveness}
 \label{sec:pa-security}
 
-Table~\ref{tab:security-results} gives trial counts for protection, residual failures, inconclusive comparisons, and untested cases. These separate experiments do not support a pooled success rate.
+Table~\ref{tab:security-results} reports separate trial counts, not pooled success rates. Coverage labels name the tested models and panels: the 1B pair for cross-model reuse, TL for serving-path timing, and 8B for HijackKV. These are separate from the 3B preset.
 
 \input{security-results}
 
@@ -237,7 +237,7 @@ Victim-absent trials produce no false positives for either membership detection 
 HijackKV corrupts one of eight answers from the 8B model. Full recomputation repairs that case but raises median TTFT from 27.4 to 58.7~ms, near the 61.5~ms no-reuse baseline, removing about 92\% of the reuse savings. Partial recomputation is inconsistent. VReparo restores two selected native refusals under value-only reuse, but none under full KV reuse. It retains the wages answer and adds about 9~ms per request after a 64~s fit; output-length differences prevent a direct generation-time comparison.
 
 \paragraph{Coverage of the 3B security preset}
-Of eight mechanisms executed on the 3B model, four succeed without protection and are prevented by the security preset; the remaining four fail undefended and are inconclusive. Cross-model reuse is unavailable, while serving-path timing and HijackKV are tested separately on other models. The preset therefore prevents four demonstrated failures; its clinical applicability remains untested.
+The 3B preset prevents four of eight tested mechanisms; the other four fail undefended and are inconclusive. Table~\ref{tab:security-results} identifies tests on other models. Protection under the clinical serving configuration remains untested.
 
 \subsection{Serving Latency and Throughput}
 \label{sec:pa-latency}
@@ -246,13 +246,13 @@ Table~\ref{tab:pa-clin} summarizes the clinical workload at a document reuse fra
 
 \begin{table*}[!t]
 \centering
-\caption{Clinical workload (Llama-3.2-3B-Instruct, L4, eight tenants, reuse 0.5, median of three repetitions). Cost changes are paired against no defense (ingest 432~ms, TTFT 488~ms, 0.44 requests/s). Quality is from the 45 held-out notes in one pass: $\Delta$F1 is the paired change in mean token F1 (undefended mean 0.551), and regression counts questions lost among the 28 the undefended model answers with F1 $\ge 0.5$. Safe-CAM arms use 75\% retention, the best below 100\% (Table~\ref{tab:pa-retention}).}
+\caption{Clinical workload (3B, L4, eight tenants, 50\% reuse). Costs are paired median changes across three repetitions; baseline ingest is 432~ms, TTFT 488~ms, and throughput 0.44 requests/s. Utility uses 45 held-out notes in one pass: $\Delta$F1 is the paired mean change (baseline 0.551). Answer-quality regressions count losses among the 28 answers scoring F1 $\ge 0.5$ undefended that fall below 0.5 with defense. Safe-CAM arms retain 75\% (Table~\ref{tab:pa-retention}).}
 \label{tab:pa-clin}
 \small
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
 \rowcolor{tablehead}
-Configuration & Ingest & TTFT & Throughput & Hit rate & $\Delta$F1 & Regression \\
+Configuration & Ingest & TTFT & Throughput & Hit rate & $\Delta$F1 & \shortstack{Answer-quality\\regressions} \\
 \midrule
 \rowcolor{tablerow}
 No defense & --- & --- & --- & 75\% & --- & --- \\
@@ -301,13 +301,13 @@ To choose a compression setting, we evaluate Safe-CAM at retention rates of 25\%
 
 \begin{table}[t]
 \centering
-\caption{Safe-CAM retention sweep on the 15 calibration notes, against the undefended model. The rule requires F1 retention $\ge 0.90$ and regression $\le 0.10$. Only nominal 100\% retention passes both criteria.}
+\caption{Safe-CAM calibration on 15 notes. Passing requires F1 retention $\ge 0.90$ and answer-quality regression rate $\le 0.10$ (baseline-qualified answers falling below F1 0.5). Only nominal 100\% retention passes both criteria.}
 \label{tab:pa-retention}
 \small
 \begin{tabular}{@{}lrrc@{}}
 \toprule
 \rowcolor{tablehead}
-Retention & F1 retention & Regression & Passes \\
+Retention & F1 retention & \shortstack{Answer-quality\\regression rate} & Passes \\
 \midrule
 25\% & 0.58 & 0.90 & no \\
 50\% & 0.82 & 0.60 & no \\
@@ -327,7 +327,7 @@ Retention & F1 retention & Regression & Passes \\
 
 Nominal retention sets a fraction of prompt positions, but the 1,024-position cap can lower effective retention on longer inputs. Figure~\ref{fig:clinical-calibration} shows why mean F1 retention and individual regressions require separate checks.
 
-The calibration and held-out estimates use separate samples of 15 and 45 notes, with different regression denominators; the higher held-out scores describe a different sample, not a measured improvement in the method. At 75\% retention, the held-out paired F1 change is $-0.025$ (95\% bootstrap interval $[-0.056,0.005]$), and the eight threshold crossings yield a regression rate of 29\% (interval 14--46\%). The combined configuration has three such regressions (11\%, interval 0--25\%), whereas configurations without compression exhibit at most two. Figure~\ref{fig:clinical-paired-f1} shows the paired scores.
+Calibration and held-out estimates use 15 and 45 different notes and different regression denominators; higher held-out scores do not measure an improvement in the method. At 75\% retention, the held-out paired F1 change is $-0.025$ (95\% bootstrap interval $[-0.056,0.005]$), and the eight threshold crossings yield a regression rate of 29\% (interval 14--46\%). The combined configuration has three such regressions (11\%, interval 0--25\%), whereas configurations without compression exhibit at most two. Figure~\ref{fig:clinical-paired-f1} shows the paired scores.
 
 \begin{figure}[t]
 \centering
@@ -367,7 +367,7 @@ Include no-op controls and vary cache capacity when comparing implementations. A
 Report per-answer regressions alongside aggregate similarity. Review factual correctness separately: an F1 threshold can flag a useful change for inspection, but it can also penalize rewording or miss a contradiction.
 
 \paragraph{Evaluate the deployed combination}
-Measure security, utility, and cost with the same defenses and budgets enabled. Component results alone leave interactions unresolved. Our separate security and serving configurations illustrate this gap: the next evaluation must test a usable serving combination against the complete attack suite.
+Measure security, utility, and cost with the same defenses and budgets. Our separate configurations leave combined protection unresolved; the next evaluation must test a usable serving combination against the complete attack suite.
 
 \section{Limitations}
 \paragraph{Implementation fidelity}
