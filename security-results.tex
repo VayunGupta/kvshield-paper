@@ -1,6 +1,6 @@
 \begin{table*}[!t]
 \centering
-\caption{Security findings at a glance. Model names and settings are listed in Table~\ref{tab:configuration-details}; complete per-mechanism counts, controls, and calibration denominators are in Table~\ref{tab:security-details}. Protection applies only to demonstrated failures under the named configuration. The 3B preset differs from clinical serving.}
+\caption{Security findings at a glance. Model names and settings are listed in Table~\ref{tab:configuration-details}; complete per-mechanism counts, controls, and calibration denominators are in Table~\ref{tab:security-details}. Protection applies only to demonstrated failures under the named configuration. The 3B combined security configuration differs from clinical serving.}
 \label{tab:security-results}
 \small
 \renewcommand{\arraystretch}{1.18}
@@ -27,9 +27,9 @@ HijackKV (8B) & Full recomputation repairs the one corrupted answer among eight 
 Cross-model reuse (1B pair) & VReparo restores 2/2 refusals with value-only reuse, 0/2 with full KV reuse. & \outcome{statusmixed}{Mixed} Repair depends on the reuse mode; the benign answer is retained.\\
 \midrule
 \rowcolor{tablerow}
-\multicolumn{3}{@{}l}{\textbf{D. 3B security preset}}\\
-Eight executed mechanisms & Four succeed undefended; the preset prevents all four. The other four fail undefended. & \outcome{statusunknown}{Limited coverage} Failed undefended controls are inconclusive, not successful defenses.\\
-Remaining mechanisms & Cross-model reuse: 1B pair, panel C. Timing: TL, panel B. HijackKV: 8B, panel C. & \outcome{statusunknown}{1B: C; TL: B; 8B: C} No matched 3B-preset test; the 3B sender model is unavailable.\\
+\multicolumn{3}{@{}l}{\textbf{D. 3B combined security configuration}}\\
+Eight executed mechanisms & Four succeed undefended; the combined security configuration prevents all four. The other four fail undefended. & \outcome{statusunknown}{Limited coverage} Failed undefended controls are inconclusive, not successful defenses.\\
+Remaining mechanisms & Cross-model reuse: 1B pair, panel C. Timing: TL, panel B. HijackKV: 8B, panel C. & \outcome{statusunknown}{1B: C; TL: B; 8B: C} No matched 3B combined security configuration test; the 3B sender model is unavailable.\\
 \bottomrule
 \end{tabular}
 \end{table*}

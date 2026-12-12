@@ -22,7 +22,7 @@ with (DATA / 'clinical-performance.csv').open() as f:
     rows = {r['arm']: r for r in csv.DictReader(f)
             if r['users'] == '8' and r['reuse'] == '0.5'}
 arms = ['no_cache', 'kvcloak', 'kvcloak_noop', 'safe_cam', 'safe_cam_noop', 'full']
-labels = ['No cache', 'KV-Cloak', 'KV-Cloak no-op', 'Safe-CAM', 'Safe-CAM no-op', 'Combined']
+labels = ['No cache', 'KV-Cloak', 'KV-Cloak no-op', 'Safe-CAM', 'Safe-CAM no-op', 'Combined serving\nconfiguration']
 fig, ax = plt.subplots(figsize=(3.5, 2.5), layout='constrained')
 for i, arm in enumerate(arms):
     row = rows[arm]
@@ -56,7 +56,7 @@ for ax, key, title, threshold in [
     ax.set_yticks([0, 30, 60, 90])
     ax.yaxis.set_major_formatter(PercentFormatter(100))
     ax.grid(axis='y', color='.9'); ax.set_axisbelow(True)
-fig.supxlabel('Nominal token retention (%)', fontsize=9)
+fig.supxlabel('Token retention target (%)', fontsize=9)
 fig.savefig(OUT / 'clinical-calibration.pdf', metadata={'Author': 'Anonymous', 'CreationDate': None, 'ModDate': None})
 plt.close(fig)
 # Match held-out answers by identity, rather than relying on saved row order.
@@ -64,10 +64,10 @@ quality = json.loads((DATA / 'data/quality.json').read_text())
 held_out = quality['sections']['serving']['cells'][0]['repetitions'][0]['arms']
 baseline = {(a['user'], a['turn']): a['score'] for a in held_out['none']['answers']}
 assert len(baseline) == 45
-fig, axes = plt.subplots(1, 2, figsize=(3.5, 2.65), sharex=True, sharey=True)
-fig.subplots_adjust(left=.14, right=.98, bottom=.17, top=.79, wspace=.23)
+fig, axes = plt.subplots(1, 2, figsize=(3.5, 2.85), sharex=True, sharey=True)
+fig.subplots_adjust(left=.14, right=.98, bottom=.17, top=.75, wspace=.23)
 for ax, arm, title, expected in zip(axes, ['safe_cam', 'full'],
-                                  ['Safe-CAM', 'Combined defenses'], [(8, 6), (3, 4)]):
+                                  ['Safe-CAM', 'Combined serving\nconfiguration'], [(8, 6), (3, 4)]):
     answers = held_out[arm]['answers']
     assert len(answers) == 45
     assert {(a['user'], a['turn']) for a in answers} == set(baseline)

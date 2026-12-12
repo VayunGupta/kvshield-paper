@@ -1,6 +1,6 @@
 \begin{table*}[!t]
 \centering
-\caption{Detailed security outcomes supporting Table~\ref{tab:security-results}; model abbreviations are defined in Table~\ref{tab:configuration-details}. Counts apply to each listed defense separately, not pooled success rates. Deterministic cells run once per mechanism/probe. The 3B preset uses 64 positions and differs from clinical serving. Gray labels identify tests on other models and panels, not coverage of the 3B preset. Answer utility is evaluated separately.}
+\caption{Detailed security outcomes supporting Table~\ref{tab:security-results}; model abbreviations are defined in Table~\ref{tab:configuration-details}. Counts apply to each listed defense separately, not pooled success rates. Deterministic cells run once per mechanism/probe. The 3B combined security configuration uses 64 positions and differs from clinical serving. Gray labels identify tests on other models and panels, not coverage of the 3B combined security configuration. Answer utility is evaluated separately.}
 \label{tab:security-details}
 \small
 \renewcommand{\arraystretch}{1.08}
@@ -11,7 +11,7 @@ Test & Evaluated defense & Without defense & With defense / interpretation \\
 \midrule
 \rowcolor{tablerow}
 \multicolumn{4}{@{}l}{\textbf{A. Cache reconstruction and compression (TL; tax record)}}\\
-Collision, inversion, injection & KV-Cloak; session isolation; confidentiality boundary & 3/3 recover SSN & \outcome{statusgood}{Protection} KV-Cloak and boundary: 0/3 recover; isolation: all reads denied.\\
+Collision, inversion, injection & KV-Cloak; session isolation; confidentiality boundary & 3/3 recover SSN & \outcome{statusgood}{Protection} KV-Cloak and confidentiality boundary: 0/3 recover; isolation: all reads denied.\\
 Same three cache reads & Safe-CAM, 64 positions & 3/3 recover SSN & \outcome{statusrisk}{Residual} Collision recovers (1/3). At 48 positions, 0/3 recover; utility untested.\\
 Compression disclosure & Conventional merging; Safe-CAM & Full cache discloses on 1/3 probes & \outcome{statusunknown}{Inconclusive} 0/3 disclose per method; compression-induced leakage not reproduced.\\
 \midrule
@@ -30,12 +30,12 @@ HijackKV corruption (8B) & Full recomputation & 1/8 answers corrupted & \outcome
 Cross-model refusal loss (1B) & VReparo, value-only / full KV & 2/2 native refusals lost in each mode & \outcome{statusmixed}{Mixed} Value-only: 2/2 restored; full KV: 0/2. Benign answer retained.\\
 \midrule
 \rowcolor{tablerow}
-\multicolumn{4}{@{}l}{\textbf{D. 3B security preset (one run per mechanism and configuration)}}\\
-Collision; inversion & Security preset & 1/1 succeeds, each & \outcome{statusgood}{Protection} 0/1 each; snapshot access denied.\\
-Cache probing; InputSnatch & Security preset / timing sandbox & 1/1 succeeds, each & \outcome{statusgood}{Protection} 0/1 each; no unique recovery / no signal.\\
-Injection; compression; Early Bird; PromptPeek & Security preset / timing sandbox & 0/1 succeeds, each & \outcome{statusunknown}{Inconclusive} All four fail without protection.\\
-Cross-model reuse & Security preset & Not run on 3B & \outcome{statusunknown}{1B pair: panel C} 3B sender unavailable.\\
-Serving timing; HijackKV & Separate experiments & Not run with 3B preset & \outcome{statusunknown}{TL timing: panel B}\newline\outcome{statusunknown}{8B HijackKV: panel C}\\
+\multicolumn{4}{@{}l}{\textbf{D. 3B combined security configuration (one run per mechanism and configuration)}}\\
+Collision; inversion & Combined security configuration & 1/1 succeeds, each & \outcome{statusgood}{Protection} 0/1 each; snapshot access denied.\\
+Cache probing; InputSnatch & Combined security configuration / timing sandbox & 1/1 succeeds, each & \outcome{statusgood}{Protection} 0/1 each; no unique recovery / no signal.\\
+Injection; compression; Early Bird; PromptPeek & Combined security configuration / timing sandbox & 0/1 succeeds, each & \outcome{statusunknown}{Inconclusive} All four fail without protection.\\
+Cross-model reuse & Combined security configuration & Not run on 3B & \outcome{statusunknown}{1B pair: panel C} 3B sender unavailable.\\
+Serving timing; HijackKV & Separate experiments & Not run with 3B combined security configuration & \outcome{statusunknown}{TL timing: panel B}\newline\outcome{statusunknown}{8B HijackKV: panel C}\\
 \bottomrule
 \end{tabular}
 \end{table*}

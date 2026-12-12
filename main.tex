@@ -41,17 +41,17 @@
 \maketitle
 
 \begin{abstract}
-Key-value (KV) cache sharing improves the efficiency of large language model (LLM) serving by reusing previously computed attention states, reducing time to first token (TTFT). However, sharing cached representations across requests, users, and models introduces risks to data confidentiality, contextual integrity, and model safety. Existing defenses such as KV-Cloak, CachePrune and Safe-CAM target specific security risks. Their evaluation under distinct threat models and experimental settings leaves their cross-attack effectiveness, interactions, and deployment costs poorly understood. We present KV-Doom, a unified evaluation framework integrating eleven attacks across four families and ten defenses to characterize security, utility, and performance trade-offs. Controlled security experiments using a synthetic taxpayer record show that protection against one attack category does not necessarily extend to others: KV-Cloak prevents the tested cache reconstruction attempts but fails to mitigate timing leakage. To assess deployment costs, we evaluate individual and combined defenses in separate serving experiments using 60 synthetic clinical notes with injected identifiers, Llama-3.2-3B-Instruct, and a single NVIDIA L4 GPU. Safe-CAM retains 95.5\% of baseline average answer similarity, yet 8 of 28 initially acceptable answers fall below our quality threshold. At 50\% document reuse, combining four defenses increases TTFT by 628\% and reduces token cache hit rates from 75\% to 48\%. These findings expose the limits of isolated
+Key-value (KV) cache sharing improves the efficiency of large language model (LLM) serving by reusing previously computed attention states, reducing time to first token (TTFT). However, sharing cached KV states across requests, users, and models introduces risks to data confidentiality, contextual integrity, and model safety. Existing defenses such as KV-Cloak, CachePrune and Safe-CAM target specific security risks. Their evaluation under distinct threat models and experimental settings leaves their cross-attack effectiveness, interactions, and deployment costs poorly understood. We present KV-Doom, a unified evaluation framework integrating eleven attacks across four families and ten defenses to characterize security, utility, and performance trade-offs. Controlled security experiments using a synthetic taxpayer record show that protection against one attack category does not necessarily extend to others: KV-Cloak prevents the tested cache reconstruction attempts but fails to mitigate timing leakage. To assess deployment costs, we evaluate individual and combined defenses in separate serving experiments using 60 synthetic clinical notes with injected identifiers, Llama-3.2-3B-Instruct, and a single NVIDIA L4 GPU. Safe-CAM retains 95.5\% of baseline average answer similarity, yet 8 of 28 answers meeting the baseline quality threshold fall below it. At 50\% document reuse, combining four defenses increases TTFT by 628\% and reduces token cache hit rates from 75\% to 48\%. These findings expose the limits of isolated
 defense evaluations and aggregate utility metrics, motivating
 direct evaluation of candidate defense combinations.
 \end{abstract}
 
 \section{Introduction}
-Large language model (LLM) serving systems reuse cached attention states across requests to reduce time to first token (TTFT) and improve throughput~\cite{pagedattention,sglang,promptcache,cacheblend}. As services handle more users and longer inputs, this reuse helps limit repeated computation and memory demand.
+Large language model (LLM) serving systems reuse cached KV states across requests to reduce time to first token (TTFT) and improve throughput~\cite{pagedattention,sglang,promptcache,cacheblend}. As services handle more users and longer inputs, this reuse helps limit repeated computation and memory demand.
 
-Cached states retain information from user inputs~\cite{kvcloak}. Sharing them across requests, users, and models creates risks to confidentiality~\cite{earlybird,promptpeek}, answer integrity~\cite{hijackkv}, and model safety~\cite{vreparo}. Prior work demonstrates reconstruction~\cite{kvcloak}, side channels~\cite{earlybird,inputsnatch,promptpeek}, poisoning~\cite{hijackkv}, and unsafe cross-model reuse~\cite{vreparo}. Defenses include obfuscation~\cite{kvcloak}, isolation~\cite{kvgov}, selective sharing~\cite{cacheprune}, safety-aware compression~\cite{safecam}, value correction~\cite{vreparo}, and recomputation~\cite{hijackkv}.
+Cached KV states retain information from user inputs~\cite{kvcloak}. Sharing them across requests, users, and models creates risks to confidentiality~\cite{earlybird,promptpeek}, answer integrity~\cite{hijackkv}, and model safety~\cite{vreparo}. Prior work demonstrates reconstruction~\cite{kvcloak}, side channels~\cite{earlybird,inputsnatch,promptpeek}, poisoning~\cite{hijackkv}, and unsafe cross-model reuse~\cite{vreparo}. Defenses include obfuscation~\cite{kvcloak}, isolation~\cite{kvgov}, selective sharing~\cite{cacheprune}, safety-aware compression~\cite{safecam}, value correction~\cite{vreparo}, and recomputation~\cite{hijackkv}.
 
-These defenses are evaluated under different conditions, obscuring which attacks they prevent, how they interact, and what they cost. Protecting stored representations can leave sharing behavior exposed, while combining defenses can introduce substantial overhead. Our evaluation extends beyond compression benchmarks such as Safe-CAM~\cite{safecam} to compare protection and composition across the cache lifecycle.
+These defenses are evaluated under different conditions, obscuring which attacks they prevent, how they interact, and what they cost. Protecting cached KV states can leave sharing behavior exposed, while combining defenses can introduce substantial overhead. Our evaluation extends beyond compression benchmarks such as Safe-CAM~\cite{safecam} to compare protection and composition across the cache lifecycle.
 
 We present \sys{}, a unified evaluation framework integrating eleven attacks and ten defenses. The attacks are organized into four families: cache reconstruction (\emph{Read it}), cache side channels (\emph{Time it}), cache poisoning (\emph{Poison it}), and unsafe cache reuse (\emph{Borrow it}). We evaluate defenses individually and in combination.
 
@@ -85,12 +85,12 @@ LLM inference begins with \emph{prefill}, which processes the input sequence and
 
 Reuse can extend beyond a single request. Prefix caching shares states across requests with identical initial token sequences. Position-independent reuse incorporates independently computed chunks into new contexts~\cite{hijackkv}, while cross-model reuse transfers states between related models~\cite{vreparo}. Compression reduces memory consumption by merging or evicting cached positions~\cite{safecam}.
 
-Cached states can reveal their originating text~\cite{kvcloak}; shared-cache behavior can disclose other users' inputs~\cite{earlybird,inputsnatch,promptpeek}; and reused chunks can corrupt answers~\cite{hijackkv}. Compression and cross-model transfer can also weaken safety behavior~\cite{safecam,vreparo}. Existing defenses protect different boundaries through obfuscation, isolation, selective sharing, safety-aware compression, and correction or recomputation~\cite{kvcloak,kvgov,cacheprune,safecam,vreparo,hijackkv}. \sys{} evaluates their protection, utility, and serving costs together.
+Cached KV states can reveal their originating text~\cite{kvcloak}; shared-cache behavior can disclose other users' inputs~\cite{earlybird,inputsnatch,promptpeek}; and reused chunks can corrupt answers~\cite{hijackkv}. Compression and cross-model transfer can also weaken safety behavior~\cite{safecam,vreparo}. Existing defenses protect different boundaries through obfuscation, isolation, selective sharing, safety-aware compression, and correction or recomputation~\cite{kvcloak,kvgov,cacheprune,safecam,vreparo,hijackkv}. \sys{} evaluates their protection, utility, and serving costs together.
 
 \subsection{Threat Model}
 \label{sec:threat-model}
 
-We consider confidentiality, answer integrity, and model safety in a multi-tenant document-querying service that retains KV states. Table~\ref{tab:families} distinguishes four settings. In \emph{Read it}, an adversary receives stored KV tensors, public model weights, and the tokenizer, but neither the original text nor protection keys. In \emph{Time it}, a co-tenant observes its own requests through latency, reuse indicators, or serving order, without reading another tenant's tensors. In \emph{Poison it}, an adversary controls an independently cached contextual chunk. In \emph{Borrow it}, server-side compression or cross-model reuse can weaken safety without adversarial access to stored tensors.
+We consider confidentiality, answer integrity, and model safety in a multi-tenant document-querying service that retains KV states. Table~\ref{tab:families} distinguishes four settings. In \emph{Read it}, an adversary receives cached KV tensors, public model weights, and the tokenizer, but neither the original text nor protection keys. In \emph{Time it}, a co-tenant observes its own requests through latency, reuse indicators, or serving order, without reading another tenant's tensors. In \emph{Poison it}, an adversary controls an independently cached contextual chunk. In \emph{Borrow it}, server-side compression or cross-model reuse can weaken safety without adversarial access to cached KV tensors.
 
 The capabilities are specific to each setting. We trust the serving process to enforce defenses and protect their keys. Cache-read experiments deliberately expose snapshots; obtaining unauthorized access and compromising the trusted process are outside scope.
 
@@ -99,9 +99,9 @@ The capabilities are specific to each setting. We trust the serving process to e
 \sys{} integrates eleven attack mechanisms and ten defenses. Figure~\ref{fig:system-overview} locates the defenses within the cache lifecycle; Table~\ref{tab:families} maps them to the relevant capabilities and security failures.
 
 \noindent\textbf{Document serving.}
-The \emph{declared-field confidentiality boundary} withholds user-designated sensitive values before tokenization and checks generated responses for disclosure. We refer to it as the \emph{confidentiality boundary} below.
+The system withholds user-designated sensitive values before tokenization and checks generated responses for their disclosure. We call this mechanism the \emph{confidentiality boundary}.
 
-During ingestion, the service prepares the permitted document context and looks up eligible cached states. It computes missing states, applies the selected compression and storage protections, and retains the resulting cache in the document session. Subsequent chat requests restore that cache and continue inference with the query. Configurable defenses act at prefill, compression, storage, sharing, and reuse, and can be enabled individually or in combination.
+During ingestion, the service prepares the permitted document context and looks up eligible cached KV states. It computes missing states, applies the selected compression and storage protections, and retains the resulting cache in the document session. Subsequent chat requests restore that cache and continue inference with the query. Configurable defenses act at prefill, compression, storage, sharing, and reuse, and can be enabled individually or in combination.
 
 \smallskip
 \noindent\textbf{Evaluation harnesses.}
@@ -124,7 +124,7 @@ Attack Family & Adversarial Capability & Attacks & Defenses \\
 \midrule
 
 Read it: Cache reconstruction
-& Access to stored KV tensors and public model weights
+& Access to cached KV tensors and public model weights
 & Value collision, KV inversion, KV injection~\cite{kvcloak}
 & Confidentiality boundary (prefill); KV-Cloak~\cite{kvcloak} (storage); session isolation (sharing) \\
 
@@ -150,7 +150,7 @@ Borrow it: Unsafe cache reuse
 \subsection{Attack and Defense Mechanisms}
 
 \noindent\textbf{Read it: Cache reconstruction.}
-We integrate the value-collision, KV-inversion, and KV-injection mechanisms studied by Luo et al.~\cite{kvcloak}. We also evaluate an alternative inversion baseline; Appendix~\ref{app:reproducibility} explains the implementation rationale. KV-Cloak applies a reversible keyed transformation to stored states. Our adapter uses the released transformation but restores states on the CPU within the trusted process, rather than using the original operator-fused implementation. Reported serving costs therefore characterize this adapter. Adaptive attacks on cache obfuscation~\cite{shuffling} are outside our evaluation.
+We integrate the value-collision, KV-inversion, and KV-injection mechanisms studied by Luo et al.~\cite{kvcloak}. We also evaluate an alternative inversion baseline; Appendix~\ref{app:reproducibility} explains the implementation rationale. KV-Cloak applies a reversible keyed transformation to cached KV states. Our adapter uses the released transformation but restores states on the CPU within the trusted process, rather than using the original operator-fused implementation. Reported serving costs therefore characterize this adapter. Adaptive attacks on cache obfuscation~\cite{shuffling} are outside our evaluation.
 
 Session isolation denies cross-tenant snapshot access. Once tensors are exposed, confidentiality depends on representation protection or the prior removal of sensitive input.
 
@@ -164,12 +164,12 @@ HijackKV~\cite{hijackkv} exploits the mismatch between a chunk's original contex
 
 \smallskip
 \noindent\textbf{Borrow it: Unsafe cache reuse.}
-Lin et al.~\cite{vreparo} show that transferring states between base and instruction-tuned models can undermine refusals; Ma et al.~\cite{safecam} identify safety risks under compression. For cross-model reuse, we evaluate VReparo's correction of transferred values and fallback to native inference. For compression, we compare conventional merging with Safe-CAM and test secret-span filtering separately. Safe-CAM aims to preserve safety during compression; it does not provide confidentiality for exposed tensors. Our experiments use synthetic confidentiality and refusal checks, with legitimate-answer checks alongside them; they do not establish general harmful-content safety.
+Lin et al.~\cite{vreparo} show that transferring states between base and instruction-tuned models can undermine refusals; Ma et al.~\cite{safecam} identify safety risks under compression. For cross-model reuse, we evaluate VReparo's correction of transferred values and fallback to \emph{native inference}: the receiving model processes the input itself rather than reusing cached KV states from another model. For compression, we compare conventional merging with Safe-CAM and test secret-span filtering separately. Safe-CAM aims to preserve safety during compression; it does not provide confidentiality for exposed tensors. Our experiments use synthetic confidentiality and refusal checks, with legitimate-answer checks alongside them; they do not establish general harmful-content safety.
 
 \begin{figure*}[!t]
 \centering
 \input{figures/system-overview}
-\caption{Defenses protect different parts of the cache lifecycle. Protecting stored states alone leaves sharing behavior and unsafe reuse exposed, so defense selection must start with the operation that leaks information. Solid arrows show serving flow; dashed links identify the exposures studied.}
+\caption{Defenses protect different parts of the cache lifecycle. Protecting cached KV states alone leaves sharing behavior and unsafe reuse exposed, so defense selection must start with the operation that leaks information. Solid arrows show serving flow; dashed links identify the security risks studied.}
 \label{fig:system-overview}
 \end{figure*}
 
@@ -195,7 +195,7 @@ Evaluation & Question and evidence \\
 \midrule
 Individual defenses\newline (Section~\ref{sec:pa-security}) & Can a defense stop a specific leak or corrupted answer? Tests use a tax record with a known secret and known answers. \\
 \rowcolor{tablerow}
-Combined security test\newline (Section~\ref{sec:pa-security}) & Can several defenses together stop the available attacks? This uses a separate security configuration. \\
+Combined security configuration\newline (Section~\ref{sec:pa-security}) & Can several defenses together stop the available attacks? This uses a separate security configuration. \\
 Clinical serving\newline (Sections~\ref{sec:pa-latency}--\ref{sec:pa-composition}) & What does protection cost, and do useful answers survive? Clinical questions measure response time, cache reuse, memory, and answer quality. \\
 \rowcolor{tablerow}
 Document benchmark\newline (Section~\ref{sec:pa-utility}) & Do quality losses recur on another workload, and does cache capacity affect cost? LongBench questions are tested with two cache memory limits. \\
@@ -209,14 +209,14 @@ Table~\ref{tab:configurations} explains the purpose of each evaluation. Model si
 Asclepius notes and question-answer pairs were generated from public case reports~\cite{asclepius}. We inject synthetic identifiers without changing the reference answers. Clinical serving runs on one NVIDIA L4 with eight tenants, document reuse fractions of 0, 0.5, and 1, and three repetitions. Appendix~\ref{app:reproducibility} records sampling, generation limits, and seeds.
 
 \subsubsection{Defense Configurations}
-The \emph{combined serving configuration} enables KV-Cloak, tenant salting, Safe-CAM, and the confidentiality boundary, with nominal 75\% token retention in the clinical experiments. Secret-span filtering runs only where explicitly labeled. Selective-sharing pools, VReparo, cross-model fallback, and poisoning recomputation use specialized harnesses. Two component ablations remove KV-Cloak or Safe-CAM from the serving combination.
+The \emph{combined serving configuration} enables KV-Cloak, tenant salting, Safe-CAM, and the confidentiality boundary, with a 75\% token retention target in the clinical experiments. Secret-span filtering runs only where explicitly labeled. Selective-sharing pools, VReparo, cross-model fallback, and poisoning recomputation use specialized harnesses. Two component ablations remove KV-Cloak or Safe-CAM from the serving combination.
 
-The separate \emph{security preset} enables session isolation, serving defenses, selective sharing, VReparo, and native fallback where applicable. Its timing sandbox uses boundary salting, selective sharing, and field withholding. Its 64-position compression budget differs from clinical 75\% retention, so preset outcomes are not security evidence for the clinical configuration.
+The separate \emph{combined security configuration} enables session isolation, serving defenses, selective sharing, VReparo, and native fallback where applicable. Its timing sandbox uses boundary salting, selective sharing, and the confidentiality boundary. Its 64-position compression budget differs from the clinical 75\% token retention target, so outcomes from this configuration are not security evidence for the clinical configuration.
 
 \subsubsection{Metrics and Measurement}
 An attack must succeed without protection before a defense can receive credit; failure in both runs is \emph{inconclusive}. Cache-read tests measure identifier recovery, token accuracy, and ROUGE-L recall. Timing tests measure membership and field recovery, excluding failed calibrations and using victim-absent trials to check false positives. HijackKV counts answers containing the targeted incorrect value but not the legitimate value. Refusal loss and compression-induced disclosure require a refusal under native or uncompressed inference, respectively.
 
-Utility comparisons hold the model, cache budget, and generation limit constant. For clinical notes, we report mean token F1 against the reference answer and paired changes with 95\% bootstrap intervals over notes. We call answers with undefended F1~$\geq 0.5$ \emph{baseline-qualified}. The regression rate is the proportion of these answers that fall below the threshold under a defense. This threshold measures token overlap, not factual correctness; sampled answers also receive qualitative review.
+Utility comparisons hold the model, cache budget, and generation limit constant. For clinical notes, we report mean token F1 against the reference answer and paired changes with 95\% bootstrap intervals over notes. The \emph{baseline quality threshold} is token F1~$\geq 0.5$ without a defense. The regression rate is the fraction of answers meeting this threshold that fall below it with a defense. This threshold measures token overlap, not factual correctness; sampled answers also receive qualitative review.
 
 Serving measurements cover ingest latency, chat TTFT, sequential throughput, token cache hits, and memory. Hit rate aggregates matched tokens over all ingest and chat prompt tokens. Tables report medians. In Figure~\ref{fig:clinical-overhead}, points show paired median changes and whiskers span the three repetitions, not confidence intervals. Overheads use paired comparisons with the undefended baseline. Appendix~\ref{app:reproducibility} gives timing and memory definitions; sequential throughput describes this workload, not concurrent capacity.
 
@@ -225,7 +225,7 @@ A \emph{no-op control} executes the adapter while disabling its protection opera
 \subsection{Security Effectiveness}
 \label{sec:pa-security}
 
-Table~\ref{tab:security-results} summarizes the findings; Table~\ref{tab:security-details} in Appendix~\ref{app:reproducibility} retains every mechanism-specific trial count and calibration result. Counts are separate observations, not pooled success rates. Coverage labels name the tested models and panels: the 1B pair for cross-model reuse, TL for serving-path timing, and 8B for HijackKV. These are separate from the 3B preset.
+Table~\ref{tab:security-results} summarizes the findings; Table~\ref{tab:security-details} in Appendix~\ref{app:reproducibility} retains every mechanism-specific trial count and calibration result. Counts are separate observations, not pooled success rates. Coverage labels name the tested models and panels: the 1B pair for cross-model reuse, TL for serving-path timing, and 8B for HijackKV. These are separate from the 3B combined security configuration.
 
 \input{security-results}
 
@@ -237,8 +237,8 @@ Victim-absent trials produce no false positives for either membership detection 
 \paragraph{Repair is conditional}
 HijackKV corrupts one of eight answers from the 8B model. Full recomputation repairs that case but raises median TTFT from 27.4 to 58.7~ms, near the 61.5~ms no-reuse baseline, removing about 92\% of the reuse savings. Partial recomputation is inconsistent. VReparo restores two selected native refusals under value-only reuse, but none under full KV reuse. It retains the wages answer and adds about 9~ms per request after a 64~s fit; output-length differences prevent a direct generation-time comparison.
 
-\paragraph{Coverage of the 3B security preset}
-The 3B preset prevents four of eight tested mechanisms; the other four fail undefended and are inconclusive. Table~\ref{tab:security-results} identifies tests on other models. Protection under the clinical serving configuration remains untested.
+\paragraph{Coverage of the 3B combined security configuration}
+The 3B combined security configuration prevents four of eight tested mechanisms; the other four fail undefended and are inconclusive. Table~\ref{tab:security-results} identifies tests on other models. Protection under the clinical serving configuration remains untested.
 
 \subsection{Serving Latency and Throughput}
 \label{sec:pa-latency}
@@ -247,7 +247,7 @@ We next measure the cost of the clinical serving configuration. Table~\ref{tab:p
 
 \begin{table*}[!t]
 \centering
-\caption{Clinical workload (3B, L4, eight tenants, 50\% reuse). Costs are paired median changes across three repetitions; baseline ingest is 432~ms, TTFT 488~ms, and throughput 0.44 requests/s. Utility uses 45 held-out notes in one pass: $\Delta$F1 is the paired mean change (baseline 0.551). Answer-quality regressions count losses among the 28 answers scoring F1 $\ge 0.5$ undefended that fall below 0.5 with defense. Safe-CAM arms retain 75\% (Figure~\ref{fig:clinical-calibration}).}
+\caption{Clinical workload (3B, L4, eight tenants, 50\% reuse). Costs are paired median changes across three repetitions; baseline ingest is 432~ms, TTFT 488~ms, and throughput 0.44 requests/s. Utility uses 45 held-out notes in one pass: $\Delta$F1 is the paired mean change (baseline 0.551). Answer-quality regressions count losses among the 28 answers scoring F1 $\ge 0.5$ undefended that fall below 0.5 with defense. Safe-CAM configurations use a 75\% token retention target (Figure~\ref{fig:clinical-calibration}).}
 \label{tab:pa-clin}
 \small
 \begin{tabular}{@{}lrrrrrr@{}}
@@ -264,12 +264,12 @@ KV-Cloak & +1,073\% & +271\% & $-59\%$ & 72\% & $-0.011$ & 1/28 \\
 \quad no-op control & +30\% & +29\% & $-3\%$ & 72\% & $-0.001$ & 1/28 \\
 Tenant salting & +1\% & $-3\%$ & +1\% & 47\% & $+0.002$ & 2/28 \\
 Confidentiality boundary & 0\% & +2\% & 0\% & 76\% & $+0.003$ & 0/28 \\
-Safe-CAM, 75\% retention & +1,810\% & +603\% & $-76\%$ & 73\% & $-0.025$ & 8/28 \\
+Safe-CAM, 75\% target & +1,810\% & +603\% & $-76\%$ & 73\% & $-0.025$ & 8/28 \\
 \quad no-op control & +2,651\% & +299\% & $-74\%$ & 73\% & $-0.001$ & 2/28 \\
 \midrule
-Combined & +3,667\% & +628\% & $-84\%$ & 48\% & $+0.005$ & 3/28 \\
-Combined without Safe-CAM & +1,715\% & +316\% & $-67\%$ & 47\% & $-0.002$ & 1/28 \\
-Combined without KV-Cloak & +3,487\% & +603\% & $-83\%$ & 48\% & $+0.008$ & 4/28 \\
+\shortstack[l]{Combined serving\\configuration} & +3,667\% & +628\% & $-84\%$ & 48\% & $+0.005$ & 3/28 \\
+\shortstack[l]{Combined serving configuration\\without Safe-CAM} & +1,715\% & +316\% & $-67\%$ & 47\% & $-0.002$ & 1/28 \\
+\shortstack[l]{Combined serving configuration\\without KV-Cloak} & +3,487\% & +603\% & $-83\%$ & 48\% & $+0.008$ & 4/28 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -277,43 +277,43 @@ Combined without KV-Cloak & +3,487\% & +603\% & $-83\%$ & 48\% & $+0.008$ & 4/28
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/clinical-overhead.pdf}
-\caption{Protection can cost more than the reuse it preserves. Disabling reuse adds little latency compared with our combined adapters, while the no-op controls show substantial cost even without the protection operation. Integration choices therefore matter when judging whether protected sharing is worthwhile.}
+\caption{Protection can cost more than the reuse it preserves. Disabling reuse adds little latency compared with our combined serving configuration, while the no-op controls show substantial cost even without the protection operation. Integration choices therefore matter when judging whether protected sharing is worthwhile.}
 \label{fig:clinical-overhead}
 \end{figure}
 
 \paragraph{Reuse benefits and low-cost controls}
-Disabling prefix-cache reuse increases TTFT by 18\% and reduces throughput by 4\%, compared with 628\% and 84\% for the combined configuration. Figure~\ref{fig:clinical-overhead} places these costs alongside the no-op controls: in this sequential workload, the savings from reuse are small next to the overhead of our combined adapters. Tenant salting and the confidentiality boundary add little latency across reuse levels. Their TTFT changes range from $-4\%$ to $+6\%$ and $+1\%$ to $+5\%$, respectively, with ingest within 6\% of baseline.
+Disabling prefix-cache reuse increases TTFT by 18\% and reduces throughput by 4\%, compared with 628\% and 84\% for the combined serving configuration. Figure~\ref{fig:clinical-overhead} places these costs alongside the no-op controls: in this sequential workload, the savings from reuse are small next to the overhead of our combined serving configuration. Tenant salting and the confidentiality boundary add little latency across reuse levels. Their TTFT changes range from $-4\%$ to $+6\%$ and $+1\%$ to $+5\%$, respectively, with ingest within 6\% of baseline.
 
 \paragraph{Adapter overheads and published results}
 Our KV-Cloak adapter increases clinical TTFT by 181--301\% and ingest by 446--1,763\%, reducing sequential throughput by 38--71\%. Its no-op control adds 29--41\% to ingest and TTFT, showing that integration alone contributes measurable cost. Luo et al.~\cite{kvcloak}, by contrast, report fused computational overhead of 0.30--0.45\% relative to prefill on Llama-3.1-8B, and 0.83--1.53\% without fusion (Table XII). Our end-to-end CPU-adapter measurements differ in model, workload, execution path, and timing scope. They do not reproduce this low overhead, but they neither refute the microbenchmark nor isolate missing fusion as the cause.
 
-Safe-CAM at 75\% retention raises TTFT by 578--610\% and ingest by 406--3,766\%. Its no-op path already adds 281--325\% to TTFT, demonstrating substantial cost from token-by-token processing before merging or eviction. Because the no-op path retains more positions, it can also cost more at ingestion than the compressed configuration. These controls explain why measured integration costs must accompany comparisons of defense mechanisms.
+Safe-CAM with a 75\% token retention target raises TTFT by 578--610\% and ingest by 406--3,766\%. Its no-op path already adds 281--325\% to TTFT, demonstrating substantial cost from token-by-token processing before merging or eviction. Because the no-op path retains more positions, it can also cost more at ingestion than the compressed configuration. These controls explain why measured integration costs must accompany comparisons of defense mechanisms.
 
 \subsection{Cache Reuse and Memory Consumption}
 \label{sec:pa-memory}
 
-On the clinical workload, the undefended token cache hit rate increases from 51\% to 75\% and 92\% as the document reuse fraction increases from 0 to 0.5 and 1. Tenant salting and the combined defense configuration maintain hit rates of 47\% and 48\%, respectively, across reuse levels, reflecting the loss of cross-tenant document reuse. At full document reuse, shared-pool memory increases from 51~MB without defenses to 103~MB with KV-Cloak and 220~MB with the combined configuration. Tenant salting fills the configured 268~MB pool. This ceiling constrains retained cache here, without establishing memory requirements for other workloads or capacities.
+On the clinical workload, the undefended token cache hit rate increases from 51\% to 75\% and 92\% as the document reuse fraction increases from 0 to 0.5 and 1. Tenant salting and the combined serving configuration maintain hit rates of 47\% and 48\%, respectively, across reuse levels, reflecting the loss of cross-tenant document reuse. At full document reuse, shared-pool memory increases from 51~MB without defenses to 103~MB with KV-Cloak and 220~MB with the combined serving configuration. Tenant salting fills the configured 268~MB pool. This ceiling constrains retained cache here, without establishing memory requirements for other workloads or capacities.
 
 \subsection{Answer Utility}
 \label{sec:pa-utility}
 
 \paragraph{Clinical workload}
-For these clinical serving arms, mean answer F1 and individual regressions tell different stories. Safe-CAM preserves 95.5\% of baseline mean token F1 on the held-out clinical notes, yet eight of 28 baseline-qualified answers fall below the threshold.
+For these clinical defense configurations, mean answer F1 and individual regressions tell different stories. Safe-CAM preserves 95.5\% of baseline mean token F1 on the held-out clinical notes, yet eight of 28 answers meeting the baseline quality threshold fall below the threshold.
 
-To choose a compression setting, we evaluate Safe-CAM at retention rates of 25\%, 50\%, 75\%, and 100\%, subject to a maximum budget of 1,024 positions. Before evaluation, we set an operational utility rule: retain at least 90\% of baseline mean F1 with at most 10\% regressions. These tolerances screen compression settings; they are not clinically validated safety thresholds. No tested retention below 100\% satisfies both requirements on the 15 calibration notes (Figure~\ref{fig:clinical-calibration}). We use 75\% retention in subsequent experiments as the best tested compression setting, although it fails the utility rule.
+To choose a compression setting, we evaluate Safe-CAM with token retention targets of 25\%, 50\%, 75\%, and 100\%, subject to a maximum budget of 1,024 positions. Before evaluation, we set an operational utility rule: retain at least 90\% of baseline mean F1 with at most 10\% regressions. These tolerances screen compression settings; they are not clinically validated safety thresholds. No tested token retention target below 100\% satisfies both requirements on the 15 calibration notes (Figure~\ref{fig:clinical-calibration}). We use a 75\% token retention target in subsequent experiments as the best tested compression setting, although it fails the utility rule.
 
 
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/clinical-calibration.pdf}
-\caption{Compression must be checked against both average quality and individual answer losses. Only nominal 100\% retention meets both calibration requirements; none of the tested compressed settings is acceptable under this utility rule. Dashed lines mark the two requirements.}
+\caption{Compression must be checked against both average quality and individual answer losses. Only the 100\% token retention target meets both calibration requirements; none of the tested compressed settings is acceptable under this utility rule. Dashed lines mark the two requirements.}
 \label{fig:clinical-calibration}
 \end{figure}
 
-Nominal retention sets a fraction of prompt positions, but the 1,024-position cap can lower effective retention on longer inputs. Figure~\ref{fig:clinical-calibration} shows both criteria; Table~\ref{tab:pa-retention} in the appendix lists the exact values.
+The token retention target specifies a fraction of prompt positions, but the 1,024-position cap can lower effective retention on longer inputs. Figure~\ref{fig:clinical-calibration} shows both criteria; Table~\ref{tab:pa-retention} in the appendix lists the exact values.
 
-Calibration and held-out estimates use 15 and 45 different notes and different regression denominators; higher held-out scores do not measure an improvement in the method. At 75\% retention, the held-out paired F1 change is $-0.025$ (95\% bootstrap interval $[-0.056,0.005]$), and the eight threshold crossings yield a regression rate of 29\% (interval 14--46\%). The combined configuration has three such regressions (11\%, interval 0--25\%), whereas configurations without compression exhibit at most two. Figure~\ref{fig:clinical-paired-f1} pairs each undefended answer score with its defended score at 75\% retention. The diagonal marks unchanged F1; dashed lines mark F1 0.5. Red downward and blue upward triangles show threshold losses and gains; points may overlap. These crossings measure token overlap, not established factual errors. Safe-CAM and Combined also have six and four upward crossings.
+Calibration and held-out estimates use 15 and 45 different notes and different regression denominators; higher held-out scores do not measure an improvement in the method. At a 75\% token retention target, the held-out paired F1 change is $-0.025$ (95\% bootstrap interval $[-0.056,0.005]$), and the eight threshold crossings yield a regression rate of 29\% (interval 14--46\%). The combined serving configuration has three such regressions (11\%, interval 0--25\%), whereas configurations without compression exhibit at most two. Figure~\ref{fig:clinical-paired-f1} pairs each undefended answer score with its defended score with a 75\% token retention target. The diagonal marks unchanged F1; dashed lines mark F1 0.5. Red downward and blue upward triangles show threshold losses and gains; points may overlap. These crossings measure token overlap, not established factual errors. Safe-CAM and the combined serving configuration also have six and four upward crossings.
 
 \begin{figure}[t]
 \centering
@@ -323,20 +323,20 @@ Calibration and held-out estimates use 15 and 45 different notes and different r
 \end{figure}
 
 \paragraph{LongBench workload}
-We check whether utility losses extend to another workload using 15 MultiFieldQA-en questions from LongBench~\cite{longbench}, spanning ten documents of 1,287--3,707 context tokens. Safe-CAM and the combined configuration retain 55\% of baseline mean F1 and lose four of nine baseline-qualified answers. These outcomes are unchanged between the default 268~MB pool and the matched 4,295~MB rerun. Both use nominal 75\% retention and a 1,024-position cap, so effective retention falls below nominal for longer inputs. Appendix~\ref{app:reproducibility} gives the protocol.
+We check whether utility losses extend to another workload using 15 MultiFieldQA-en questions from LongBench~\cite{longbench}, spanning ten documents of 1,287--3,707 context tokens. Safe-CAM and the combined serving configuration retain 55\% of baseline mean F1 and lose four of nine answers meeting the baseline quality threshold. These outcomes are unchanged between the default 268~MB pool and the matched 4,295~MB rerun. Both use a 75\% token retention target and a 1,024-position cap, so achieved token retention falls below the target for longer inputs. Appendix~\ref{app:reproducibility} gives the protocol.
 
-With 4,295~MB, KV-Cloak preserves all nine baseline-qualified answers (mean F1 retention 1.02) and matches the baseline token hit rate of 70\%, with TTFT and ingest increases of 517\% and 2,150\%. In the default pool, its float32 blocks cannot retain one complete document; all 15 chat requests miss, and TTFT rises by 4,264\%. This larger overhead reflects the interaction between storage precision and pool capacity, rather than transformation cost alone.
+With 4,295~MB, KV-Cloak preserves all nine answers meeting the baseline quality threshold (mean F1 retention 1.02) and matches the baseline token hit rate of 70\%, with TTFT and ingest increases of 517\% and 2,150\%. In the default pool, its float32 blocks cannot retain one complete document; all 15 chat requests miss, and TTFT rises by 4,264\%. This larger overhead reflects the interaction between storage precision and pool capacity, rather than transformation cost alone.
 
 \subsection{Defense Composition}
 \label{sec:pa-composition}
 
 On the clinical workload, the combined serving configuration increases TTFT by 608--646\% and ingest by 3,603--3,900\% across reuse levels, while reducing sequential throughput by 81--85\%. Targeted component ablations at a reuse fraction of 0.5 show that removing Safe-CAM reduces TTFT overhead from 628\% to 316\%, whereas removing KV-Cloak leaves an overhead of 603\%. Across reuse levels, removing Safe-CAM leaves a TTFT increase of 315--346\%. Safe-CAM accounts for much of the combined cost in this comparison. Costs are not additive: composition changes both reuse and processing.
 
-Clinical and LongBench utility losses extend the compression trade-off beyond the tax-record fixture; the LongBench capacity comparison also shows that pool size can dominate apparent cost.
+Clinical and LongBench utility losses extend the compression trade-off beyond the synthetic tax record; the LongBench capacity comparison also shows that pool size can dominate apparent cost.
 
-The combined configuration's mean answer F1 remains close to the undefended baseline (paired change $+0.005$, 95\% bootstrap interval $[-0.026,0.036]$). It has fewer observed regressions than Safe-CAM alone (3/28 versus 8/28), but the wide intervals leave this difference unresolved. The arm without KV-Cloak has four regressions rather than three (Table~\ref{tab:pa-clin}); this one-answer difference does not show that KV-Cloak improves utility. Individual utility results do not predict combined behavior.
+The combined serving configuration's mean answer F1 remains close to the undefended baseline (paired change $+0.005$, 95\% bootstrap interval $[-0.026,0.036]$). It has fewer observed regressions than Safe-CAM alone (3/28 versus 8/28), but the wide intervals leave this difference unresolved. The configuration without KV-Cloak has four regressions rather than three (Table~\ref{tab:pa-clin}); this one-answer difference does not show that KV-Cloak improves utility. Individual utility results do not predict combined behavior.
 
-A qualitative review identifies an incorrect answer under the combined configuration that F1 misses. The Sonnet 5.5 review of 44 sampled answer pairs also illustrates the opposite problem: F1 can penalize valid rewording. These examples motivate factual review alongside overlap scores; Appendix~\ref{app:reproducibility} gives the audit protocol and findings.
+A qualitative review identifies an incorrect answer under the combined serving configuration that F1 misses. The Sonnet 5.5 review of 44 sampled answer pairs also illustrates the opposite problem: F1 can penalize valid rewording. These examples motivate factual review alongside overlap scores; Appendix~\ref{app:reproducibility} gives the audit protocol and findings.
 
 \section{Deployment Implications}
 \label{sec:assurance}
@@ -344,10 +344,10 @@ A qualitative review identifies an incorrect answer under the combined configura
 The results suggest four practices for evaluating a candidate cache configuration.
 
 \paragraph{Match protection to the exposed operation}
-Choose defenses for the operation that exposes information. Obfuscation protects stored representations; session isolation restricts access; salting restricts reuse. Test each defense against an attack that succeeds without protection, then test the proposed combination directly. Success against one exposure does not imply protection against the others.
+Choose defenses for the operation that exposes information. Obfuscation protects cached KV states; session isolation restricts access; salting restricts reuse. Test each defense against an attack that succeeds without protection, then test the proposed combination directly. Success against one security risk does not imply protection against the others.
 
 \paragraph{Measure integration costs}
-Include no-op controls and vary cache capacity when comparing implementations. Adapter execution, storage precision, and the ability to retain complete documents can dominate measured overhead. For services with modest reuse benefits, also compare protected sharing with disabling cross-request reuse. Disabling cross-request reuse does not remove the cache created for each request. If those stored states are exposed, their confidentiality still depends on protections such as obfuscation.
+Include no-op controls and vary cache capacity when comparing implementations. Adapter execution, storage precision, and the ability to retain complete documents can dominate measured overhead. For services with modest reuse benefits, also compare protected sharing with disabling cross-request reuse. Disabling cross-request reuse does not remove the cache created for each request. If those cached KV states are exposed, their confidentiality still depends on protections such as obfuscation.
 
 \paragraph{Inspect individual answers}
 Report per-answer regressions alongside aggregate similarity. Review factual correctness separately: an F1 threshold can flag a useful change for inspection, but it can also penalize rewording or miss a contradiction.
@@ -360,16 +360,16 @@ Measure security, utility, and cost with the same defenses and budgets. Our sepa
 KV-Cloak uses an unfused CPU adapter; Safe-CAM processes prefill and chat suffixes token by token. These costs do not characterize the optimized original systems. The timing sandbox and selective-sharing pool also differ from production observation channels.
 
 \paragraph{Representativeness}
-Security trials use one synthetic tax document and few questions. Clinical notes and answers are synthetic, with only 28 baseline-qualified held-out answers. LongBench covers 15 questions over ten short documents. Clinical and LongBench utility each use one pass per configuration; most security cells also run once, while clinical serving performance uses three repetitions. Serving profiles cover only the 3B model, leaving larger-model scaling untested. Sequential, in-process requests omit network jitter, concurrency, and tenant churn. Exact model revisions and some runtime versions were not archived.
+Security trials use one synthetic tax document and few questions. Clinical notes and answers are synthetic, with only 28 held-out answers meeting the baseline quality threshold. LongBench covers 15 questions over ten short documents. Clinical and LongBench utility each use one pass per configuration; most security cells also run once, while clinical serving performance uses three repetitions. Serving profiles cover only the 3B model, leaving larger-model scaling untested. Sequential, in-process requests omit network jitter, concurrency, and tenant churn. Exact model revisions and some runtime versions were not archived.
 
 \paragraph{Measurement limits}
 Exact matching misses partial or encoded secrets, refusals use a string heuristic, and failed reconstruction does not prove confidentiality. Adaptive obfuscation attacks~\cite{shuffling} are unevaluated. Timing results require calibration. F1 can miss factual errors; the biased, single-pass language-model audit has no human validation or source notes. The SSN pattern used by \texttt{drop\_pii} misses dot-format SSNs and record numbers unless those values are declared. Budget caps lower effective retention. The LongBench capacity comparison covers only short benchmark documents.
 
 \paragraph{Incomplete combined evaluation}
-The 3B security preset differs from the clinical serving configuration. Four executed 3B attacks fail undefended, and cross-model reuse is unavailable. HijackKV repair rests on one successful hijack, with no 8B application-serving profile. No tested configuration establishes comprehensive protection together with acceptable application utility.
+The 3B combined security configuration differs from the clinical serving configuration. Four executed 3B attacks fail undefended, and cross-model reuse is unavailable. HijackKV repair rests on one successful hijack, with no 8B application-serving profile. No tested configuration establishes comprehensive protection together with acceptable application utility.
 
 \section{Conclusion}
-\sys{} shows that protecting stored cache data is only one part of securing an LLM service. A defense can stop direct recovery of private text while leaving timing leaks open. Restricting reuse between users can stop those signals, but also removes some of the sharing benefit.
+\sys{} shows that protecting cached KV states is only one part of securing an LLM service. A defense can stop direct recovery of private text while leaving timing leaks open. Restricting reuse between users can stop those signals, but also removes some of the sharing benefit.
 
 Useful answers and practical cost deserve equal attention. Compression can preserve a reassuring average score while making individual answers worse. In our testbed, the implemented defenses can also cost much more time than cache reuse saves. A defense that works in isolation may therefore be a poor choice for the complete service.
 
