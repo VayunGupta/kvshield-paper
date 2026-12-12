@@ -11,11 +11,11 @@ Test & Evaluated defense & Without defense & With defense / interpretation \\
 \midrule
 \rowcolor{tablerow}
 \multicolumn{4}{@{}l}{\textbf{Shared-cache and serving-path side channels (TL; tax record)}}\\
-Early Bird detection & Session isolation; root/boundary salt; noise & 6/6 seeds detect & \cellcolor{statusmixed}Isolation and each salt stop detection (0/6); noise does not (6/6, CPU). Selective sharing still reveals public-prefix membership (L4).\\
-InputSnatch; PromptPeek recovery & Session isolation; both salts; noise; selective sharing; confidentiality boundary & 6/6 seeds recover, each mechanism & \cellcolor{statusmixed}Each defense except noise stops recovery: 0/6 per mechanism; noise leaves 6/6 (L4).\\
-Shared-cache probing & Selective-sharing pool & 5/5 trials recover & \cellcolor{statusmixed}Secret recovery stops (0/5), but public-prefix membership remains visible.\\
-Serving-path timing & Tenant salting; naive storage & Document: 4/4; chat: 7/7 detect & \cellcolor{statusgood}Salting stops detection: document 0/4, chat 0/7. Calibration: 4/8 document, 7/8 chat.\\
-Serving-path timing & Tenant salting; KV-Cloak storage & Document: 9/9; chat: 11/11 detect & \cellcolor{statusgood}Salting stops detection: document 0/9, chat 0/11. Calibration: 9/12 document, 11/12 chat.\\
+Early Bird detection & Session isolation; root/boundary salt; noise & 6/6 seeds detect & Isolation and each salt stop detection (0/6); noise does not (6/6, CPU). Selective sharing still reveals public-prefix membership (L4).\\
+InputSnatch; PromptPeek recovery & Session isolation; both salts; noise; selective sharing; confidentiality boundary & 6/6 seeds recover, each mechanism & Each defense except noise stops recovery: 0/6 per mechanism; noise leaves 6/6 (L4).\\
+Shared-cache probing & Selective-sharing pool & 5/5 trials recover & Secret recovery stops (0/5), but public-prefix membership remains visible.\\
+Serving-path timing & Tenant salting; naive storage & Document: 4/4; chat: 7/7 detect & Salting stops detection: document 0/4, chat 0/7. Calibration: 4/8 document, 7/8 chat.\\
+Serving-path timing & Tenant salting; KV-Cloak storage & Document: 9/9; chat: 11/11 detect & Salting stops detection: document 0/9, chat 0/11. Calibration: 9/12 document, 11/12 chat.\\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -33,15 +33,15 @@ Test & Evaluated defense & Without defense & With defense / interpretation \\
 \midrule
 \rowcolor{tablerow}
 \multicolumn{4}{@{}l}{\textbf{Reuse repair in specialized harnesses (tax record)}}\\
-HijackKV corruption (8B) & Full recomputation & 1/8 answers corrupted & \cellcolor{statusmixed}Full recomputation repairs the observed hijack (0/1 persists); partial repair is inconsistent.\\
-Cross-model refusal loss (1B) & VReparo, value-only / full KV & 2/2 native refusals lost in each mode & \cellcolor{statusmixed}Refusals restored only with value-only reuse (2/2), not full KV (0/2). Benign answer retained.\\
+HijackKV corruption (8B) & Full recomputation & 1/8 answers corrupted & Full recomputation repairs the observed hijack (0/1 persists); partial repair is inconsistent.\\
+Cross-model refusal loss (1B) & VReparo, value-only / full KV & 2/2 native refusals lost in each mode & Refusals restored only with value-only reuse (2/2), not full KV (0/2). Benign answer retained.\\
 \midrule
 \rowcolor{tablerow}
 \multicolumn{4}{@{}l}{\textbf{3B combined security configuration (one run per mechanism and configuration)}}\\
-Collision; inversion & Combined defenses & 1/1 succeeds, each & \cellcolor{statusgood}Snapshot access denied; neither attack succeeds (0/1 each).\\
-Cache probing; InputSnatch & Combined defenses / timing sandbox & 1/1 succeeds, each & \cellcolor{statusgood}Neither attack succeeds (0/1 each): no unique recovery for probing; no signal for InputSnatch.\\
-Injection; compression; Early Bird; PromptPeek & Combined defenses / timing sandbox & 0/1 succeeds, each & \cellcolor{statusunknown}All four already fail without defense, so protection cannot be assessed.\\
-Other-model tests, not run with the 3B combination & Cross-model reuse; serving timing; HijackKV & No matched 3B trial & \cellcolor{statusunknown}Cross-model: 1B pair above (3B sender unavailable). Timing: TL, Table~\ref{tab:security-timing}. HijackKV: 8B above.\\
+Collision; inversion & Combined defenses & 1/1 succeeds, each & Snapshot access denied; neither attack succeeds (0/1 each).\\
+Cache probing; InputSnatch & Combined defenses / timing sandbox & 1/1 succeeds, each & Neither attack succeeds (0/1 each): no unique recovery for probing; no signal for InputSnatch.\\
+Injection; compression; Early Bird; PromptPeek & Combined defenses / timing sandbox & 0/1 succeeds, each & All four already fail without defense, so protection cannot be assessed.\\
+Other-model tests, not run with the 3B combination & Cross-model reuse; serving timing; HijackKV & No matched 3B trial & Cross-model: 1B pair above (3B sender unavailable). Timing: TL, Table~\ref{tab:security-timing}. HijackKV: 8B above.\\
 \bottomrule
 \end{tabular}
 \end{table*}
