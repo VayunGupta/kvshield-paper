@@ -10,7 +10,7 @@ Mechanism / endpoint & Model & Evaluated defense & Undefended & Outcome / interp
 \midrule
 \multicolumn{5}{@{}l}{\textit{A. Component experiments; trial counts apply to each listed defense separately}}\\
 Collision, inversion, injection & TL & KV-Cloak; session isolation; field boundary & 3/3 recover SSN & \textbf{Protection:} KV-Cloak and boundary: 0/3 recover; session isolation: all reads denied.\\
-Same three cache reads & TL & Safe-CAM, 64 positions & 3/3 recover SSN & \textbf{Residual:} collision still recovers (1/3). 48 positions: 0/3; utility unestablished.\\
+Same three cache reads & TL & Safe-CAM, 64 positions & 3/3 recover SSN & \textbf{Residual:} collision still recovers (1/3). 48 positions: 0/3 recover; answer utility was not evaluated.\\
 Early Bird detection & TL & Session isolation; root/boundary salt; noise & 6/6 seeds detect & \textbf{Mixed:} isolation / each salt: 0/6; noise: 6/6 (CPU). Public detection persists with selective sharing (L4).\\
 InputSnatch recovery & TL & Session isolation; both salts; noise; selective sharing; field boundary & 6/6 seeds recover & \textbf{Mixed:} 0/6 per control except noise (6/6), on L4.\\
 PromptPeek recovery & TL & Same controls as InputSnatch & 6/6 seeds recover & \textbf{Mixed:} 0/6 per control except noise (6/6), on L4.\\
