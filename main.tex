@@ -193,12 +193,12 @@ We evaluate protection against failures demonstrated without defenses, serving c
 \rowcolor{tablehead}
 Evaluation & Question and evidence \\
 \midrule
-Individual defenses & Can a defense stop a specific leak or corrupted answer? Tests use a tax record with a known secret and known answers. \\
+Individual defenses\newline (Section~\ref{sec:pa-security}) & Can a defense stop a specific leak or corrupted answer? Tests use a tax record with a known secret and known answers. \\
 \rowcolor{tablerow}
-Combined security test & Can several defenses together stop the available attacks? This uses a separate security configuration. \\
-Clinical serving & What does protection cost, and do useful answers survive? Clinical questions measure response time, cache reuse, memory, and answer quality. \\
+Combined security test\newline (Section~\ref{sec:pa-security}) & Can several defenses together stop the available attacks? This uses a separate security configuration. \\
+Clinical serving\newline (Sections~\ref{sec:pa-latency}--\ref{sec:pa-composition}) & What does protection cost, and do useful answers survive? Clinical questions measure response time, cache reuse, memory, and answer quality. \\
 \rowcolor{tablerow}
-Document benchmark & Do quality losses recur on another workload, and does cache capacity affect cost? LongBench questions are tested with two cache memory limits. \\
+Document benchmark\newline (Section~\ref{sec:pa-utility}) & Do quality losses recur on another workload, and does cache capacity affect cost? LongBench questions are tested with two cache memory limits. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -318,7 +318,7 @@ Calibration and held-out estimates use 15 and 45 different notes and different r
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/clinical-paired-f1.pdf}
-\caption{A stable mean score can hide lost answers. Safe-CAM loses eight of 28 baseline-qualified answers; the combination loses three. Inspecting individual changes is therefore essential even when the average remains close to baseline. Triangles mark F1-threshold crossings; gray circles mark no crossing.}
+\caption{Averages hide individual regressions. Each point is an answer's F1 without defense (horizontal) and with defense (vertical); points below the diagonal get worse. Red triangles mark answers that cross below the chosen F1 threshold. The counts above each plot refer to the 28 answers initially at or above F1 0.5. These crossings flag answers for review, not confirmed factual errors.}
 \label{fig:clinical-paired-f1}
 \end{figure}
 

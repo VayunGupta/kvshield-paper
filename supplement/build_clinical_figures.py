@@ -47,7 +47,7 @@ x = [100*r['ratio'] for r in table]
 fig, axes = plt.subplots(1, 2, figsize=(3.5, 2.1), sharex=True, layout='constrained')
 for ax, key, title, threshold in [
     (axes[0], 'f1_retention', 'Mean F1 retention', rule['min_f1_retention']),
-    (axes[1], 'regression_rate', 'Answer regressions', rule['max_regression'])]:
+    (axes[1], 'regression_rate', 'Answer-quality\nregressions', rule['max_regression'])]:
     ax.plot(x, [100*r[key] for r in table], 'o-', color='#24679a', markersize=4)
     ax.axhline(100*threshold, linestyle='--', color='#555555', linewidth=1)
     ax.set_title(title, fontsize=9)
@@ -64,10 +64,10 @@ quality = json.loads((DATA / 'data/quality.json').read_text())
 held_out = quality['sections']['serving']['cells'][0]['repetitions'][0]['arms']
 baseline = {(a['user'], a['turn']): a['score'] for a in held_out['none']['answers']}
 assert len(baseline) == 45
-fig, axes = plt.subplots(1, 2, figsize=(3.5, 2.35), sharex=True, sharey=True)
-fig.subplots_adjust(left=.14, right=.98, bottom=.19, top=.81, wspace=.23)
+fig, axes = plt.subplots(1, 2, figsize=(3.5, 2.65), sharex=True, sharey=True)
+fig.subplots_adjust(left=.14, right=.98, bottom=.17, top=.79, wspace=.23)
 for ax, arm, title, expected in zip(axes, ['safe_cam', 'full'],
-                                  ['Safe-CAM', 'Combined'], [(8, 6), (3, 4)]):
+                                  ['Safe-CAM', 'Combined defenses'], [(8, 6), (3, 4)]):
     answers = held_out[arm]['answers']
     assert len(answers) == 45
     assert {(a['user'], a['turn']) for a in answers} == set(baseline)
@@ -88,13 +88,13 @@ for ax, arm, title, expected in zip(axes, ['safe_cam', 'full'],
                    s=12 if marker == 'o' else 22, marker=marker, color=color,
                    alpha=.45 if marker == 'o' else .9, linewidths=.25,
                    edgecolors='white', label=label)
-    ax.set_title(f'{title}\n{len(groups[0][0])}/28 regressions', fontsize=9, pad=7)
+    ax.set_title(f'{title}\n{len(groups[0][0])} of 28 fall below\nF1 0.5', fontsize=8.5, pad=7)
     ax.set_xlim(-.04, 1.04); ax.set_ylim(-.04, 1.04)
     ax.set_xticks([0, .5, 1], ['0', '0.5', '1'])
     ax.set_yticks([0, .5, 1], ['0', '0.5', '1'])
     ax.set_aspect('equal')
-axes[0].set_ylabel('Defended answer F1', labelpad=3)
-fig.supxlabel('Undefended answer F1', fontsize=9, y=.035)
+axes[0].set_ylabel('Answer F1 with defense', labelpad=3)
+fig.supxlabel('Answer F1 without defense', fontsize=9, y=.035)
 fig.savefig(OUT / 'clinical-paired-f1.pdf',
             metadata={'Author': 'Anonymous', 'CreationDate': None, 'ModDate': None})
 plt.close(fig)
