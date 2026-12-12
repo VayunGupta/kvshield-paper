@@ -3,14 +3,14 @@
 The manuscript is **“KV-Doom: Evaluating Security, Utility, and Performance Trade-Offs in LLM KV Caches.”** It analyzes saved repository evidence through 10 December 2026, including the Modal clinical runs and matched 75%-retention LongBench pool comparison. No model experiments were rerun to write it.
 
 - `report.pdf`: locally compiled anonymous draft, main text within eight pages, followed by references and appendices. This generated file is ignored by Git; use Overleaf’s compiled PDF or run `make` for the current version.
-- `main.tex`, `security-results.tex`, `security-details.tex`, `appendix.tex`, `references.bib`: editable manuscript, consolidated security evidence, reproducibility appendix, and primary-source references.
+- `main.tex`, `evaluation-settings.tex`, `calibration-results.tex`, `security-results.tex`, `security-details.tex`, `appendix.tex`, `references.bib`: editable manuscript, consolidated security evidence, reproducibility appendix, and primary-source references.
 - `supplement/`: prepared anonymous offline analysis evidence and scripts; `kvdoom-analysis-supplement.zip` packages these for supplemental submission. It is not a hosted artifact or a full GPU reproduction environment.
 - `build_evidence.py`: extracts saved numerical evidence and plots; does not load models.
 - `generated/profiles.csv`: raw-derived L4/T4 profile summaries and paired cost changes.
 - `generated/validation-checks.csv`: the 71 individual validation expectations.
 - `evidence-manifest.json`: SHA-256 inventory of measurement and implementation sources, including underlying raw artifacts and derived files. Entries are not independent experiments.
 
-The manuscript reports security outcomes and the primary 3B clinical and LongBench serving/utility evaluations. TinyLlama remains identified for its security experiments; secondary tax-record serving results and auxiliary serving-model comparisons are not presented. The sole appendix contains reproducibility settings and the full answer-audit account. The former additional-measurements appendix has been removed from the manuscript; its saved measurements and supporting figures remain in the repository and offline supplement.
+The manuscript reports security outcomes and the primary 3B clinical and LongBench serving/utility evaluations. TinyLlama remains identified for its security experiments; secondary tax-record serving results and auxiliary serving-model comparisons are not presented. The main paper contains all result tables, model/cache configurations, and answer-audit findings. The sole appendix retains reproduction settings and provenance. The former additional-measurements appendix has been removed from the manuscript; its saved measurements and supporting figures remain in the repository and offline supplement.
 
 The framing is an empirical testbed and defense evaluation, including negative results. Published attacks and defense algorithms are attributed; the paper does not claim to have invented them. It distinguishes the implemented Safe-CAM adapter from the published benchmark and the optional secret-span filter from compression.
 
@@ -43,7 +43,7 @@ make
 
 The system overview diagram is editable TikZ in `figures/system-overview.tex`, included directly by `main.tex`. `make` also builds a standalone vector copy at `figures/system-overview.pdf` using `figures/system-overview-standalone.tex`.
 
-The three main-text clinical figures are regenerated with `python3 build_clinical_figures.py` from the saved supplement CSV, calibration records, and paired held-out answer scores.
+The two main-text clinical figures and the archived calibration plot are regenerated with `python3 build_clinical_figures.py` from the saved supplement CSV, calibration records, and paired held-out answer scores.
 
 Archived supporting latency and memory figures are editable through `build_serving_figures.py`; the latency figure uses baseline multipliers on log-scaled axes. These figures remain in the repository and offline supplement but are not included in the manuscript. To regenerate them from committed measurements, run:
 
@@ -73,7 +73,7 @@ The builder scans the packaged files for local identity markers and omits verbos
 
 The extractor needs Python with Matplotlib. The manuscript needs pdfLaTeX, BibTeX, and standard TeX packages (Times, AMS, booktabs, TikZ, cite, hyperref). Generated measurements are committed as readable CSVs; the existing plot PDF permits a LaTeX-only rebuild. The build directory is ignored.
 
-For Overleaf, upload `main.tex`, `security-results.tex`, `security-details.tex`, `appendix.tex`, `references.bib`, `IEEEtran.cls`, and the `figures/` directory, and select `main.tex` as the main document. The Python script and model dependencies are not required to compile.
+For Overleaf, upload `main.tex`, `evaluation-settings.tex`, `calibration-results.tex`, `security-results.tex`, `security-details.tex`, `appendix.tex`, `references.bib`, `IEEEtran.cls`, and the `figures/` directory, and select `main.tex` as the main document. The Python script and model dependencies are not required to compile.
 
 ## Format and source provenance
 
@@ -83,6 +83,6 @@ The [official STALA 2027 CFP](https://www.ndss-symposium.org/ndss2027/submission
 
 The compiled PDF has anonymous author text and PDF author metadata, and no repository URL or local account path. Anonymity of the broader project name and any released artifact still needs author review. Do not submit the local preparation notes or the unmodified sample template as part of the paper.
 
-The main security table summarizes findings; `security-details.tex` preserves the full trial and calibration counts in the appendix. The exact Safe-CAM calibration table is also in the appendix; the main text retains its two-metric figure.
+Three focused main-text security tables retain full trial and timing-calibration counts, replacing the duplicated summary/detail tables. The small Safe-CAM calibration table replaces the two-metric plot, preserving exact values without repeating the same evidence.
 
-Table II is a question-led evaluation roadmap; detailed model and cache settings are retained in the appendix. Figure captions state the practical takeaway, with plotting conventions and measurement details in the evaluation text.
+Table II is a question-led evaluation roadmap; Table III gives model and cache settings in the main paper. Figure captions state the practical takeaway, with plotting conventions and measurement details in the evaluation text.

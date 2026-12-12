@@ -1,0 +1,17 @@
+\begin{table}[!t]\centering
+\caption{Only the 100\% token retention target passes both quality requirements on the 15 calibration notes. Passing requires F1 retention $\ge 0.90$ and answer-quality regression rate $\le 0.10$.}
+\label{tab:pa-retention}
+\small
+\begin{tabular}{@{}lrrc@{}}
+\toprule
+\rowcolor{tablehead}
+Retention target & F1 retention & \shortstack{Answer-quality\\regression rate} & Passes \\
+\midrule
+25\% & 0.58 & 0.90 & no \\
+50\% & 0.82 & 0.60 & no \\
+75\% & 0.85 & 0.40 & no \\
+\rowcolor{statusgood}
+100\% & 1.01 & 0.00 & yes \\
+\bottomrule
+\end{tabular}
+\end{table}

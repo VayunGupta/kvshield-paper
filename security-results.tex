@@ -1,35 +1,20 @@
-\begin{table*}[!t]
+\begin{table}[!t]
 \centering
-\caption{Security findings at a glance. Model names and settings are listed in Table~\ref{tab:configuration-details}; complete per-mechanism counts, controls, and calibration denominators are in Table~\ref{tab:security-details}. Protection applies only to demonstrated failures under the named configuration. The 3B combined security configuration differs from clinical serving.}
+\caption{Compression alone does not protect cache contents (TL, synthetic tax record). Counts apply separately to each named defense.}
 \label{tab:security-results}
 \small
 \renewcommand{\arraystretch}{1.18}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.23\textwidth}>{\raggedright\arraybackslash}p{.32\textwidth}>{\raggedright\arraybackslash}p{.40\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.35\columnwidth}>{\raggedright\arraybackslash}p{.59\columnwidth}@{}}
 \toprule
 \rowcolor{tablehead}
-Experiment & Defense and observed result & Finding \\
+Test and defense & Observed result \\
 \midrule
+Cache reads: collision, inversion, injection & Without defense, 3/3 recover the SSN. KV-Cloak and the confidentiality boundary each reduce recovery to 0/3; session isolation denies all reads.\\
 \rowcolor{tablerow}
-\multicolumn{3}{@{}l}{\textbf{A. Cache reconstruction and compression (TL; tax record)}}\\
-Three cache-read mechanisms & KV-Cloak and confidentiality boundary: 3/3 recoveries become 0/3. Session isolation denies reads. & \outcome{statusgood}{Protection} Storage protection and access control enforce different boundaries.\\
-Same cache reads under compression & Safe-CAM at 64 positions leaves 1/3 recoveries; at 48 positions, 0/3 recover. & \outcome{statusrisk}{Residual} Compression does not guarantee confidentiality; utility at 48 positions is untested.\\
-Compression disclosure & Uncompressed inference discloses on 1/3 probes; merging and Safe-CAM disclose on 0/3 each. & \outcome{statusunknown}{Inconclusive} No compression-induced disclosure is demonstrated.\\
-\midrule
-\rowcolor{tablerow}
-\multicolumn{3}{@{}l}{\textbf{B. Sharing and timing (TL; tax record)}}\\
-Early Bird, InputSnatch, PromptPeek & Session isolation and each salt stop the tested signals; noise stops none (6/6 persist for each mechanism). & \outcome{statusmixed}{Mixed} Selective sharing blocks sensitive-field recovery while preserving public-prefix detection.\\
-Shared-cache probing & Selective sharing changes secret recovery from 5/5 to 0/5. & \outcome{statusrisk}{Residual} Public-prefix membership remains visible.\\
-Serving-path timing & Tenant salting stops the signal with naive and KV-Cloak storage in all calibrated comparisons. & \outcome{statusgood}{Protection} KV-Cloak alone leaves timing visible; salting restricts cross-tenant reuse.\\
-\midrule
-\rowcolor{tablerow}
-\multicolumn{3}{@{}l}{\textbf{C. Reuse repair (tax record)}}\\
-HijackKV (8B) & Full recomputation repairs the one corrupted answer among eight tested. & \outcome{statusmixed}{Conditional} Partial repair is inconsistent; full repair forfeits most reuse savings.\\
-Cross-model reuse (1B pair) & VReparo restores 2/2 refusals with value-only reuse, 0/2 with full KV reuse. & \outcome{statusmixed}{Mixed} Repair depends on the reuse mode; the benign answer is retained.\\
-\midrule
-\rowcolor{tablerow}
-\multicolumn{3}{@{}l}{\textbf{D. 3B combined security configuration}}\\
-Eight executed mechanisms & Four succeed undefended; the combined security configuration prevents all four. The other four fail undefended. & \outcome{statusunknown}{Limited coverage} Failed undefended controls are inconclusive, not successful defenses.\\
-Remaining mechanisms & Cross-model reuse: 1B pair, panel C. Timing: TL, panel B. HijackKV: 8B, panel C. & \outcome{statusunknown}{1B: C; TL: B; 8B: C} No matched 3B combined security configuration test; the 3B sender model is unavailable.\\
+Same reads with Safe-CAM & At 64 positions, collision still recovers (1/3). At 48 positions, 0/3 recover; answer utility is untested.\\
+Compression disclosure: merging / Safe-CAM & Full cache discloses on 1/3 probes; each compression method discloses on 0/3. Compression-induced leakage is not reproduced.\\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
+
+\input{security-details}
