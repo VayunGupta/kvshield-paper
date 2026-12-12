@@ -13,7 +13,7 @@
 \newcommand{\evid}[1]{\textsf{[#1]}}
 % Version switch: \mvversionfalse = original text; \mvversiontrue = MV-suggested revision.
 \newif\ifmvversion
-\mvversionfalse
+% \mvversiontrue
 \newcommand{\runin}[1]{\vspace{0.05in}\noindent\textbf{#1}\enspace}
 \setlength{\emergencystretch}{1em}
 \setlength{\tabcolsep}{4pt}
@@ -35,37 +35,30 @@
 \makeatletter\def\@IEEEpubidpullup{6.5\baselineskip}\makeatother
 \IEEEpubid{\parbox{\columnwidth}{Workshop on Security Testing and Assurance for\\LLMs and Agents (STALA) 2027\\22 March 2027, Seoul, Republic of Korea\\https://dx.doi.org/10.14722/stala.2027.23xxxx\\www.ndss-symposium.org}\hspace{\columnsep}\makebox[\columnwidth]{}}
 \maketitle
+
 %%% ===== ORIGINAL VERSION (abstract) =====
-\ifmvversion\else
 \begin{abstract}
-Key-value (KV) cache sharing improves the efficiency of large language model (LLM) serving by reusing previously computed attention states, reducing time to first token (TTFT). However, sharing cached representations across requests, users, and models introduces risks to data confidentiality, contextual integrity, and model safety. Existing studies evaluate defenses against individual attacks under different experimental settings, limiting our understanding of their cross-attack effectiveness, composition, and security--utility--performance trade-offs. We present KV-Doom, a unified evaluation framework integrating eleven attack mechanisms across four families and ten defenses, supporting individual and combined defense evaluation. Our evaluation uses a synthetic taxpayer record for controlled security experiments and 60 model-generated clinical notes with injected synthetic identifiers for assessing serving performance and answer utility. Security experiments show complementary protection: KV-Cloak prevents the tested cache-read recoveries but leaves timing leakage visible. On the clinical workload using Llama-3.2-3B-Instruct and an NVIDIA L4 GPU, Safe-CAM retains 95.5\% of baseline mean answer F1, yet 8 of 28 baseline-qualified answers regress below the utility threshold. Matched no-op controls reveal substantial implementation-dependent serving overheads; combining four serving defenses increases TTFT by 628\% and reduces token cache hit rates from 75\% to 48\% at 50\% document reuse. Security and serving experiments use distinct configurations. These findings expose the limits of isolated defense evaluations and aggregate utility metrics, motivating direct evaluation of candidate defense combinations.
+Key-value (KV) cache sharing improves the efficiency of large language model (LLM) serving by reusing previously computed attention states, reducing time to first token (TTFT). However, sharing cached representations across requests, users, and models introduces risks to data confidentiality, contextual integrity, and model safety. Existing defenses target specific security risks, including cache reconstruction (KV-Cloak), cross-tenant information leakage (CachePrune), and compression-induced safety degradation (Safe-CAM). Their evaluation under distinct threat models and experimental settings leaves their cross-attack effectiveness, interactions, and deployment costs poorly understood. We present KV-Doom, a unified evaluation framework integrating eleven attack mechanisms across four families and ten defenses to characterize the security, utility, and performance trade-offs of individual and combined defenses. Controlled security experiments using a synthetic taxpayer record reveal complementary but incomplete protection: KV-Cloak prevents the tested cache reconstruction attempts but leaves timing leakage unmitigated. To characterize the practical costs of deploying these defenses, we evaluate individual and combined defenses under separate serving configurations on 60 synthetic clinical notes with injected identifiers using Llama-3.2-3B-Instruct on a single NVIDIA L4 GPU. Safe-CAM retains 95.5\% of the undefended model's average token-level similarity to reference answers, yet 8 of 28 answers initially scoring at least 0.5 fall below this threshold. At 50\% document reuse, our combined implementation of four defenses increases TTFT by 628\% and reduces token cache hit rates from 75\% to 48\%. These findings expose the limits of isolated
+defense evaluations and aggregate utility metrics, motivating
+direct evaluation of candidate defense combinations.
 \end{abstract}
-\fi
-%%% ===== MV-SUGGESTED VERSION (abstract) =====
-\ifmvversion
-\begin{abstract}
-Key-value (KV) cache sharing speeds up large language model (LLM) serving by reusing previously computed attention states, which reduces time to first token (TTFT). Sharing cached states across users and models, however, risks confidentiality, integrity, and safety. Existing studies (e.g., KV-Cloak and Safe-CAM) evaluate each defense against its own attacks in its own setting, so it remains unclear how defenses fare against other attacks, how they interact, and what they cost in answer quality and performance. We present KV-Doom, an evaluation framework that integrates eleven published attacks in four families and ten defenses, which can be enabled individually or together. We test security on a synthetic tax record whose Social Security number must stay secret, and measure serving cost and answer quality on 60 synthetic clinical notes with Llama-3.2-3B-Instruct on an NVIDIA L4 GPU. First, no single defense covers every attack family: KV-Cloak stops all tested attempts to reconstruct text from stored cache tensors but leaves a cache-timing side channel open, which tenant isolation closes. Second, averages hide individual failures: with Safe-CAM compression, answers keep 95.5\% of their undefended word overlap with reference answers, yet 8 of 28 questions the undefended model answers well are no longer answered well. Third, the evaluated defense implementations are costly: combining four of them increases TTFT by 628\% and lowers the share of prompt tokens served from the cache from 75\% to 48\%, whereas disabling cache reuse altogether costs only 18\%. Control runs that execute each defense's code path with its protection switched off attribute much of this cost to integration. Defenses should therefore be evaluated as deployed: together, against every attack family, with per-answer quality checks. We will release KV-Doom as open-source software.
-\end{abstract}
-\fi
 %%% ===== END (abstract) =====
 
 %%% ===== ORIGINAL VERSION (introduction) =====
-\ifmvversion\else
 \section{Introduction}
+The increasing adoption of large language models (LLMs) has placed significant pressure on inference systems to deliver low-latency responses while efficiently utilizing computational resources~\cite{pagedattention}. KV cache sharing addresses this challenge by reusing previously computed attention states across requests, reducing time to first token (TTFT) and improving inference throughput~\cite{pagedattention,sglang,promptcache,cacheblend}.
 
-The increasing adoption of large language models (LLMs) has placed significant pressure on inference systems to deliver low-latency responses while efficiently utilizing computational resources. KV cache sharing addresses this challenge by reusing previously computed attention states, reducing TTFT and improving inference throughput.
+However, the performance benefits of KV cache sharing introduce new security and privacy challenges. Sensitive information can persist in an inference service beyond its original textual representation through cached attention states~\cite{kvcloak}. Reusing these representations across requests, users, and models introduces distinct risks to data confidentiality~\cite{earlybird,promptpeek}, contextual integrity~\cite{hijackkv}, and model safety~\cite{vreparo}.
 
-However, the performance benefits of KV cache sharing introduce new security and privacy challenges. Sensitive information can persist in an inference service beyond its original textual representation through cached attention states. Reusing these representations across requests, users, and models introduces distinct risks to data confidentiality, contextual integrity, and model safety.
+Prior work has demonstrated cache reconstruction~\cite{kvcloak}, cache-sharing side channels~\cite{earlybird,inputsnatch,promptpeek}, context poisoning~\cite{hijackkv}, and cross-model safety incompatibility~\cite{vreparo}. Proposed defenses include cache obfuscation~\cite{kvcloak}, tenant-specific cache isolation~\cite{kvgov}, selective sharing~\cite{cacheprune}, compression~\cite{safecam}, value correction~\cite{vreparo}, and recomputation~\cite{hijackkv}. However, these mechanisms are typically evaluated under different threat models and experimental settings, limiting our understanding of their effectiveness across attack classes, their interactions under joint deployment, and their associated utility and performance trade-offs.
 
-Prior work has demonstrated cache reconstruction~\cite{kvcloak}, cache-sharing side channels~\cite{earlybird,inputsnatch,promptpeek}, context poisoning~\cite{hijackkv}, and cross-model safety incompatibility~\cite{vreparo}. Proposed defenses include cache obfuscation, tenant-specific cache isolation~\cite{kvgov}, selective sharing~\cite{cacheprune}, compression~\cite{safecam}, value correction, and recomputation. However, these mechanisms are typically evaluated under different threat models and experimental settings, limiting our understanding of their effectiveness across attack classes, their interactions under joint deployment, and their associated utility and performance trade-offs.
+Protecting the contents of a KV cache does not necessarily prevent information leakage through cache-sharing behavior, and combining individually efficient defenses may introduce substantial serving overheads. While the Safe-CAM benchmark~\cite{safecam} focuses on the security of KV cache compression, our evaluation incorporates Safe-CAM alongside defenses operating at other stages of the KV cache lifecycle, comparing their effectiveness across attack classes and under joint deployment.
 
-A defense that protects stored representations need not prevent leakage through shared-cache behavior, and individually acceptable defenses need not remain acceptable when combined. Unlike studies focused on one optimization, including the Safe-CAM compression benchmark~\cite{safecam}, our comparison spans cache-lifecycle stages, distinct security properties, and defense composition.
-
-We present \sys{}, a unified evaluation framework integrating eleven attacks across four families: cache reconstruction (\emph{Read it}), cache side channels (\emph{Time it}), cache poisoning (\emph{Poison it}), and unsafe cache reuse (\emph{Borrow it}). The framework supports ten defense mechanisms, allowing us to examine their individual effectiveness and the trade-offs that emerge when they are combined.
+We present \sys{}, a unified evaluation framework integrating eleven attacks and ten defenses. The attacks are organized into four families: cache reconstruction (\emph{Read it}), cache side channels (\emph{Time it}), cache poisoning (\emph{Poison it}), and unsafe cache reuse (\emph{Borrow it}). The framework enables us to examine the effectiveness of individual defenses and the trade-offs that emerge when they are combined.
 
 \IEEEpubidadjcol
 
-Our evaluation comprises two complementary workloads: a synthetic taxpayer record for controlled security experiments, where a Social Security number (SSN) must remain confidential while non-sensitive fields remain accessible, and 60 synthetic clinical notes containing injected personal identifiers for evaluating serving performance and answer utility. The security and serving experiments use distinct configurations; they provide complementary evidence rather than a matched security--utility--performance assessment of one deployable configuration. We use them to examine protection boundaries, individual utility regressions, and implementation-dependent costs.
+Our evaluation comprises two complementary workloads. We construct a synthetic taxpayer record for controlled security experiments, where sensitive fields such as a Social Security number (SSN) must remain confidential while non-sensitive information remains accessible. For serving performance and answer utility, we adapt 60 clinical question-answering records from the Asclepius dataset~\cite{asclepius}, injecting synthetic personal identifiers at varying locations and in different formats. Averaging approximately 275 words per document, this workload enables controlled evaluation across eight tenants and three document reuse fractions while preserving reference answers for assessing utility. The two workloads provide complementary evidence of defense effectiveness and serving costs under distinct experimental configurations. We will release both workloads alongside \sys{} to support reproducibility.
 
 This work makes the following contributions:
 
@@ -81,42 +74,10 @@ This work makes the following contributions:
     An empirical characterization of the latency, throughput, memory, cache reuse, and answer quality costs of individual and combined defenses, informing deployment decisions for services with different security requirements (Sections~\ref{sec:pa-latency}, \ref{sec:pa-memory}, \ref{sec:pa-composition}, and~\ref{sec:assurance}).
 
 \end{itemize}
-\fi
-%%% ===== MV-SUGGESTED VERSION (introduction) =====
-\ifmvversion
-\section{Introduction}
-
-The increasing adoption of large language models (LLMs) has placed significant pressure on inference systems to deliver low-latency responses while efficiently utilizing computational resources~\cite{pagedattention}. KV cache sharing addresses this challenge by reusing previously computed attention states across requests: serving systems such as vLLM~\cite{pagedattention} and SGLang~\cite{sglang} reuse cached prompt prefixes, and Prompt Cache~\cite{promptcache} and CacheBlend~\cite{cacheblend} reuse independently cached text chunks, reducing TTFT and improving throughput.
-
-However, cached attention states can be inverted back to their inputs~\cite{kvcloak}, so sensitive information persists beyond its original text. Reusing these states across requests, users, and models introduces distinct risks to data confidentiality~\cite{earlybird,promptpeek}, contextual integrity~\cite{hijackkv}, and model safety~\cite{vreparo,safecam}.
-
-Proposed defenses include cache obfuscation~\cite{kvcloak}, tenant isolation~\cite{kvgov}, selective sharing~\cite{cacheprune}, compression~\cite{safecam}, value correction~\cite{vreparo}, and recomputation~\cite{hijackkv}. However, each is typically evaluated under its own threat model and setting, limiting our understanding of its effectiveness across attack classes, its interactions with other defenses, and its utility and performance costs. This gap matters because defenses protect different things. A defense that obfuscates the stored KV tensors, for example, may still let another tenant infer their content from how quickly cache hits return; and two defenses that are each acceptable alone may be unacceptable together. The closest prior evaluation, the Safe-CAM benchmark~\cite{safecam}, analyzes the security of KV cache compression only. We do not reproduce that benchmark; instead, we integrate Safe-CAM as one of ten defenses and compare it with defenses at other stages of the cache lifecycle, against other attack families, and in combination.
-
-We present \sys{}, a unified evaluation framework that integrates eleven published attacks and ten defenses. The attacks fall into four families: cache reconstruction (\emph{Read it}), cache side channels (\emph{Time it}), cache poisoning (\emph{Poison it}), and unsafe cache reuse (\emph{Borrow it}). Defenses can be enabled individually or together. We will release \sys{}, its workloads, and its analysis scripts as open-source software.
-
-\IEEEpubidadjcol
-
-We use two workloads. For security experiments, we created a synthetic taxpayer record in which a Social Security number (SSN) must remain confidential while the other fields remain answerable. We know of no public benchmark that pairs a document holding a designated secret with legitimate questions about it; our record makes attack success unambiguous (exact SSN recovery) while checking legitimate access. For serving performance and answer utility, we sample 60 clinical notes, with questions and reference answers, from the public Asclepius synthetic clinical dataset~\cite{asclepius}, inject synthetic personal identifiers, and check the utility findings on a LongBench subset~\cite{longbench}. Security and serving experiments use distinct configurations and provide complementary evidence.
-
-This work makes the following contributions:
-
-\begin{itemize}
-
-    \item \textbf{Unified evaluation framework.}
-    A configurable, open-source testbed integrating eleven attacks and ten defenses, organized by attacker capability and KV cache lifecycle stage (Sections~\ref{sec:background} and~\ref{sec:method}).
-
-    \item \textbf{Cross-family security and utility analysis.}
-    A comparative evaluation of defense effectiveness across attack classes, accounting for attack reproducibility and legitimate-answer utility (Sections~\ref{sec:pa-security} and~\ref{sec:pa-utility}).
-
-    \item \textbf{Defense composition and performance trade-offs.}
-    An empirical characterization of the latency, throughput, memory, cache reuse, and answer quality costs of individual and combined defenses, informing deployment decisions for services with different security requirements (Sections~\ref{sec:pa-latency}--\ref{sec:pa-composition} and~\ref{sec:assurance}).
-
-\end{itemize}
-\fi
 %%% ===== END (introduction) =====
 
+
 %%% ===== ORIGINAL VERSION (system design) =====
-\ifmvversion\else
 \section{System Design}
 \label{sec:method}
 
