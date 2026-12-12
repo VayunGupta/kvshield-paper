@@ -99,7 +99,9 @@ The capabilities are specific to each setting. We trust the serving process to e
 \sys{} integrates eleven attack mechanisms and ten defenses. Figure~\ref{fig:system-overview} locates the defenses within the cache lifecycle; Table~\ref{tab:families} maps them to the relevant capabilities and security failures.
 
 \noindent\textbf{Document serving.}
-The \emph{declared-field confidentiality boundary} withholds user-designated sensitive values before tokenization and checks generated responses for disclosure. We refer to it as the \emph{confidentiality boundary} below. During ingestion, the service prepares the permitted document context and looks up eligible cached states. It computes missing states, applies the selected compression and storage protections, and retains the resulting cache in the document session. Subsequent chat requests restore that cache and continue inference with the query. Configurable defenses act at prefill, compression, storage, sharing, and reuse, and can be enabled individually or in combination.
+The \emph{declared-field confidentiality boundary} withholds user-designated sensitive values before tokenization and checks generated responses for disclosure. We refer to it as the \emph{confidentiality boundary} below.
+
+During ingestion, the service prepares the permitted document context and looks up eligible cached states. It computes missing states, applies the selected compression and storage protections, and retains the resulting cache in the document session. Subsequent chat requests restore that cache and continue inference with the query. Configurable defenses act at prefill, compression, storage, sharing, and reuse, and can be enabled individually or in combination.
 
 \smallskip
 \noindent\textbf{Evaluation harnesses.}
@@ -242,7 +244,7 @@ The 3B preset prevents four of eight tested mechanisms; the other four fail unde
 \subsection{Serving Latency and Throughput}
 \label{sec:pa-latency}
 
-Table~\ref{tab:pa-clin} summarizes the clinical workload at a document reuse fraction of 0.5. Without defenses, median ingest latency is 432~ms, chat TTFT is 488~ms, and throughput is 0.44 requests/s.
+We next measure the cost of the clinical serving configuration. Table~\ref{tab:pa-clin} compares its serving and utility results at a document reuse fraction of 0.5.
 
 \begin{table*}[!t]
 \centering
@@ -295,7 +297,7 @@ On the clinical workload, the undefended token cache hit rate increases from 51\
 \label{sec:pa-utility}
 
 \paragraph{Clinical workload}
-The clinical results show why mean answer F1 and individual regressions must be examined together. Safe-CAM preserves 95.5\% of baseline mean token F1 on the held-out clinical notes, yet eight of 28 baseline-qualified answers fall below the threshold.
+For these clinical serving arms, mean answer F1 and individual regressions tell different stories. Safe-CAM preserves 95.5\% of baseline mean token F1 on the held-out clinical notes, yet eight of 28 baseline-qualified answers fall below the threshold.
 
 To choose a compression setting, we evaluate Safe-CAM at retention rates of 25\%, 50\%, 75\%, and 100\%, subject to a maximum budget of 1,024 positions. Before evaluation, we set an operational utility rule: retain at least 90\% of baseline mean F1 with at most 10\% regressions. These tolerances screen compression settings; they are not clinically validated safety thresholds. No tested retention below 100\% satisfies both requirements on the 15 calibration notes (Table~\ref{tab:pa-retention}). We use 75\% retention in subsequent experiments as the best tested compression setting, although it fails the utility rule.
 
@@ -337,7 +339,7 @@ Calibration and held-out estimates use 15 and 45 different notes and different r
 \end{figure}
 
 \paragraph{LongBench workload}
-On 15 MultiFieldQA-en questions from LongBench~\cite{longbench}, spanning ten documents of 1,287--3,707 context tokens, Safe-CAM and the combined configuration retain 55\% of baseline mean F1 and lose four of nine baseline-qualified answers. These outcomes are unchanged between the default 268~MB pool and the matched 4,295~MB rerun. Both use nominal 75\% retention and a 1,024-position cap, so effective retention falls below nominal for longer inputs. Appendix~\ref{app:reproducibility} gives the protocol.
+We check whether utility losses extend to another workload using 15 MultiFieldQA-en questions from LongBench~\cite{longbench}, spanning ten documents of 1,287--3,707 context tokens. Safe-CAM and the combined configuration retain 55\% of baseline mean F1 and lose four of nine baseline-qualified answers. These outcomes are unchanged between the default 268~MB pool and the matched 4,295~MB rerun. Both use nominal 75\% retention and a 1,024-position cap, so effective retention falls below nominal for longer inputs. Appendix~\ref{app:reproducibility} gives the protocol.
 
 With 4,295~MB, KV-Cloak preserves all nine baseline-qualified answers (mean F1 retention 1.02) and matches the baseline token hit rate of 70\%, with TTFT and ingest increases of 517\% and 2,150\%. In the default pool, its float32 blocks cannot retain one complete document; all 15 chat requests miss, and TTFT rises by 4,264\%. This larger overhead reflects the interaction between storage precision and pool capacity, rather than transformation cost alone.
 
