@@ -55,11 +55,11 @@
   },
   {
     "file": "build_clinical_figures.py",
-    "sha256": "1f613bee4e055ddccf68b7751270f299e9714e31ed78a790ac4ca366d074e243"
+    "sha256": "ea8b8b628c0cc2f30572824159a891ee0cfea0eba107d27c3582f46b19cc8ee1"
   },
   {
     "file": "figures/clinical-overhead.pdf",
-    "sha256": "24562afef01493955eefabaf61725370a8c3313450543b5bc02f5b393a872ff6"
+    "sha256": "b7ddf59c83084e0dfff50c4a83a6c17ad444d1a186470a50209dccf057a0169d"
   },
   {
     "file": "figures/clinical-calibration.pdf",
@@ -67,7 +67,7 @@
   },
   {
     "file": "figures/clinical-paired-f1.pdf",
-    "sha256": "becc726926511b4b7cf4cb6328218ec5d1839193b44d0624fd6aec5500c987f6"
+    "sha256": "6678441cffef3884e5b696d1d35dbdb6fe5705f178d39252b4499f993001dfa4"
   },
   {
     "file": "build_serving_figures.py",

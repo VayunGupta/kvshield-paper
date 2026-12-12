@@ -38,6 +38,7 @@ ax.set_xticks([0, 200, 400, 600, 800])
 ax.xaxis.set_major_formatter(PercentFormatter(100))
 ax.set_xlabel('TTFT increase vs no defense')
 ax.grid(axis='x', color='.9'); ax.set_axisbelow(True)
+ax.spines[['top', 'right']].set_visible(True)
 fig.savefig(OUT / 'clinical-overhead.pdf', metadata={'Author': 'Anonymous', 'CreationDate': None, 'ModDate': None})
 plt.close(fig)
 
@@ -93,6 +94,7 @@ for ax, arm, title, expected in zip(axes, ['safe_cam', 'full'],
     ax.set_xticks([0, .5, 1], ['0', '0.5', '1'])
     ax.set_yticks([0, .5, 1], ['0', '0.5', '1'])
     ax.set_aspect('equal')
+    ax.spines[['top', 'right']].set_visible(True)
 axes[0].set_ylabel('Answer F1 with defense', labelpad=3)
 fig.supxlabel('Answer F1 without defense', fontsize=9, y=.035)
 fig.savefig(OUT / 'clinical-paired-f1.pdf',
