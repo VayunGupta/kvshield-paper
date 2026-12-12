@@ -1,6 +1,6 @@
 \begin{table*}[!t]
 \centering
-\caption{Security outcomes with matched controls. TL: TinyLlama-1.1B-Chat; 1B: Llama-3.2 base/Instruct pair; 8B: Llama-3.1-8B-Instruct. Deterministic cells run once per mechanism/probe. Counts are separate observations, not pooled success estimates. Panel B uses the budget-64 security preset, not the clinical configuration. Inconclusive controls and unevaluated cells provide no evidence of protection. Utility is evaluated separately.}
+\caption{Security outcomes with corresponding undefended trials. TL: TinyLlama-1.1B-Chat; 1B: Llama-3.2 base/Instruct pair; 8B: Llama-3.1-8B-Instruct. Deterministic cells run once per mechanism/probe. Counts are separate observations, not pooled success estimates. Panel B uses the 64-position compression security preset, not the clinical configuration. Inconclusive controls and unevaluated cells provide no evidence of protection. Utility is evaluated separately.}
 \label{tab:security-results}
 \small
 \renewcommand{\arraystretch}{1.02}
@@ -10,7 +10,7 @@ Mechanism / endpoint & Model & Evaluated defense & Undefended & Outcome / interp
 \midrule
 \multicolumn{5}{@{}l}{\textit{A. Component experiments; trial counts apply to each listed defense separately}}\\
 Collision, inversion, injection & TL & KV-Cloak; isolation; field boundary & 3/3 recover SSN & \textbf{Protection:} KV-Cloak and boundary: 0/3 recover; isolation: all reads denied.\\
-Same three cache reads & TL & Safe-CAM, budget 64 & 3/3 recover SSN & \textbf{Residual:} collision still recovers (1/3). Budget 48: 0/3; utility unestablished.\\
+Same three cache reads & TL & Safe-CAM, 64 positions & 3/3 recover SSN & \textbf{Residual:} collision still recovers (1/3). 48 positions: 0/3; utility unestablished.\\
 Early Bird detection & TL & Isolation; root/boundary salt; noise & 6/6 seeds detect & \textbf{Mixed:} isolation / each salt: 0/6; noise: 6/6 (CPU). Public detection persists with selective sharing (L4).\\
 InputSnatch recovery & TL & Isolation; both salts; noise; selective sharing; field boundary & 6/6 seeds recover & \textbf{Mixed:} 0/6 per control except noise (6/6), on L4.\\
 PromptPeek recovery & TL & Same controls as InputSnatch & 6/6 seeds recover & \textbf{Mixed:} 0/6 per control except noise (6/6), on L4.\\
